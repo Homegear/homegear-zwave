@@ -1,0 +1,309 @@
+<?xml version="1.0" encoding="utf-8"?>
+<homegearDevice xmlns="https://homegear.eu/xmlNamespaces/HomegearDevice" version="1">
+	<supportedDevices xmlns="https://homegear.eu/xmlNamespaces/DeviceType">
+		<device id="0x8000010f02031000">
+			<description>Fibaro Double Switch 2 Channel</description>
+			<typeNumber>13</typeNumber>
+		</device>
+	</supportedDevices>
+	<properties>
+		<hasBattery>false</hasBattery>
+	</properties>
+	<functions xmlns="https://homegear.eu/xmlNamespaces/DeviceType">
+		<function xmlns="https://homegear.eu/xmlNamespaces/FunctionGroupType" channel="0" type="MAINTENANCE">
+			<properties>
+				<internal>true</internal>
+			</properties>
+			<configParameters>ZWaveConfig</configParameters>
+			<variables>maint_ch_values</variables>
+		</function>
+		<function xmlns="https://homegear.eu/xmlNamespaces/FunctionGroupType" channel="1" type="Measurements">
+			<variables>ZWaveVariables</variables>
+		</function>
+	</functions>
+	<packets>
+		<packet id="ALARM_START_SET">
+			<direction>fromCentral</direction>
+			<type>0x7105</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>16</bitSize>
+					<constValueInteger>0</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>0</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>24</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>255</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>32</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>ALARM_START</parameterId>
+				</element>
+				<element>
+					<bitIndex>40</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>2</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>48</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>0</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="ENERGY_INFO">
+			<direction>toCentral</direction>
+			<type>0x3202</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>33</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>68</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>32</bitSize>
+					<parameterId>ENERGY</parameterId>
+				</element>
+				<element>
+					<bitIndex>48</bitIndex>
+					<bitSize>16</bitSize>
+					<constValueInteger>0</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="ENERGY_GET">
+			<direction>fromCentral</direction>
+			<type>0x3201</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>0</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="POWER_INFO">
+			<direction>toCentral</direction>
+			<type>0x3202</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>33</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>50</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>16</bitSize>
+					<parameterId>POWER</parameterId>
+				</element>
+				<element>
+					<bitIndex>32</bitIndex>
+					<bitSize>16</bitSize>
+					<constValueInteger>0</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="POWER_GET">
+			<direction>fromCentral</direction>
+			<type>0x3201</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>16</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+	</packets>
+	<parameterGroups xmlns="https://homegear.eu/xmlNamespaces/DeviceType">
+		<configParameters id="ZWaveConfig">
+		</configParameters>
+		<variables id="maint_ch_values">
+			<parameter id="UNREACH">
+				<properties>
+					<readable>true</readable>
+					<writeable>false</writeable>
+					<service>true</service>
+				</properties>
+				<logicalBoolean />
+				<physicalBoolean>
+					<operationType>internal</operationType>
+				</physicalBoolean>
+			</parameter>
+			<parameter id="STICKY_UNREACH">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<service>true</service>
+					<sticky>true</sticky>
+				</properties>
+				<logicalBoolean />
+				<physicalBoolean>
+					<operationType>internal</operationType>
+				</physicalBoolean>
+			</parameter>
+		</variables>
+		<variables id="ZWaveVariables">
+			<parameter id="ALARM_START">
+				<properties>
+					<readable>false</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>0</defaultValue>
+					<value>
+					    <id>Smoke</id>
+					    <index>1</index>
+					</value>
+					<value>
+					    <id>CO</id>
+					    <index>2</index>
+					</value>
+					<value>
+					    <id>CO2</id>
+					    <index>3</index>
+					</value>
+					<value>
+					    <id>Heat</id>
+					    <index>4</index>
+					</value>
+					<value>
+					    <id>Water</id>
+					    <index>5</index>
+					</value>
+					<value>
+					    <id>Access</id>
+					    <index>6</index>
+					</value>
+					<value>
+					    <id>HomeSecurity</id>
+					    <index>7</index>
+					</value>
+					<value>
+					    <id>PowerManagement</id>
+					    <index>8</index>
+					</value>
+					<value>
+					    <id>System</id>
+					    <index>9</index>
+					</value>
+					<value>
+					    <id>Emergency</id>
+					    <index>10</index>
+					</value>
+					<value>
+					    <id>Clock</id>
+					    <index>11</index>
+					</value>
+					<value>
+					    <id>Appliance</id>
+					    <index>12</index>
+					</value>
+					<value>
+					    <id>Health</id>
+					    <index>13</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="ALARM_START">
+					<operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="ALARM_START_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="ENERGY">
+				<properties>
+					<readable>true</readable>
+					<writeable>false</writeable>
+					<!-- Physical type is signed -->
+					<signed>true</signed>
+					<unit>kWh</unit>
+					<casts>
+						<round>
+							<decimalPlaces>2</decimalPlaces>
+						</round>
+						<decimalIntegerScale>
+							<factor>100</factor>
+							<offset>0</offset>
+						</decimalIntegerScale>
+					</casts>
+				</properties>
+				<logicalDecimal>
+					<minimumValue>0.0</minimumValue>
+					<maximumValue>21474836.47</maximumValue>
+				</logicalDecimal>
+				<physicalInteger groupId="ENERGY">
+					<operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="ENERGY_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="ENERGY_GET">
+						<type>get</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="POWER">
+				<properties>
+					<readable>true</readable>
+					<writeable>false</writeable>
+					<!-- Physical type is signed -->
+					<signed>true</signed>
+					<unit>W</unit>
+					<casts>
+						<round>
+							<decimalPlaces>3</decimalPlaces>
+						</round>
+						<decimalIntegerScale>
+							<factor>10</factor>
+							<offset>0</offset>
+						</decimalIntegerScale>
+					</casts>
+				</properties>
+				<logicalDecimal>
+					<minimumValue>0.0</minimumValue>
+					<maximumValue>214748364.7</maximumValue>
+				</logicalDecimal>
+				<physicalInteger groupId="POWER">
+					<operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="POWER_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="POWER_GET">
+						<type>get</type>
+					</packet>
+				</packets>
+			</parameter>
+		</variables>
+	</parameterGroups>
+</homegearDevice>

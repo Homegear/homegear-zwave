@@ -1,0 +1,26 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<homegearDevice xmlns="https://homegear.eu/xmlNamespaces/HomegearDevice" version="0">
+  <supportedDevices xmlns="https://homegear.eu/xmlNamespaces/DeviceType">
+    <device id="Generic Service">
+	<description>Generic Service</description>
+	<typeNumber>0x0</typeNumber>
+    </device>
+  </supportedDevices>
+  <properties xmlns="https://homegear.eu/xmlNamespaces/DeviceType">
+    <visible>true</visible>
+    <deletable>true</deletable>
+  </properties>
+  <functions xmlns="https://homegear.eu/xmlNamespaces/DeviceType">
+    <function channel="0" type="ZWave" channelCount="1">
+	<configParameters>ZWaveConfig</configParameters>
+	<variables>ZWaveVariables</variables>
+    </function>
+  </functions>
+  <packets />
+  <parameterGroups xmlns="https://homegear.eu/xmlNamespaces/DeviceType">
+    <configParameters id="ZWaveConfig">
+    </configParameters>
+    <variables id="ZWaveVariables">
+    </variables>
+  </parameterGroups>
+</homegearDevice>

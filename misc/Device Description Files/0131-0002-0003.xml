@@ -1,0 +1,681 @@
+<?xml version="1.0" encoding="utf-8"?>
+<homegearDevice xmlns="https://homegear.eu/xmlNamespaces/HomegearDevice" version="1">
+	<supportedDevices xmlns="https://homegear.eu/xmlNamespaces/DeviceType">
+		<device id="0x013100020003">
+			<description>Zipato RGBW LightBulb 2</description>
+			<typeNumber>11</typeNumber>
+		</device>
+	</supportedDevices>
+	<properties>
+		<hasBattery>false</hasBattery>
+	</properties>
+	<functions xmlns="https://homegear.eu/xmlNamespaces/DeviceType">
+		<function xmlns="https://homegear.eu/xmlNamespaces/FunctionGroupType" channel="0" type="MAINTENANCE">
+			<properties>
+				<internal>true</internal>
+			</properties>
+			<configParameters>ZWaveConfig</configParameters>
+			<variables>maint_ch_values</variables>
+		</function>
+		<function xmlns="https://homegear.eu/xmlNamespaces/FunctionGroupType" channel="1" type="Values">
+			<variables>ZWaveVariables</variables>
+		</function>
+		<function xmlns="https://homegear.eu/xmlNamespaces/FunctionGroupType" channel="2" type="Configuration">
+			<variables>ZWaveConfigVariables</variables>
+		</function>
+	</functions>
+	<packets>
+		<packet id="SWITCH_INFO">
+			<direction>toCentral</direction>
+			<type>0x2603</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>LEVEL</parameterId>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="SWITCH_GET">
+			<direction>fromCentral</direction>
+			<type>0x2602</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>0</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="SWITCH_SET">
+			<direction>fromCentral</direction>
+			<type>0x2601</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>LEVEL</parameterId>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>0</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="WARM_WHITE_INFO">
+			<direction>toCentral</direction>
+			<type>0x3304</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>0</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>WARM_WHITE</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="WARM_WHITE_GET">
+			<direction>fromCentral</direction>
+			<type>0x3303</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>0</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="WARM_WHITE_SET">
+			<direction>fromCentral</direction>
+			<type>0x3305</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>0</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>WARM_WHITE</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="COLD_WHITE_INFO">
+			<direction>toCentral</direction>
+			<type>0x3304</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>COLD_WHITE</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="COLD_WHITE_GET">
+			<direction>fromCentral</direction>
+			<type>0x3303</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="COLD_WHITE_SET">
+			<direction>fromCentral</direction>
+			<type>0x3305</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>COLD_WHITE</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="RED_INFO">
+			<direction>toCentral</direction>
+			<type>0x3304</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>2</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>RED</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="RED_GET">
+			<direction>fromCentral</direction>
+			<type>0x3303</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>2</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="RED_SET">
+			<direction>fromCentral</direction>
+			<type>0x3305</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>2</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>RED</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="GREEN_INFO">
+			<direction>toCentral</direction>
+			<type>0x3304</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>3</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>GREEN</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="GREEN_GET">
+			<direction>fromCentral</direction>
+			<type>0x3303</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>3</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="GREEN_SET">
+			<direction>fromCentral</direction>
+			<type>0x3305</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>3</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>GREEN</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="BLUE_INFO">
+			<direction>toCentral</direction>
+			<type>0x3304</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>4</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>BLUE</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="BLUE_GET">
+			<direction>fromCentral</direction>
+			<type>0x3303</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>4</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="BLUE_SET">
+			<direction>fromCentral</direction>
+			<type>0x3305</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>4</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>BLUE</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_TEMPERATURE_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<!-- This is odd, for the test device querying param 1 returns a reply for param 2! -->
+					<constValueInteger>2</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_TEMPERATURE</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_TEMPERATURE_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_RESET_TO_DEFAULT_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>255</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>4</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>32</bitSize>
+					<parameterId>CONFIG_RESET_TO_DEFAULT</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+	</packets>
+	<parameterGroups xmlns="https://homegear.eu/xmlNamespaces/DeviceType">
+		<configParameters id="ZWaveConfig">
+		</configParameters>
+		<variables id="maint_ch_values">
+			<parameter id="UNREACH">
+				<properties>
+					<readable>true</readable>
+					<writeable>false</writeable>
+					<service>true</service>
+				</properties>
+				<logicalBoolean />
+				<physicalBoolean>
+					<operationType>internal</operationType>
+				</physicalBoolean>
+			</parameter>
+			<parameter id="STICKY_UNREACH">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<service>true</service>
+					<sticky>true</sticky>
+				</properties>
+				<logicalBoolean />
+				<physicalBoolean>
+					<operationType>internal</operationType>
+				</physicalBoolean>
+			</parameter>
+		</variables>
+		<variables id="ZWaveVariables">
+			<parameter id="LEVEL">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalDecimal>
+					<minimumValue>0</minimumValue>
+					<maximumValue>99</maximumValue>
+					<defaultValue>0</defaultValue>
+				</logicalDecimal>
+				<physicalInteger groupId="LEVEL">
+					<operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="SWITCH_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="SWITCH_GET">
+						<type>get</type>
+					</packet>
+					<packet id="SWITCH_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="WARM_WHITE">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalDecimal>
+					<minimumValue>0</minimumValue>
+					<maximumValue>255</maximumValue>
+					<defaultValue>0</defaultValue>
+				</logicalDecimal>
+				<physicalInteger groupId="WARM_WHITE">
+					<operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="WARM_WHITE_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="WARM_WHITE_GET">
+						<type>get</type>
+					</packet>
+					<packet id="WARM_WHITE_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="COLD_WHITE">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalDecimal>
+					<minimumValue>0</minimumValue>
+					<maximumValue>255</maximumValue>
+					<defaultValue>0</defaultValue>
+				</logicalDecimal>
+				<physicalInteger groupId="COLD_WHITE">
+					<operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="COLD_WHITE_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="COLD_WHITE_GET">
+						<type>get</type>
+					</packet>
+					<packet id="COLD_WHITE_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="RED">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalDecimal>
+					<minimumValue>0</minimumValue>
+					<maximumValue>255</maximumValue>
+					<defaultValue>0</defaultValue>
+				</logicalDecimal>
+				<physicalInteger groupId="RED">
+					<operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="RED_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="RED_GET">
+						<type>get</type>
+					</packet>
+					<packet id="RED_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="GREEN">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalDecimal>
+					<minimumValue>0</minimumValue>
+					<maximumValue>255</maximumValue>
+					<defaultValue>0</defaultValue>
+				</logicalDecimal>
+				<physicalInteger groupId="GREEN">
+					<operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="GREEN_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="GREEN_GET">
+						<type>get</type>
+					</packet>
+					<packet id="GREEN_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="BLUE">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalDecimal>
+					<minimumValue>0</minimumValue>
+					<maximumValue>255</maximumValue>
+					<defaultValue>0</defaultValue>
+				</logicalDecimal>
+				<physicalInteger groupId="BLUE">
+					<operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="BLUE_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="BLUE_GET">
+						<type>get</type>
+					</packet>
+					<packet id="BLUE_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+
+			<parameter id="RGB">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalDecimal>
+					<minimumValue>0</minimumValue>
+					<maximumValue>0xFFFFFF</maximumValue>
+					<defaultValue>0</defaultValue>
+				</logicalDecimal>
+				<physicalInteger groupId="RGB">
+					<operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+				</packets>
+			</parameter>
+
+	<parameter id="HUE">
+        <properties>
+          <readable>true</readable>
+          <writeable>true</writeable>
+          <!-- Physical type is not signed -->
+          <signed>false</signed>
+        </properties>
+        <logicalInteger>
+          <minimumValue>0</minimumValue>
+          <maximumValue>360</maximumValue>
+        </logicalInteger>
+        <physicalInteger groupId="HUE">
+          <operationType>command</operationType>
+        </physicalInteger>
+        <packets>
+        </packets>
+      </parameter>
+
+     <parameter id="SATURATION">
+        <properties>
+          <readable>true</readable>
+          <writeable>true</writeable>
+          <!-- Physical type is not signed -->
+          <signed>false</signed>
+          <casts>
+            <decimalIntegerScale>
+              <factor>255</factor>
+            </decimalIntegerScale>
+          </casts>
+        </properties>
+        <logicalInteger>
+          <minimumValue>0.</minimumValue>
+          <maximumValue>1.</maximumValue>
+        </logicalInteger>
+        <physicalInteger groupId="SATURATION">
+          <operationType>command</operationType>
+        </physicalInteger>
+        <packets>
+        </packets>
+      </parameter>
+
+		</variables>
+		<variables id="ZWaveConfigVariables">
+			<parameter id="CONFIG_TEMPERATURE">
+				<properties>
+					<readable>true</readable>
+					<writeable>false</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalInteger>
+					<minimumValue>0</minimumValue>
+					<maximumValue>255</maximumValue>
+				</logicalInteger>
+				<physicalInteger groupId="CONFIG_TEMPERATURE">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_TEMPERATURE_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_TEMPERATURE_GET">
+						<type>get</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_RESET_TO_DEFAULT">
+				<properties>
+					<readable>false</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalInteger>
+					<minimumValue>0</minimumValue>
+					<maximumValue>0x88888888</maximumValue>
+					<defaultValue>1</defaultValue>
+				</logicalInteger>
+				<physicalInteger groupId="CONFIG_RESET_TO_DEFAULT">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_RESET_TO_DEFAULT_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+		</variables>
+	</parameterGroups>
+</homegearDevice>

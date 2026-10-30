@@ -1,0 +1,36 @@
+---
+# {{{ Pairing info
+l10n.zwave.pairingInfo.aeskey: 'AES key'
+l10n.zwave.pairingInfo.id: 'ID'
+l10n.zwave.pairingInfo.hostname: 'Hostname'
+l10n.zwave.pairingInfo.password: 'Password'
+l10n.zwave.pairingInfo.default: 'Default'
+l10n.zwave.pairingInfo.device: 'Device'
+# }}}
+
+# {{{ Pairing
+l10n.zwave.pairing.peerAddSuccess: 'Peer added.'
+l10n.zwave.pairing.retrievedVersions: 'Class versions retrieved.'
+l10n.zwave.pairing.unknownError: 'Unknown error during pairing.'
+l10n.zwave.pairing.pairOnStart: 'Pairing started.'
+l10n.zwave.pairing.replaceFailedStart: 'Replace failed node started.'
+l10n.zwave.pairing.addReady: 'Add node ready.'
+l10n.zwave.pairing.addFound: 'Node to add found.'
+l10n.zwave.pairing.addController: 'Adding controller.'
+l10n.zwave.pairing.addSlave: 'Adding slave.'
+l10n.zwave.pairing.addProtocolDone: 'Protocol done.'
+l10n.zwave.pairing.addDone: 'Add done.'
+l10n.zwave.pairing.addFailed: 'Add failed.'
+l10n.zwave.pairing.addUnknown: 'Unknown status code for node addition.'
+l10n.zwave.pairing.replaceFailedNotFound: 'Failed node not found.'
+l10n.zwave.pairing.replaceFailedFound: 'Failed node found.'
+l10n.zwave.pairing.replaceFailedNodeOk: 'Node Ok.'
+l10n.zwave.pairing.replaceFailedWaiting: 'Waiting.'
+l10n.zwave.pairing.replaceFailedReplaced: 'Failed node replaced.'
+l10n.zwave.pairing.replaceFailedNotReplaced: 'Failed node not replaced.'
+l10n.zwave.pairing.replaceFailedUnknown: 'Unknown status code for failed node replacement.'
+l10n.zwave.pairing.securityKeySet: 'Security key set success.'
+l10n.zwave.pairing.securityKeyNotSet: 'Security key set failed.'
+# }}}
+
+

@@ -1,0 +1,1301 @@
+<?xml version="1.0" encoding="utf-8"?>
+<homegearDevice xmlns="https://homegear.eu/xmlNamespaces/HomegearDevice" version="1">
+	<supportedDevices xmlns="https://homegear.eu/xmlNamespaces/DeviceType">
+		<device id="0x010f0C021003">
+			<description>Fibaro Smoke Sensor ver 3.2 - 3.3</description>
+			<typeNumber>19</typeNumber>
+		</device>
+	</supportedDevices>
+	<properties>
+		<timeout>7200</timeout>
+		<receiveMode>wakeUp</receiveMode>
+		<hasBattery>true</hasBattery>
+	</properties>
+  <functions xmlns="https://homegear.eu/xmlNamespaces/DeviceType">
+    <function xmlns="https://homegear.eu/xmlNamespaces/FunctionGroupType" channel="0" type="MAINTENANCE">
+      <properties>
+        <internal>true</internal>
+      </properties>
+      <configParameters>ZWaveConfig</configParameters>
+      <variables>maint_ch_values</variables>
+    </function>
+    <function xmlns="https://homegear.eu/xmlNamespaces/FunctionGroupType" channel="1" type="Configuration">
+      <variables>ZWaveConfigVariables</variables>
+    </function>
+  </functions>
+  <packets>
+
+		<packet id="CONFIG_SMOKE_SENSITIVITY_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_SMOKE_SENSITIVITY</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SMOKE_SENSITIVITY_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SMOKE_SENSITIVITY_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_SMOKE_SENSITIVITY</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+
+		<packet id="CONFIG_ZWAVE_NOTIFICATION_STATUS_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>2</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_ZWAVE_NOTIFICATION_STATUS</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_ZWAVE_NOTIFICATION_STATUS_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>2</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_ZWAVE_NOTIFICATION_STATUS_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>2</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_ZWAVE_NOTIFICATION_STATUS</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+
+		<packet id="CONFIG_VISUAL_INDICATOR_NOTIFICATION_STATUS_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>3</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_VISUAL_INDICATOR_NOTIFICATION_STATUS</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_VISUAL_INDICATOR_NOTIFICATION_STATUS_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>3</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_VISUAL_INDICATOR_NOTIFICATION_STATUS_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>3</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_VISUAL_INDICATOR_NOTIFICATION_STATUS</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+
+		<packet id="CONFIG_SOUND_NOTIFICATION_STATUS_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>4</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_SOUND_NOTIFICATION_STATUS</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SOUND_NOTIFICATION_STATUS_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>4</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SOUND_NOTIFICATION_STATUS_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>4</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_SOUND_NOTIFICATION_STATUS</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+
+		<packet id="CONFIG_BASIC_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>10</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_BASIC</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_BASIC_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>10</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_BASIC_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>10</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_BASIC</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+
+		<packet id="CONFIG_BASIC_ON_FRAME_VALUE_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>11</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>16</bitSize>
+					<parameterId>CONFIG_BASIC_ON_FRAME_VALUE</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_BASIC_ON_FRAME_VALUE_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>11</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_BASIC_ON_FRAME_VALUE_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>11</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>2</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>16</bitSize>
+					<parameterId>CONFIG_BASIC_ON_FRAME_VALUE</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+
+		<packet id="CONFIG_BASIC_OFF_FRAME_VALUE_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>12</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>16</bitSize>
+					<parameterId>CONFIG_BASIC_OFF_FRAME_VALUE</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_BASIC_OFF_FRAME_VALUE_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>12</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_BASIC_OFF_FRAME_VALUE_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>12</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>2</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>16</bitSize>
+					<parameterId>CONFIG_BASIC_OFF_FRAME_VALUE</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+
+		<packet id="CONFIG_ALARM_BROADCAST_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>13</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_ALARM_BROADCAST</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_ALARM_BROADCAST_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>13</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_ALARM_BROADCAST_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>13</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_ALARM_BROADCAST</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+
+		<packet id="CONFIG_SECURITY_MODE_ASSOCIATIONS_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>14</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_SECURITY_MODE_ASSOCIATIONS</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SECURITY_MODE_ASSOCIATIONS_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>14</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SECURITY_MODE_ASSOCIATIONS_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>14</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_SECURITY_MODE_ASSOCIATIONS</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+
+		<packet id="CONFIG_TEMPERATURE_REPORT_INTERVAL_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>20</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>16</bitSize>
+					<parameterId>CONFIG_TEMPERATURE_REPORT_INTERVAL</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_TEMPERATURE_REPORT_INTERVAL_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>20</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_TEMPERATURE_REPORT_INTERVAL_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>20</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>2</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>16</bitSize>
+					<parameterId>CONFIG_TEMPERATURE_REPORT_INTERVAL</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+
+		<packet id="CONFIG_TEMPERATURE_REPORT_HYSTERESIS_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>21</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_TEMPERATURE_REPORT_HYSTERESIS</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_TEMPERATURE_REPORT_HYSTERESIS_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>21</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_TEMPERATURE_REPORT_HYSTERESIS_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>21</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_TEMPERATURE_REPORT_HYSTERESIS</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+
+		<packet id="CONFIG_TEMPERATURE_THRESHOLD_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>30</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_TEMPERATURE_THRESHOLD</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_TEMPERATURE_THRESHOLD_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>30</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_TEMPERATURE_THRESHOLD_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>30</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_TEMPERATURE_THRESHOLD</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+
+		<packet id="CONFIG_EXCESS_TEMPERATURE_SIGNALING_INTERVAL_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>31</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>16</bitSize>
+					<parameterId>CONFIG_EXCESS_TEMPERATURE_SIGNALING_INTERVAL</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_EXCESS_TEMPERATURE_SIGNALING_INTERVAL_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>31</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_EXCESS_TEMPERATURE_SIGNALING_INTERVAL_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>31</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>2</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>16</bitSize>
+					<parameterId>CONFIG_EXCESS_TEMPERATURE_SIGNALING_INTERVAL</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+
+		<packet id="CONFIG_LACK_OF_ZWAVE_RANGE_INDICATION_INTERVAL_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>32</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>16</bitSize>
+					<parameterId>CONFIG_LACK_OF_ZWAVE_RANGE_INDICATION_INTERVAL</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_LACK_OF_ZWAVE_RANGE_INDICATION_INTERVAL_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>32</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_LACK_OF_ZWAVE_RANGE_INDICATION_INTERVAL_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>32</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>2</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>16</bitSize>
+					<parameterId>CONFIG_LACK_OF_ZWAVE_RANGE_INDICATION_INTERVAL</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+
+
+  </packets>
+  <parameterGroups xmlns="https://homegear.eu/xmlNamespaces/DeviceType">
+    <configParameters id="ZWaveConfig">
+    </configParameters>
+    <variables id="maint_ch_values">
+      <parameter id="UNREACH">
+        <properties>
+          <readable>true</readable>
+          <writeable>false</writeable>
+          <service>true</service>
+        </properties>
+        <logicalBoolean />
+        <physicalBoolean>
+          <operationType>internal</operationType>
+        </physicalBoolean>
+      </parameter>
+      <parameter id="STICKY_UNREACH">
+        <properties>
+          <readable>true</readable>
+          <writeable>true</writeable>
+          <service>true</service>
+          <sticky>true</sticky>
+        </properties>
+        <logicalBoolean />
+        <physicalBoolean>
+          <operationType>internal</operationType>
+        </physicalBoolean>
+      </parameter>
+    </variables>
+    <variables id="ZWaveConfigVariables">
+
+			<parameter id="CONFIG_SMOKE_SENSITIVITY">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>2</defaultValue>
+					<value>
+							<id>High</id>
+							<index>0x1</index>
+					</value>
+					<value>
+							<id>Medium</id>
+							<index>0x2</index>
+					</value>
+					<value>
+							<id>Low</id>
+							<index>0x3</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_SMOKE_SENSITIVITY">
+						<operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_SMOKE_SENSITIVITY_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_SMOKE_SENSITIVITY_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_SMOKE_SENSITIVITY_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+
+			<parameter id="CONFIG_ZWAVE_NOTIFICATION_STATUS">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>0</defaultValue>
+					<value>
+							<id>AllDisabled</id>
+							<index>0x0</index>
+					</value>
+					<value>
+							<id>CasingOpeningEnabled</id>
+							<index>0x1</index>
+					</value>
+					<value>
+							<id>ExceedingTemperatureThresholdEnabled</id>
+							<index>0x2</index>
+					</value>
+					<value>
+							<id>AllEnabled</id>
+							<index>0x3</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_ZWAVE_NOTIFICATION_STATUS">
+						<operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_ZWAVE_NOTIFICATION_STATUS_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_ZWAVE_NOTIFICATION_STATUS_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_ZWAVE_NOTIFICATION_STATUS_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+
+			<parameter id="CONFIG_VISUAL_INDICATOR_NOTIFICATION_STATUS">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>0</defaultValue>
+					<value>
+							<id>AllDisabled</id>
+							<index>0x0</index>
+					</value>
+					<value>
+							<id>CasingOpeningEnabled</id>
+							<index>0x1</index>
+					</value>
+					<value>
+							<id>ExceedingTemperatureThresholdEnabled</id>
+							<index>0x2</index>
+					</value>
+					<value>
+							<id>CasingOpeningAndExceedingTemperatureThresholdEnabled</id>
+							<index>0x3</index>
+					</value>
+					<value>
+							<id>LackOfZwaveRangeEnabled</id>
+							<index>0x4</index>
+					</value>
+					<value>
+							<id>LackOfZwaveRangeAndCasingOpeningEnabled</id>
+							<index>0x5</index>
+					</value>
+					<value>
+							<id>LackOfZwaveRangeAndExceedingTemperatureThresholdEnabled</id>
+							<index>0x6</index>
+					</value>
+					<value>
+							<id>AllEnabled</id>
+							<index>0x7</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_VISUAL_INDICATOR_NOTIFICATION_STATUS">
+						<operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_VISUAL_INDICATOR_NOTIFICATION_STATUS_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_VISUAL_INDICATOR_NOTIFICATION_STATUS_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_VISUAL_INDICATOR_NOTIFICATION_STATUS_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+
+			<parameter id="CONFIG_SOUND_NOTIFICATION_STATUS">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>0</defaultValue>
+					<value>
+							<id>AllDisabled</id>
+							<index>0x0</index>
+					</value>
+					<value>
+							<id>CasingOpeningEnabled</id>
+							<index>0x1</index>
+					</value>
+					<value>
+							<id>ExceedingTemperatureThresholdEnabled</id>
+							<index>0x2</index>
+					</value>
+					<value>
+							<id>CasingOpeningAndExceedingTemperatureThresholdEnabled</id>
+							<index>0x3</index>
+					</value>
+					<value>
+							<id>LackOfZwaveRangeEnabled</id>
+							<index>0x4</index>
+					</value>
+					<value>
+							<id>LackOfZwaveRangeAndCasingOpeningEnabled</id>
+							<index>0x5</index>
+					</value>
+					<value>
+							<id>LackOfZwaveRangeAndExceedingTemperatureThresholdEnabled</id>
+							<index>0x6</index>
+					</value>
+					<value>
+							<id>AllEnabled</id>
+							<index>0x7</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_SOUND_NOTIFICATION_STATUS">
+						<operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_SOUND_NOTIFICATION_STATUS_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_SOUND_NOTIFICATION_STATUS_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_SOUND_NOTIFICATION_STATUS_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+
+			<parameter id="CONFIG_BASIC">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>0</defaultValue>
+					<value>
+							<id>OnAndOffEnabled</id>
+							<index>0x0</index>
+					</value>
+					<value>
+							<id>OnlyOnEnabled</id>
+							<index>0x1</index>
+					</value>
+					<value>
+							<id>OnlyOffEnabled</id>
+							<index>0x2</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_BASIC">
+						<operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_BASIC_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_BASIC_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_BASIC_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+
+			<parameter id="CONFIG_BASIC_ON_FRAME_VALUE">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalDecimal>
+					<defaultValue>255</defaultValue>
+					<minimumValue>0</minimumValue>
+					<maximumValue>255</maximumValue>
+				</logicalDecimal>
+				<physicalInteger groupId="CONFIG_BASIC_ON_FRAME_VALUE">
+					<operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_BASIC_ON_FRAME_VALUE_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_BASIC_ON_FRAME_VALUE_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_BASIC_ON_FRAME_VALUE_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+
+			<parameter id="CONFIG_BASIC_OFF_FRAME_VALUE">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalDecimal>
+					<defaultValue>0</defaultValue>
+					<minimumValue>0</minimumValue>
+					<maximumValue>255</maximumValue>
+				</logicalDecimal>
+				<physicalInteger groupId="CONFIG_BASIC_OFF_FRAME_VALUE">
+					<operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_BASIC_OFF_FRAME_VALUE_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_BASIC_OFF_FRAME_VALUE_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_BASIC_OFF_FRAME_VALUE_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+
+			<parameter id="CONFIG_ALARM_BROADCAST">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>0</defaultValue>
+					<value>
+							<id>Inactive</id>
+							<index>0x0</index>
+					</value>
+					<value>
+							<id>OnlySmokeAlarmActive</id>
+							<index>0x1</index>
+					</value>
+					<value>
+							<id>OnlyCasingOpeningActive</id>
+							<index>0x2</index>
+					</value>
+					<value>
+							<id>AllActive</id>
+							<index>0x3</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_ALARM_BROADCAST">
+						<operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_ALARM_BROADCAST_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_ALARM_BROADCAST_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_ALARM_BROADCAST_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+
+			<parameter id="CONFIG_SECURITY_MODE_ASSOCIATIONS">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalDecimal>
+					<defaultValue>15</defaultValue>
+					<minimumValue>0</minimumValue>
+					<maximumValue>15</maximumValue>
+				</logicalDecimal>
+				<physicalInteger groupId="CONFIG_SECURITY_MODE_ASSOCIATIONS">
+					<operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_SECURITY_MODE_ASSOCIATIONS_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_SECURITY_MODE_ASSOCIATIONS_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_SECURITY_MODE_ASSOCIATIONS_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+
+			<parameter id="CONFIG_TEMPERATURE_REPORT_INTERVAL">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalDecimal>
+					<defaultValue>1</defaultValue>
+					<minimumValue>0</minimumValue>
+					<maximumValue>8640</maximumValue>
+				</logicalDecimal>
+				<physicalInteger groupId="CONFIG_TEMPERATURE_REPORT_INTERVAL">
+					<operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_TEMPERATURE_REPORT_INTERVAL_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_TEMPERATURE_REPORT_INTERVAL_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_TEMPERATURE_REPORT_INTERVAL_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+
+			<parameter id="CONFIG_TEMPERATURE_REPORT_HYSTERESIS">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+					<unit>°C</unit>
+					<casts>
+						<round>
+							<decimalPlaces>1</decimalPlaces>
+						</round>
+						<decimalIntegerScale>
+							<factor>10</factor>
+							<offset>0</offset>
+						</decimalIntegerScale>
+					</casts>
+				</properties>
+				<logicalDecimal>
+					<defaultValue>1.0</defaultValue>
+					<minimumValue>0.1</minimumValue>
+					<maximumValue>10.0</maximumValue>
+				</logicalDecimal>
+				<physicalInteger groupId="CONFIG_TEMPERATURE_REPORT_HYSTERESIS">
+					<operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_TEMPERATURE_REPORT_HYSTERESIS_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_TEMPERATURE_REPORT_HYSTERESIS_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_TEMPERATURE_REPORT_HYSTERESIS_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+
+			<parameter id="CONFIG_TEMPERATURE_THRESHOLD">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+					<unit>°C</unit>
+				</properties>
+				<logicalDecimal>
+					<defaultValue>55</defaultValue>
+					<minimumValue>1</minimumValue>
+					<maximumValue>100</maximumValue>
+				</logicalDecimal>
+				<physicalInteger groupId="CONFIG_TEMPERATURE_THRESHOLD">
+					<operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_TEMPERATURE_THRESHOLD_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_TEMPERATURE_THRESHOLD_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_TEMPERATURE_THRESHOLD_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+
+			<parameter id="CONFIG_EXCESS_TEMPERATURE_SIGNALING_INTERVAL">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalDecimal>
+					<defaultValue>1</defaultValue>
+					<minimumValue>0</minimumValue>
+					<maximumValue>8640</maximumValue>
+				</logicalDecimal>
+				<physicalInteger groupId="CONFIG_EXCESS_TEMPERATURE_SIGNALING_INTERVAL">
+					<operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_EXCESS_TEMPERATURE_SIGNALING_INTERVAL_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_EXCESS_TEMPERATURE_SIGNALING_INTERVAL_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_EXCESS_TEMPERATURE_SIGNALING_INTERVAL_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+
+			<parameter id="CONFIG_LACK_OF_ZWAVE_RANGE_INDICATION_INTERVAL">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalDecimal>
+					<defaultValue>180</defaultValue>
+					<minimumValue>0</minimumValue>
+					<maximumValue>8640</maximumValue>
+				</logicalDecimal>
+				<physicalInteger groupId="CONFIG_LACK_OF_ZWAVE_RANGE_INDICATION_INTERVAL">
+					<operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_LACK_OF_ZWAVE_RANGE_INDICATION_INTERVAL_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_LACK_OF_ZWAVE_RANGE_INDICATION_INTERVAL_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_LACK_OF_ZWAVE_RANGE_INDICATION_INTERVAL_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+
+    </variables>
+	</parameterGroups>
+</homegearDevice>

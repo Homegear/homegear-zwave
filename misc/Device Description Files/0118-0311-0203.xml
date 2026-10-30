@@ -1,0 +1,449 @@
+<?xml version="1.0" encoding="utf-8"?>
+<homegearDevice xmlns="https://homegear.eu/xmlNamespaces/HomegearDevice" version="1">
+	<supportedDevices xmlns="https://homegear.eu/xmlNamespaces/DeviceType">
+		<device id="0x011803110203">
+			<description>TKB Wall Switch</description>
+			<typeNumber>14</typeNumber>
+		</device>
+	</supportedDevices>
+	<properties>
+		<hasBattery>false</hasBattery>
+	</properties>
+	<functions xmlns="https://homegear.eu/xmlNamespaces/DeviceType">
+		<function xmlns="https://homegear.eu/xmlNamespaces/FunctionGroupType" channel="0" type="MAINTENANCE">
+			<properties>
+				<internal>true</internal>
+			</properties>
+			<configParameters>ZWaveConfig</configParameters>
+			<variables>maint_ch_values</variables>
+		</function>
+		<function xmlns="https://homegear.eu/xmlNamespaces/FunctionGroupType" channel="1" type="Configuration">
+			<variables>ZWaveConfigVariables</variables>
+		</function>
+	</functions>
+	<packets>
+		<packet id="CONFIG_NIGHT_LIGHT_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_NIGHT_LIGHT</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_NIGHT_LIGHT_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_NIGHT_LIGHT_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_NIGHT_LIGHT</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_MEMORY_FUNCTION_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>2</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_MEMORY_FUNCTION</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_MEMORY_FUNCTION_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>2</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_MEMORY_FUNCTION_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>2</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_MEMORY_FUNCTION</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_INVERT_SWITCH_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>3</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_INVERT_SWITCH</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_INVERT_SWITCH_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>3</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_INVERT_SWITCH_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>3</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_INVERT_SWITCH</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_LED_TRANSMISSION_INDICATION_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>4</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_LED_TRANSMISSION_INDICATION</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_LED_TRANSMISSION_INDICATION_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>4</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_LED_TRANSMISSION_INDICATION_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>4</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_LED_TRANSMISSION_INDICATION</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SUSPEND_GROUP4_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>5</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_SUSPEND_GROUP4</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SUSPEND_GROUP4_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>5</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SUSPEND_GROUP4_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>5</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_SUSPEND_GROUP4</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+	</packets>
+	<parameterGroups xmlns="https://homegear.eu/xmlNamespaces/DeviceType">
+		<configParameters id="ZWaveConfig">
+		</configParameters>
+		<variables id="maint_ch_values">
+			<parameter id="UNREACH">
+				<properties>
+					<readable>true</readable>
+					<writeable>false</writeable>
+					<service>true</service>
+				</properties>
+				<logicalBoolean />
+				<physicalBoolean>
+					<operationType>internal</operationType>
+				</physicalBoolean>
+			</parameter>
+			<parameter id="STICKY_UNREACH">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<service>true</service>
+					<sticky>true</sticky>
+				</properties>
+				<logicalBoolean />
+				<physicalBoolean>
+					<operationType>internal</operationType>
+				</physicalBoolean>
+			</parameter>
+		</variables>
+		<variables id="ZWaveConfigVariables">
+			<parameter id="CONFIG_NIGHT_LIGHT">
+				<properties>
+					<readable>true</readable>
+					<writeable>false</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalBoolean>
+					<defaultValue>true</defaultValue>
+				</logicalBoolean>
+				<physicalInteger groupId="CONFIG_NIGHT_LIGHT">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_NIGHT_LIGHT_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_NIGHT_LIGHT_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_NIGHT_LIGHT_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_MEMORY_FUNCTION">
+				<properties>
+					<readable>true</readable>
+					<writeable>false</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalBoolean>
+					<defaultValue>true</defaultValue>
+				</logicalBoolean>
+				<physicalInteger groupId="CONFIG_MEMORY_FUNCTION">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_MEMORY_FUNCTION_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_MEMORY_FUNCTION_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_MEMORY_FUNCTION_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_INVERT_SWITCH">
+				<properties>
+					<readable>true</readable>
+					<writeable>false</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalBoolean>
+					<defaultValue>false</defaultValue>
+				</logicalBoolean>
+				<physicalInteger groupId="CONFIG_INVERT_SWITCH">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_INVERT_SWITCH_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_INVERT_SWITCH_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_INVERT_SWITCH_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_LED_TRANSMISSION_INDICATION">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>1</defaultValue>
+					<value>
+					    <id>NoFlicker</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>FlickerOneSecond</id>
+					    <index>1</index>
+					</value>
+					<value>
+					    <id>FlickerAllTransmissionTime</id>
+					    <index>2</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_LED_TRANSMISSION_INDICATION">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_LED_TRANSMISSION_INDICATION_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_LED_TRANSMISSION_INDICATION_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_LED_TRANSMISSION_INDICATION_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_SUSPEND_GROUP4">
+				<properties>
+					<readable>true</readable>
+					<writeable>false</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalBoolean>
+					<defaultValue>false</defaultValue>
+				</logicalBoolean>
+				<physicalInteger groupId="CONFIG_SUSPEND_GROUP4">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_SUSPEND_GROUP4_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_SUSPEND_GROUP4_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_SUSPEND_GROUP4_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+		</variables>
+	</parameterGroups>
+</homegearDevice>

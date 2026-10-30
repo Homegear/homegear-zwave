@@ -1,0 +1,1147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<homegearDevice xmlns="https://homegear.eu/xmlNamespaces/HomegearDevice" version="1">
+	<supportedDevices xmlns="https://homegear.eu/xmlNamespaces/DeviceType">
+		<device id="0x000200038010">
+			<description>Devolo Wall Thermostat</description>
+			<typeNumber>7</typeNumber>
+		</device>
+	</supportedDevices>
+	<properties>
+		<timeout>7200</timeout>
+		<receiveMode>wakeUp</receiveMode>
+		<hasBattery>true</hasBattery>
+	</properties>
+	<functions xmlns="https://homegear.eu/xmlNamespaces/DeviceType">
+		<function xmlns="https://homegear.eu/xmlNamespaces/FunctionGroupType" channel="0" type="MAINTENANCE">
+			<properties>
+				<internal>true</internal>
+			</properties>
+			<configParameters>ZWaveConfig</configParameters>
+			<variables>maint_ch_values</variables>
+		</function>
+		<function xmlns="https://homegear.eu/xmlNamespaces/FunctionGroupType" channel="1" type="Measurements">
+			<variables>ZWaveVariables</variables>
+		</function>
+		<function xmlns="https://homegear.eu/xmlNamespaces/FunctionGroupType" channel="2" type="Configuration">
+			<variables>ZWaveConfigVariables</variables>
+		</function>
+	</functions>
+	<packets>
+		<packet id="TEMPERATURE_INFO">
+			<direction>toCentral</direction>
+			<type>0x3105</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>16</bitSize>
+					<parameterId>TEMPERATURE</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="TEMPERATURE_GET">
+			<direction>fromCentral</direction>
+			<type>0x3104</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="THERMOSTAT_SETPOINT_HEATING_INFO">
+			<direction>toCentral</direction>
+			<type>0x4303</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>34</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>16</bitSize>
+					<parameterId>THERMOSTAT_SETPOINT_HEATING</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="THERMOSTAT_SETPOINT_HEATING_GET">
+			<direction>fromCentral</direction>
+			<type>0x4302</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="THERMOSTAT_SETPOINT_HEATING_SET">
+			<direction>fromCentral</direction>
+			<type>0x4301</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>34</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>16</bitSize>
+					<parameterId>THERMOSTAT_SETPOINT_HEATING</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_TEMPERATURE_REPORT_THRESHOLD_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>16</bitSize>
+					<parameterId>CONFIG_TEMPERATURE_REPORT_THRESHOLD</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_TEMPERATURE_REPORT_THRESHOLD_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_TEMPERATURE_REPORT_THRESHOLD_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>2</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>16</bitSize>
+					<parameterId>CONFIG_TEMPERATURE_REPORT_THRESHOLD</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SETPOINT_DISPLAY_RESOLUTION_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>2</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>16</bitSize>
+					<parameterId>CONFIG_SETPOINT_DISPLAY_RESOLUTION</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SETPOINT_DISPLAY_RESOLUTION_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>2</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SETPOINT_DISPLAY_RESOLUTION_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>2</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>2</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>16</bitSize>
+					<parameterId>CONFIG_SETPOINT_DISPLAY_RESOLUTION</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_MIN_SETPOINT_AND_OVERRIDE_LIMIT_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>3</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>16</bitSize>
+					<parameterId>CONFIG_MIN_SETPOINT_AND_OVERRIDE_LIMIT</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_MIN_SETPOINT_AND_OVERRIDE_LIMIT_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>3</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_MIN_SETPOINT_AND_OVERRIDE_LIMIT_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>3</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>2</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>16</bitSize>
+					<parameterId>CONFIG_MIN_SETPOINT_AND_OVERRIDE_LIMIT</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_MAX_SETPOINT_AND_OVERRIDE_LIMIT_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>4</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>16</bitSize>
+					<parameterId>CONFIG_MAX_SETPOINT_AND_OVERRIDE_LIMIT</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_MAX_SETPOINT_AND_OVERRIDE_LIMIT_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>4</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_MAX_SETPOINT_AND_OVERRIDE_LIMIT_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>4</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>2</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>16</bitSize>
+					<parameterId>CONFIG_MAX_SETPOINT_AND_OVERRIDE_LIMIT</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SETPOINT_CONTROL_FUNCTION_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>6</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_SETPOINT_CONTROL_FUNCTION</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SETPOINT_CONTROL_FUNCTION_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>6</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SETPOINT_CONTROL_FUNCTION_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>6</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_SETPOINT_CONTROL_FUNCTION</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_TEMPORARILY_OVERRIDE_SCHED_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>7</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_TEMPORARILY_OVERRIDE_SCHED</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_TEMPORARILY_OVERRIDE_SCHED_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>7</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_TEMPORARILY_OVERRIDE_SCHED_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>7</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_TEMPORARILY_OVERRIDE_SCHED</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SETPOINT_TYPE_IN_THERMOSTAT_SETPOINT_REPORTS_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>8</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_SETPOINT_TYPE_IN_THERMOSTAT_SETPOINT_REPORTS</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SETPOINT_TYPE_IN_THERMOSTAT_SETPOINT_REPORTS_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>8</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SETPOINT_TYPE_IN_THERMOSTAT_SETPOINT_REPORTS_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>8</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_SETPOINT_TYPE_IN_THERMOSTAT_SETPOINT_REPORTS</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_LED_ON_TIME_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>9</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_LED_ON_TIME</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_LED_ON_TIME_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>9</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_LED_ON_TIME_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>9</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_LED_ON_TIME</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_LED_FLASH_PERIOD_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>5</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>16</bitSize>
+					<parameterId>CONFIG_LED_FLASH_PERIOD</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_LED_FLASH_PERIOD_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>5</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_LED_FLASH_PERIOD_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>5</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>2</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>16</bitSize>
+					<parameterId>CONFIG_LED_FLASH_PERIOD</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_LED_FLASHES_NUMBER_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>10</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_LED_FLASHES_NUMBER</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_LED_FLASHES_NUMBER_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>10</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_LED_FLASHES_NUMBER_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>10</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_LED_FLASHES_NUMBER</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_LED_COLOR_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>11</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_LED_COLOR</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_LED_COLOR_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>11</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_LED_COLOR_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>11</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_LED_COLOR</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+	</packets>
+	<parameterGroups xmlns="https://homegear.eu/xmlNamespaces/DeviceType">
+		<configParameters id="ZWaveConfig">
+		</configParameters>
+		<variables id="maint_ch_values">
+			<parameter id="UNREACH">
+				<properties>
+					<readable>true</readable>
+					<writeable>false</writeable>
+					<service>true</service>
+				</properties>
+				<logicalBoolean />
+				<physicalBoolean>
+					<operationType>internal</operationType>
+				</physicalBoolean>
+			</parameter>
+			<parameter id="STICKY_UNREACH">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<service>true</service>
+					<sticky>true</sticky>
+				</properties>
+				<logicalBoolean />
+				<physicalBoolean>
+					<operationType>internal</operationType>
+				</physicalBoolean>
+			</parameter>
+		</variables>
+		<variables id="ZWaveVariables">
+			<parameter id="TEMPERATURE">
+				<properties>
+					<readable>true</readable>
+					<writeable>false</writeable>
+					<!-- Physical type is signed -->
+					<signed>true</signed>
+					<unit>°C</unit>
+					<casts>
+						<round>
+							<decimalPlaces>2</decimalPlaces>
+						</round>
+						<decimalIntegerScale>
+							<factor>100</factor>
+							<offset>0</offset>
+						</decimalIntegerScale>
+					</casts>
+				</properties>
+				<logicalDecimal>
+					<minimumValue>-20.0</minimumValue>
+					<maximumValue>50.0</maximumValue>
+				</logicalDecimal>
+				<physicalInteger groupId="TEMPERATURE">
+					<operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="TEMPERATURE_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="TEMPERATURE_GET">
+						<type>get</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="THERMOSTAT_SETPOINT_HEATING">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is signed -->
+					<signed>true</signed>
+					<unit>°C</unit>
+					<casts>
+						<round>
+							<decimalPlaces>1</decimalPlaces>
+						</round>
+						<decimalIntegerScale>
+							<factor>10</factor>
+							<offset>0</offset>
+						</decimalIntegerScale>
+					</casts>
+				</properties>
+				<logicalDecimal>
+					<minimumValue>12.0</minimumValue>
+					<maximumValue>28.0</maximumValue>
+				</logicalDecimal>
+				<physicalInteger groupId="THERMOSTAT_SETPOINT_HEATING">
+					<operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="THERMOSTAT_SETPOINT_HEATING_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="THERMOSTAT_SETPOINT_HEATING_GET">
+						<type>get</type>
+					</packet>
+					<packet id="THERMOSTAT_SETPOINT_HEATING_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+		</variables>
+		<variables id="ZWaveConfigVariables">
+			<parameter id="CONFIG_TEMPERATURE_REPORT_THRESHOLD">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+					<unit>°C</unit>
+					<casts>
+						<round>
+							<decimalPlaces>1</decimalPlaces>
+						</round>
+						<decimalIntegerScale>
+							<factor>10</factor>
+							<offset>0</offset>
+						</decimalIntegerScale>
+					</casts>
+				</properties>
+				<logicalDecimal>
+					<defaultValue>0.5</defaultValue>
+					<minimumValue>0.1</minimumValue>
+					<maximumValue>10.0</maximumValue>
+				</logicalDecimal>
+				<physicalInteger groupId="CONFIG_TEMPERATURE_REPORT_THRESHOLD">
+					<operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_TEMPERATURE_REPORT_THRESHOLD_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_TEMPERATURE_REPORT_THRESHOLD_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_TEMPERATURE_REPORT_THRESHOLD_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_SETPOINT_DISPLAY_RESOLUTION">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+					<unit>°C</unit>
+					<casts>
+						<round>
+							<decimalPlaces>1</decimalPlaces>
+						</round>
+						<decimalIntegerScale>
+							<factor>10</factor>
+							<offset>0</offset>
+						</decimalIntegerScale>
+					</casts>
+				</properties>
+				<logicalDecimal>
+					<defaultValue>0.5</defaultValue>
+					<minimumValue>0.1</minimumValue>
+					<maximumValue>10.0</maximumValue>
+				</logicalDecimal>
+				<physicalInteger groupId="CONFIG_SETPOINT_DISPLAY_RESOLUTION">
+					<operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_SETPOINT_DISPLAY_RESOLUTION_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_SETPOINT_DISPLAY_RESOLUTION_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_SETPOINT_DISPLAY_RESOLUTION_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_MIN_SETPOINT_AND_OVERRIDE_LIMIT">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+					<unit>°C</unit>
+				</properties>
+				<logicalDecimal>
+					<defaultValue>12</defaultValue>
+					<minimumValue>0</minimumValue>
+					<maximumValue>40</maximumValue>
+				</logicalDecimal>
+				<physicalInteger groupId="CONFIG_MIN_SETPOINT_AND_OVERRIDE_LIMIT">
+					<operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_MIN_SETPOINT_AND_OVERRIDE_LIMIT_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_MIN_SETPOINT_AND_OVERRIDE_LIMIT_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_MIN_SETPOINT_AND_OVERRIDE_LIMIT_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_MAX_SETPOINT_AND_OVERRIDE_LIMIT">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+					<unit>°C</unit>
+				</properties>
+				<logicalDecimal>
+					<defaultValue>28</defaultValue>
+					<minimumValue>0</minimumValue>
+					<maximumValue>40</maximumValue>
+				</logicalDecimal>
+				<physicalInteger groupId="CONFIG_MAX_SETPOINT_AND_OVERRIDE_LIMIT">
+					<operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_MAX_SETPOINT_AND_OVERRIDE_LIMIT_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_MAX_SETPOINT_AND_OVERRIDE_LIMIT_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_MAX_SETPOINT_AND_OVERRIDE_LIMIT_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_SETPOINT_CONTROL_FUNCTION">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>1</defaultValue>
+					<value>
+					    <id>Disable</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Enable</id>
+					    <index>1</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_SETPOINT_CONTROL_FUNCTION">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_SETPOINT_CONTROL_FUNCTION_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_SETPOINT_CONTROL_FUNCTION_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_SETPOINT_CONTROL_FUNCTION_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_TEMPORARILY_OVERRIDE_SCHED">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>1</defaultValue>
+					<value>
+					    <id>Disable</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Enable</id>
+					    <index>1</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_TEMPORARILY_OVERRIDE_SCHED">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_TEMPORARILY_OVERRIDE_SCHED_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_TEMPORARILY_OVERRIDE_SCHED_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_TEMPORARILY_OVERRIDE_SCHED_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_SETPOINT_TYPE_IN_THERMOSTAT_SETPOINT_REPORTS">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>1</defaultValue>
+					<value>
+					    <id>Heating</id>
+					    <index>1</index>
+					</value>
+					<value>
+					    <id>Cooling</id>
+					    <index>2</index>
+					</value>
+					<value>
+					    <id>AutoChangeover</id>
+					    <index>10</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_SETPOINT_TYPE_IN_THERMOSTAT_SETPOINT_REPORTS">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_SETPOINT_TYPE_IN_THERMOSTAT_SETPOINT_REPORTS_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_SETPOINT_TYPE_IN_THERMOSTAT_SETPOINT_REPORTS_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_SETPOINT_TYPE_IN_THERMOSTAT_SETPOINT_REPORTS_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_LED_ON_TIME">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+					<unit>ms</unit>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>1</defaultValue>
+					<value>
+					    <id>100</id>
+					    <index>1</index>
+					</value>
+					<value>
+					    <id>200</id>
+					    <index>2</index>
+					</value>
+					<value>
+					    <id>300</id>
+					    <index>3</index>
+					</value>
+					<value>
+					    <id>400</id>
+					    <index>4</index>
+					</value>
+					<value>
+					    <id>500</id>
+					    <index>5</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_LED_ON_TIME">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_LED_ON_TIME_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_LED_ON_TIME_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_LED_ON_TIME_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_LED_FLASH_PERIOD">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+					<unit>second</unit>
+				</properties>
+				<logicalDecimal>
+					<defaultValue>1</defaultValue>
+					<minimumValue>0</minimumValue>
+					<maximumValue>65535</maximumValue>
+				</logicalDecimal>
+				<physicalInteger groupId="CONFIG_LED_FLASH_PERIOD">
+					<operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_LED_FLASH_PERIOD_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_LED_FLASH_PERIOD_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_LED_FLASH_PERIOD_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_LED_FLASHES_NUMBER">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+					<unit>flash</unit>
+				</properties>
+				<logicalDecimal>
+					<defaultValue>1</defaultValue>
+					<minimumValue>0</minimumValue>
+					<maximumValue>255</maximumValue>
+				</logicalDecimal>
+				<physicalInteger groupId="CONFIG_LED_FLASHES_NUMBER">
+					<operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_LED_FLASHES_NUMBER_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_LED_FLASHES_NUMBER_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_LED_FLASHES_NUMBER_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_LED_COLOR">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>1</defaultValue>
+					<value>
+					    <id>Green</id>
+					    <index>1</index>
+					</value>
+					<value>
+					    <id>Red</id>
+					    <index>2</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_LED_COLOR">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_LED_COLOR_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_LED_COLOR_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_LED_COLOR_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+		</variables>
+	</parameterGroups>
+</homegearDevice>

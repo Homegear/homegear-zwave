@@ -1,0 +1,3976 @@
+<?xml version="1.0" encoding="utf-8"?>
+<homegearDevice xmlns="https://homegear.eu/xmlNamespaces/HomegearDevice" version="1">
+	<supportedDevices xmlns="https://homegear.eu/xmlNamespaces/DeviceType">
+		<device id="0x010f02031000">
+			<description>Fibaro Double Switch 2 Root Device</description>
+			<typeNumber>12</typeNumber>
+		</device>
+	</supportedDevices>
+	<properties>
+		<hasBattery>false</hasBattery>
+	</properties>
+	<functions xmlns="https://homegear.eu/xmlNamespaces/DeviceType">
+		<function xmlns="https://homegear.eu/xmlNamespaces/FunctionGroupType" channel="0" type="MAINTENANCE">
+			<properties>
+				<internal>true</internal>
+			</properties>
+			<configParameters>ZWaveConfig</configParameters>
+			<variables>maint_ch_values</variables>
+		</function>
+		<function xmlns="https://homegear.eu/xmlNamespaces/FunctionGroupType" channel="1" type="Measurements">
+			<variables>ZWaveVariables</variables>
+		</function>
+		<function xmlns="https://homegear.eu/xmlNamespaces/FunctionGroupType" channel="2" type="Configuration">
+			<variables>ZWaveConfigVariables</variables>
+		</function>
+	</functions>
+	<packets>
+		<packet id="ALARM_START_SET">
+			<direction>fromCentral</direction>
+			<type>0x7105</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>16</bitSize>
+					<constValueInteger>0</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>0</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>24</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>255</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>32</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>ALARM_START</parameterId>
+				</element>
+				<element>
+					<bitIndex>40</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>2</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>48</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>0</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="ALARM_STOP_SET">
+			<direction>fromCentral</direction>
+			<type>0x7105</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>16</bitSize>
+					<constValueInteger>0</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>0</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>24</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>254</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>32</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>ALARM_STOP</parameterId>
+				</element>
+				<element>
+					<bitIndex>40</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>0</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>48</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>0</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="ENERGY_INFO">
+			<direction>toCentral</direction>
+			<type>0x3202</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>33</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>68</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>32</bitSize>
+					<parameterId>ENERGY</parameterId>
+				</element>
+				<element>
+					<bitIndex>48</bitIndex>
+					<bitSize>16</bitSize>
+					<constValueInteger>0</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="ENERGY_GET">
+			<direction>fromCentral</direction>
+			<type>0x3201</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>0</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="POWER_INFO">
+			<direction>toCentral</direction>
+			<type>0x3202</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>33</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>50</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>16</bitSize>
+					<parameterId>POWER</parameterId>
+				</element>
+				<element>
+					<bitIndex>32</bitIndex>
+					<bitSize>16</bitSize>
+					<constValueInteger>0</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="POWER_GET">
+			<direction>fromCentral</direction>
+			<type>0x3201</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>16</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_RESTORE_STATE_AFTER_POWER_FAILURE_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>9</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_RESTORE_STATE_AFTER_POWER_FAILURE</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_RESTORE_STATE_AFTER_POWER_FAILURE_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>9</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_RESTORE_STATE_AFTER_POWER_FAILURE_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>9</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_RESTORE_STATE_AFTER_POWER_FAILURE</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_FIRST_CHANNEL_OPERATING_MODE_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>10</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_FIRST_CHANNEL_OPERATING_MODE</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_FIRST_CHANNEL_OPERATING_MODE_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>10</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_FIRST_CHANNEL_OPERATING_MODE_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>10</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_FIRST_CHANNEL_OPERATING_MODE</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_FIRST_CHANNEL_REACTION_TO_SWITCH_FOR_DELAYAUTO_ONOFF_MODES_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>11</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_FIRST_CHANNEL_REACTION_TO_SWITCH_FOR_DELAYAUTO_ONOFF_MODES</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_FIRST_CHANNEL_REACTION_TO_SWITCH_FOR_DELAYAUTO_ONOFF_MODES_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>11</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_FIRST_CHANNEL_REACTION_TO_SWITCH_FOR_DELAYAUTO_ONOFF_MODES_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>11</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_FIRST_CHANNEL_REACTION_TO_SWITCH_FOR_DELAYAUTO_ONOFF_MODES</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_FIRST_CHANNEL_TIME_PARAM_FOR_DELAYAUTO_ONOFF_MODES_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>12</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>16</bitSize>
+					<parameterId>CONFIG_FIRST_CHANNEL_TIME_PARAM_FOR_DELAYAUTO_ONOFF_MODES</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_FIRST_CHANNEL_TIME_PARAM_FOR_DELAYAUTO_ONOFF_MODES_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>12</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_FIRST_CHANNEL_TIME_PARAM_FOR_DELAYAUTO_ONOFF_MODES_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>12</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>2</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>16</bitSize>
+					<parameterId>CONFIG_FIRST_CHANNEL_TIME_PARAM_FOR_DELAYAUTO_ONOFF_MODES</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_FIRST_CHANNEL_PULSE_TIME_FOR_FLASHING_MODE_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>13</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>16</bitSize>
+					<parameterId>CONFIG_FIRST_CHANNEL_PULSE_TIME_FOR_FLASHING_MODE</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_FIRST_CHANNEL_PULSE_TIME_FOR_FLASHING_MODE_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>13</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_FIRST_CHANNEL_PULSE_TIME_FOR_FLASHING_MODE_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>13</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>2</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>16</bitSize>
+					<parameterId>CONFIG_FIRST_CHANNEL_PULSE_TIME_FOR_FLASHING_MODE</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SECOND_CHANNEL_OPERATING_MODE_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>15</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_SECOND_CHANNEL_OPERATING_MODE</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SECOND_CHANNEL_OPERATING_MODE_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>15</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SECOND_CHANNEL_OPERATING_MODE_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>15</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_SECOND_CHANNEL_OPERATING_MODE</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SECOND_CHANNEL_REACTION_TO_SWITCH_FOR_DELAYAUTO_ONOFF_MODES_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>16</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_SECOND_CHANNEL_REACTION_TO_SWITCH_FOR_DELAYAUTO_ONOFF_MODES</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SECOND_CHANNEL_REACTION_TO_SWITCH_FOR_DELAYAUTO_ONOFF_MODES_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>16</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SECOND_CHANNEL_REACTION_TO_SWITCH_FOR_DELAYAUTO_ONOFF_MODES_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>16</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_SECOND_CHANNEL_REACTION_TO_SWITCH_FOR_DELAYAUTO_ONOFF_MODES</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SECOND_CHANNEL_TIME_PARAM_FOR_DELAYAUTO_ONOFF_MODES_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>17</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>16</bitSize>
+					<parameterId>CONFIG_SECOND_CHANNEL_TIME_PARAM_FOR_DELAYAUTO_ONOFF_MODES</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SECOND_CHANNEL_TIME_PARAM_FOR_DELAYAUTO_ONOFF_MODES_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>17</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SECOND_CHANNEL_TIME_PARAM_FOR_DELAYAUTO_ONOFF_MODES_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>17</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>2</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>16</bitSize>
+					<parameterId>CONFIG_SECOND_CHANNEL_TIME_PARAM_FOR_DELAYAUTO_ONOFF_MODES</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SECOND_CHANNEL_PULSE_TIME_FOR_FLASHING_MODE_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>18</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>16</bitSize>
+					<parameterId>CONFIG_SECOND_CHANNEL_PULSE_TIME_FOR_FLASHING_MODE</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SECOND_CHANNEL_PULSE_TIME_FOR_FLASHING_MODE_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>18</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SECOND_CHANNEL_PULSE_TIME_FOR_FLASHING_MODE_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>18</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>2</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>16</bitSize>
+					<parameterId>CONFIG_SECOND_CHANNEL_PULSE_TIME_FOR_FLASHING_MODE</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SWITCH_TYPE_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>20</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_SWITCH_TYPE</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SWITCH_TYPE_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>20</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SWITCH_TYPE_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>20</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_SWITCH_TYPE</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_FLASHING_MODE_SENDS_REPORTS_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>21</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_FLASHING_MODE_SENDS_REPORTS</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_FLASHING_MODE_SENDS_REPORTS_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>21</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_FLASHING_MODE_SENDS_REPORTS_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>21</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_FLASHING_MODE_SENDS_REPORTS</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SECURITY_MODE_ASSOCIATIONS_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>27</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>4</bitSize>
+					<constValueInteger>0</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>20</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_SECURITY_MODE_ASSOCIATIONS_GROUP5</parameterId>
+				</element>
+				<element>
+					<bitIndex>21</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_SECURITY_MODE_ASSOCIATIONS_GROUP4</parameterId>
+				</element>
+				<element>
+					<bitIndex>22</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_SECURITY_MODE_ASSOCIATIONS_GROUP3</parameterId>
+				</element>
+				<element>
+					<bitIndex>23</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_SECURITY_MODE_ASSOCIATIONS_GROUP2</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SECURITY_MODE_ASSOCIATIONS_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>27</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SECURITY_MODE_ASSOCIATIONS_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>27</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>4</bitSize>
+					<constValueInteger>0</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>20</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_SECURITY_MODE_ASSOCIATIONS_GROUP5</parameterId>
+				</element>
+				<element>
+					<bitIndex>21</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_SECURITY_MODE_ASSOCIATIONS_GROUP4</parameterId>
+				</element>
+				<element>
+					<bitIndex>22</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_SECURITY_MODE_ASSOCIATIONS_GROUP3</parameterId>
+				</element>
+				<element>
+					<bitIndex>23</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_SECURITY_MODE_ASSOCIATIONS_GROUP2</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_S1_SWITCH_SCENES_SENT_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>28</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>4</bitSize>
+					<constValueInteger>0</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>20</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_S1_SWITCH_SCENES_SENT_KEYHOLDDOWN_AND_KEYRELEASED</parameterId>
+				</element>
+				<element>
+					<bitIndex>21</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_S1_SWITCH_SCENES_SENT_KEYPRESS3TIMES</parameterId>
+				</element>
+				<element>
+					<bitIndex>22</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_S1_SWITCH_SCENES_SENT_KEYPRESS2TIMES</parameterId>
+				</element>
+				<element>
+					<bitIndex>23</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_S1_SWITCH_SCENES_SENT_KEYPRESS1TIME</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_S1_SWITCH_SCENES_SENT_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>28</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_S1_SWITCH_SCENES_SENT_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>28</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>4</bitSize>
+					<constValueInteger>0</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>20</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_S1_SWITCH_SCENES_SENT_KEYHOLDDOWN_AND_KEYRELEASED</parameterId>
+				</element>
+				<element>
+					<bitIndex>21</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_S1_SWITCH_SCENES_SENT_KEYPRESS3TIMES</parameterId>
+				</element>
+				<element>
+					<bitIndex>22</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_S1_SWITCH_SCENES_SENT_KEYPRESS2TIMES</parameterId>
+				</element>
+				<element>
+					<bitIndex>23</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_S1_SWITCH_SCENES_SENT_KEYPRESS1TIME</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_S2_SWITCH_SCENES_SENT_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>29</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>4</bitSize>
+					<constValueInteger>0</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>20</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_S2_SWITCH_SCENES_SENT_KEYHOLDDOWN_AND_KEYRELEASED</parameterId>
+				</element>
+				<element>
+					<bitIndex>21</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_S2_SWITCH_SCENES_SENT_KEYPRESS3TIMES</parameterId>
+				</element>
+				<element>
+					<bitIndex>22</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_S2_SWITCH_SCENES_SENT_KEYPRESS2TIMES</parameterId>
+				</element>
+				<element>
+					<bitIndex>23</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_S2_SWITCH_SCENES_SENT_KEYPRESS1TIME</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_S2_SWITCH_SCENES_SENT_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>29</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_S2_SWITCH_SCENES_SENT_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>29</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>4</bitSize>
+					<constValueInteger>0</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>20</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_S2_SWITCH_SCENES_SENT_KEYHOLDDOWN_AND_KEYRELEASED</parameterId>
+				</element>
+				<element>
+					<bitIndex>21</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_S2_SWITCH_SCENES_SENT_KEYPRESS3TIMES</parameterId>
+				</element>
+				<element>
+					<bitIndex>22</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_S2_SWITCH_SCENES_SENT_KEYPRESS2TIMES</parameterId>
+				</element>
+				<element>
+					<bitIndex>23</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_S2_SWITCH_SCENES_SENT_KEYPRESS1TIME</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_S1_SWITCH_ASSOCIATIONS_SENT_TO_2ND_AND_3RD_GROUPS_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>30</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>4</bitSize>
+					<constValueInteger>0</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>20</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_S1_SWITCH_ASSOCIATIONS_SENT_TO_2ND_AND_3RD_GROUPS_IGNORE_DOUBLE_CLICK</parameterId>
+				</element>
+				<element>
+					<bitIndex>21</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_S1_SWITCH_ASSOCIATIONS_SENT_TO_2ND_AND_3RD_GROUPS_IGNORE_HOLD_AND_RELEASE</parameterId>
+				</element>
+				<element>
+					<bitIndex>22</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_S1_SWITCH_ASSOCIATIONS_SENT_TO_2ND_AND_3RD_GROUPS_IGNORE_TURN_OFF_ONE_CLICK</parameterId>
+				</element>
+				<element>
+					<bitIndex>23</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_S1_SWITCH_ASSOCIATIONS_SENT_TO_2ND_AND_3RD_GROUPS_IGNORE_TURN_ON_ONE_CLICK</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_S1_SWITCH_ASSOCIATIONS_SENT_TO_2ND_AND_3RD_GROUPS_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>30</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_S1_SWITCH_ASSOCIATIONS_SENT_TO_2ND_AND_3RD_GROUPS_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>30</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>4</bitSize>
+					<constValueInteger>0</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>20</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_S1_SWITCH_ASSOCIATIONS_SENT_TO_2ND_AND_3RD_GROUPS_IGNORE_DOUBLE_CLICK</parameterId>
+				</element>
+				<element>
+					<bitIndex>21</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_S1_SWITCH_ASSOCIATIONS_SENT_TO_2ND_AND_3RD_GROUPS_IGNORE_HOLD_AND_RELEASE</parameterId>
+				</element>
+				<element>
+					<bitIndex>22</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_S1_SWITCH_ASSOCIATIONS_SENT_TO_2ND_AND_3RD_GROUPS_IGNORE_TURN_OFF_ONE_CLICK</parameterId>
+				</element>
+				<element>
+					<bitIndex>23</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_S1_SWITCH_ASSOCIATIONS_SENT_TO_2ND_AND_3RD_GROUPS_IGNORE_TURN_ON_ONE_CLICK</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_S1_SWITCH_SWITCHON_SENT_TO_2ND_AND_3RD_GROUPS_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>31</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>16</bitSize>
+					<parameterId>CONFIG_S1_SWITCH_SWITCHON_SENT_TO_2ND_AND_3RD_GROUPS</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_S1_SWITCH_SWITCHON_SENT_TO_2ND_AND_3RD_GROUPS_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>31</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_S1_SWITCH_SWITCHON_SENT_TO_2ND_AND_3RD_GROUPS_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>31</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>2</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>16</bitSize>
+					<parameterId>CONFIG_S1_SWITCH_SWITCHON_SENT_TO_2ND_AND_3RD_GROUPS</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_S1_SWITCH_SWITCHOFF_SENT_TO_2ND_AND_3RD_GROUPS_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>32</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>16</bitSize>
+					<parameterId>CONFIG_S1_SWITCH_SWITCHOFF_SENT_TO_2ND_AND_3RD_GROUPS</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_S1_SWITCH_SWITCHOFF_SENT_TO_2ND_AND_3RD_GROUPS_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>32</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_S1_SWITCH_SWITCHOFF_SENT_TO_2ND_AND_3RD_GROUPS_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>32</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>2</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>16</bitSize>
+					<parameterId>CONFIG_S1_SWITCH_SWITCHOFF_SENT_TO_2ND_AND_3RD_GROUPS</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_S1_SWITCH_DOUBLECLICK_SENT_TO_2ND_AND_3RD_GROUPS_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>33</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>16</bitSize>
+					<parameterId>CONFIG_S1_SWITCH_DOUBLECLICK_SENT_TO_2ND_AND_3RD_GROUPS</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_S1_SWITCH_DOUBLECLICK_SENT_TO_2ND_AND_3RD_GROUPS_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>33</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_S1_SWITCH_DOUBLECLICK_SENT_TO_2ND_AND_3RD_GROUPS_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>33</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>2</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>16</bitSize>
+					<parameterId>CONFIG_S1_SWITCH_DOUBLECLICK_SENT_TO_2ND_AND_3RD_GROUPS</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_S2_SWITCH_ASSOCIATIONS_SENT_TO_4TH_AND_5TH_GROUPS_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>35</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>4</bitSize>
+					<constValueInteger>0</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>20</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_S2_SWITCH_ASSOCIATIONS_SENT_TO_4TH_AND_5TH_GROUPS_IGNORE_DOUBLE_CLICK</parameterId>
+				</element>
+				<element>
+					<bitIndex>21</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_S2_SWITCH_ASSOCIATIONS_SENT_TO_4TH_AND_5TH_GROUPS_IGNORE_HOLD_AND_RELEASE</parameterId>
+				</element>
+				<element>
+					<bitIndex>22</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_S2_SWITCH_ASSOCIATIONS_SENT_TO_4TH_AND_5TH_GROUPS_IGNORE_TURN_OFF_ONE_CLICK</parameterId>
+				</element>
+				<element>
+					<bitIndex>23</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_S2_SWITCH_ASSOCIATIONS_SENT_TO_4TH_AND_5TH_GROUPS_IGNORE_TURN_ON_ONE_CLICK</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_S2_SWITCH_ASSOCIATIONS_SENT_TO_4TH_AND_5TH_GROUPS_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>35</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_S2_SWITCH_ASSOCIATIONS_SENT_TO_4TH_AND_5TH_GROUPS_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>35</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>4</bitSize>
+					<constValueInteger>0</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>20</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_S2_SWITCH_ASSOCIATIONS_SENT_TO_4TH_AND_5TH_GROUPS_IGNORE_DOUBLE_CLICK</parameterId>
+				</element>
+				<element>
+					<bitIndex>21</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_S2_SWITCH_ASSOCIATIONS_SENT_TO_4TH_AND_5TH_GROUPS_IGNORE_HOLD_AND_RELEASE</parameterId>
+				</element>
+				<element>
+					<bitIndex>22</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_S2_SWITCH_ASSOCIATIONS_SENT_TO_4TH_AND_5TH_GROUPS_IGNORE_TURN_OFF_ONE_CLICK</parameterId>
+				</element>
+				<element>
+					<bitIndex>23</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_S2_SWITCH_ASSOCIATIONS_SENT_TO_4TH_AND_5TH_GROUPS_IGNORE_TURN_ON_ONE_CLICK</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_S2_SWITCH_SWITCHON_SENT_TO_4TH_AND_5TH_GROUPS_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>36</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>16</bitSize>
+					<parameterId>CONFIG_S2_SWITCH_SWITCHON_SENT_TO_4TH_AND_5TH_GROUPS</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_S2_SWITCH_SWITCHON_SENT_TO_4TH_AND_5TH_GROUPS_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>36</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_S2_SWITCH_SWITCHON_SENT_TO_4TH_AND_5TH_GROUPS_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>36</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>2</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>16</bitSize>
+					<parameterId>CONFIG_S2_SWITCH_SWITCHON_SENT_TO_4TH_AND_5TH_GROUPS</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_S2_SWITCH_SWITCHOFF_SENT_TO_4TH_AND_5TH_GROUPS_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>37</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>16</bitSize>
+					<parameterId>CONFIG_S2_SWITCH_SWITCHOFF_SENT_TO_4TH_AND_5TH_GROUPS</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_S2_SWITCH_SWITCHOFF_SENT_TO_4TH_AND_5TH_GROUPS_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>37</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_S2_SWITCH_SWITCHOFF_SENT_TO_4TH_AND_5TH_GROUPS_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>37</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>2</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>16</bitSize>
+					<parameterId>CONFIG_S2_SWITCH_SWITCHOFF_SENT_TO_4TH_AND_5TH_GROUPS</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_S2_SWITCH_DOUBLECLICK_SENT_TO_4TH_AND_5TH_GROUPS_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>38</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>16</bitSize>
+					<parameterId>CONFIG_S2_SWITCH_DOUBLECLICK_SENT_TO_4TH_AND_5TH_GROUPS</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_S2_SWITCH_DOUBLECLICK_SENT_TO_4TH_AND_5TH_GROUPS_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>38</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_S2_SWITCH_DOUBLECLICK_SENT_TO_4TH_AND_5TH_GROUPS_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>38</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>2</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>16</bitSize>
+					<parameterId>CONFIG_S2_SWITCH_DOUBLECLICK_SENT_TO_4TH_AND_5TH_GROUPS</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_REACTION_TO_GENERAL_ALARM_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>40</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_REACTION_TO_GENERAL_ALARM</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_REACTION_TO_GENERAL_ALARM_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>40</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_REACTION_TO_GENERAL_ALARM_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>40</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_REACTION_TO_GENERAL_ALARM</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_REACTION_TO_FLOOD_ALARM_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>41</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_REACTION_TO_FLOOD_ALARM</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_REACTION_TO_FLOOD_ALARM_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>41</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_REACTION_TO_FLOOD_ALARM_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>41</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_REACTION_TO_FLOOD_ALARM</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_REACTION_TO_CO2_CO_SMOKE_ALARM_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>42</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_REACTION_TO_CO2_CO_SMOKE_ALARM</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_REACTION_TO_CO2_CO_SMOKE_ALARM_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>42</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_REACTION_TO_CO2_CO_SMOKE_ALARM_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>42</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_REACTION_TO_CO2_CO_SMOKE_ALARM</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_REACTION_TO_HEAT_ALARM_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>43</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_REACTION_TO_HEAT_ALARM</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_REACTION_TO_HEAT_ALARM_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>43</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_REACTION_TO_HEAT_ALARM_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>43</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_REACTION_TO_HEAT_ALARM</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_FLASHING_ALARM_DURATION_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>44</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>16</bitSize>
+					<parameterId>CONFIG_FLASHING_ALARM_DURATION</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_FLASHING_ALARM_DURATION_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>44</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_FLASHING_ALARM_DURATION_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>44</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>2</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>16</bitSize>
+					<parameterId>CONFIG_FLASHING_ALARM_DURATION</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_FIRST_CHANNEL_POWER_REPORTS_CHANGE_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>50</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_FIRST_CHANNEL_POWER_REPORTS_CHANGE</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_FIRST_CHANNEL_POWER_REPORTS_CHANGE_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>50</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_FIRST_CHANNEL_POWER_REPORTS_CHANGE_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>50</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_FIRST_CHANNEL_POWER_REPORTS_CHANGE</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_FIRST_CHANNEL_MIN_TIME_BETWEEN_POWER_REPORTS_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>51</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_FIRST_CHANNEL_MIN_TIME_BETWEEN_POWER_REPORTS</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_FIRST_CHANNEL_MIN_TIME_BETWEEN_POWER_REPORTS_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>51</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_FIRST_CHANNEL_MIN_TIME_BETWEEN_POWER_REPORTS_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>51</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_FIRST_CHANNEL_MIN_TIME_BETWEEN_POWER_REPORTS</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_FIRST_CHANNEL_ENERGY_REPORTS_CHANGE_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>53</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>16</bitSize>
+					<parameterId>CONFIG_FIRST_CHANNEL_ENERGY_REPORTS_CHANGE</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_FIRST_CHANNEL_ENERGY_REPORTS_CHANGE_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>53</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_FIRST_CHANNEL_ENERGY_REPORTS_CHANGE_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>53</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>2</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>16</bitSize>
+					<parameterId>CONFIG_FIRST_CHANNEL_ENERGY_REPORTS_CHANGE</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SECOND_CHANNEL_POWER_REPORTS_CHANGE_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>54</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_SECOND_CHANNEL_POWER_REPORTS_CHANGE</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SECOND_CHANNEL_POWER_REPORTS_CHANGE_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>54</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SECOND_CHANNEL_POWER_REPORTS_CHANGE_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>54</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_SECOND_CHANNEL_POWER_REPORTS_CHANGE</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SECOND_CHANNEL_MIN_TIME_BETWEEN_POWER_REPORTS_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>55</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_SECOND_CHANNEL_MIN_TIME_BETWEEN_POWER_REPORTS</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SECOND_CHANNEL_MIN_TIME_BETWEEN_POWER_REPORTS_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>55</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SECOND_CHANNEL_MIN_TIME_BETWEEN_POWER_REPORTS_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>55</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_SECOND_CHANNEL_MIN_TIME_BETWEEN_POWER_REPORTS</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SECOND_CHANNEL_ENERGY_REPORTS_CHANGE_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>57</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>16</bitSize>
+					<parameterId>CONFIG_SECOND_CHANNEL_ENERGY_REPORTS_CHANGE</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SECOND_CHANNEL_ENERGY_REPORTS_CHANGE_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>57</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SECOND_CHANNEL_ENERGY_REPORTS_CHANGE_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>57</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>2</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>16</bitSize>
+					<parameterId>CONFIG_SECOND_CHANNEL_ENERGY_REPORTS_CHANGE</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_PERIODIC_POWER_REPORTS_INTERVAL_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>58</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>16</bitSize>
+					<parameterId>CONFIG_PERIODIC_POWER_REPORTS_INTERVAL</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_PERIODIC_POWER_REPORTS_INTERVAL_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>58</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_PERIODIC_POWER_REPORTS_INTERVAL_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>58</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>2</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>16</bitSize>
+					<parameterId>CONFIG_PERIODIC_POWER_REPORTS_INTERVAL</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_PERIODIC_ENERGY_REPORTS_INTERVAL_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>59</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>16</bitSize>
+					<parameterId>CONFIG_PERIODIC_ENERGY_REPORTS_INTERVAL</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_PERIODIC_ENERGY_REPORTS_INTERVAL_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>59</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_PERIODIC_ENERGY_REPORTS_INTERVAL_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>59</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>2</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>16</bitSize>
+					<parameterId>CONFIG_PERIODIC_ENERGY_REPORTS_INTERVAL</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_MEASURE_ENERGY_CONSUMED_BY_DEVICE_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>60</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_MEASURE_ENERGY_CONSUMED_BY_DEVICE</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_MEASURE_ENERGY_CONSUMED_BY_DEVICE_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>60</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_MEASURE_ENERGY_CONSUMED_BY_DEVICE_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>60</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_MEASURE_ENERGY_CONSUMED_BY_DEVICE</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+	</packets>
+	<parameterGroups xmlns="https://homegear.eu/xmlNamespaces/DeviceType">
+		<configParameters id="ZWaveConfig">
+		</configParameters>
+		<variables id="maint_ch_values">
+			<parameter id="UNREACH">
+				<properties>
+					<readable>true</readable>
+					<writeable>false</writeable>
+					<service>true</service>
+				</properties>
+				<logicalBoolean />
+				<physicalBoolean>
+					<operationType>internal</operationType>
+				</physicalBoolean>
+			</parameter>
+			<parameter id="STICKY_UNREACH">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<service>true</service>
+					<sticky>true</sticky>
+				</properties>
+				<logicalBoolean />
+				<physicalBoolean>
+					<operationType>internal</operationType>
+				</physicalBoolean>
+			</parameter>
+		</variables>
+		<variables id="ZWaveVariables">
+			<parameter id="ALARM_START">
+				<properties>
+					<readable>false</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>0</defaultValue>
+					<value>
+					    <id>Smoke</id>
+					    <index>1</index>
+					</value>
+					<value>
+					    <id>CO</id>
+					    <index>2</index>
+					</value>
+					<value>
+					    <id>CO2</id>
+					    <index>3</index>
+					</value>
+					<value>
+					    <id>Heat</id>
+					    <index>4</index>
+					</value>
+					<value>
+					    <id>Water</id>
+					    <index>5</index>
+					</value>
+					<value>
+					    <id>Access</id>
+					    <index>6</index>
+					</value>
+					<value>
+					    <id>HomeSecurity</id>
+					    <index>7</index>
+					</value>
+					<value>
+					    <id>PowerManagement</id>
+					    <index>8</index>
+					</value>
+					<value>
+					    <id>System</id>
+					    <index>9</index>
+					</value>
+					<value>
+					    <id>Emergency</id>
+					    <index>10</index>
+					</value>
+					<value>
+					    <id>Clock</id>
+					    <index>11</index>
+					</value>
+					<value>
+					    <id>Appliance</id>
+					    <index>12</index>
+					</value>
+					<value>
+					    <id>Health</id>
+					    <index>13</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="ALARM_START">
+					<operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="ALARM_START_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="ALARM_STOP">
+				<properties>
+					<readable>false</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>0</defaultValue>
+					<value>
+					    <id>Smoke</id>
+					    <index>1</index>
+					</value>
+					<value>
+					    <id>CO</id>
+					    <index>2</index>
+					</value>
+					<value>
+					    <id>CO2</id>
+					    <index>3</index>
+					</value>
+					<value>
+					    <id>Heat</id>
+					    <index>4</index>
+					</value>
+					<value>
+					    <id>Water</id>
+					    <index>5</index>
+					</value>
+					<value>
+					    <id>Access</id>
+					    <index>6</index>
+					</value>
+					<value>
+					    <id>HomeSecurity</id>
+					    <index>7</index>
+					</value>
+					<value>
+					    <id>PowerManagement</id>
+					    <index>8</index>
+					</value>
+					<value>
+					    <id>System</id>
+					    <index>9</index>
+					</value>
+					<value>
+					    <id>Emergency</id>
+					    <index>10</index>
+					</value>
+					<value>
+					    <id>Clock</id>
+					    <index>11</index>
+					</value>
+					<value>
+					    <id>Appliance</id>
+					    <index>12</index>
+					</value>
+					<value>
+					    <id>Health</id>
+					    <index>13</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="ALARM_STOP">
+					<operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="ALARM_STOP_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="ENERGY">
+				<properties>
+					<readable>true</readable>
+					<writeable>false</writeable>
+					<!-- Physical type is signed -->
+					<signed>true</signed>
+					<unit>kWh</unit>
+					<casts>
+						<round>
+							<decimalPlaces>2</decimalPlaces>
+						</round>
+						<decimalIntegerScale>
+							<factor>100</factor>
+							<offset>0</offset>
+						</decimalIntegerScale>
+					</casts>
+				</properties>
+				<logicalDecimal>
+					<minimumValue>0.0</minimumValue>
+					<maximumValue>21474836.47</maximumValue>
+				</logicalDecimal>
+				<physicalInteger groupId="ENERGY">
+					<operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="ENERGY_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="ENERGY_GET">
+						<type>get</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="POWER">
+				<properties>
+					<readable>true</readable>
+					<writeable>false</writeable>
+					<!-- Physical type is signed -->
+					<signed>true</signed>
+					<unit>W</unit>
+					<casts>
+						<round>
+							<decimalPlaces>3</decimalPlaces>
+						</round>
+						<decimalIntegerScale>
+							<factor>10</factor>
+							<offset>0</offset>
+						</decimalIntegerScale>
+					</casts>
+				</properties>
+				<logicalDecimal>
+					<minimumValue>0.0</minimumValue>
+					<maximumValue>214748364.7</maximumValue>
+				</logicalDecimal>
+				<physicalInteger groupId="POWER">
+					<operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="POWER_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="POWER_GET">
+						<type>get</type>
+					</packet>
+				</packets>
+			</parameter>
+		</variables>
+		<variables id="ZWaveConfigVariables">
+			<parameter id="CONFIG_RESTORE_STATE_AFTER_POWER_FAILURE">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>1</defaultValue>
+					<value>
+					    <id>Off</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>RestoreState</id>
+					    <index>1</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_RESTORE_STATE_AFTER_POWER_FAILURE">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_RESTORE_STATE_AFTER_POWER_FAILURE_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_RESTORE_STATE_AFTER_POWER_FAILURE_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_RESTORE_STATE_AFTER_POWER_FAILURE_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_FIRST_CHANNEL_OPERATING_MODE">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>0</defaultValue>
+					<value>
+					    <id>Standard</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>DelayOn</id>
+					    <index>1</index>
+					</value>
+					<value>
+					    <id>DelayOff</id>
+					    <index>2</index>
+					</value>
+					<value>
+					    <id>AutoOn</id>
+					    <index>3</index>
+					</value>
+					<value>
+					    <id>AutoOff</id>
+					    <index>4</index>
+					</value>
+					<value>
+					    <id>Flashing</id>
+					    <index>5</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_FIRST_CHANNEL_OPERATING_MODE">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_FIRST_CHANNEL_OPERATING_MODE_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_FIRST_CHANNEL_OPERATING_MODE_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_FIRST_CHANNEL_OPERATING_MODE_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_FIRST_CHANNEL_REACTION_TO_SWITCH_FOR_DELAYAUTO_ONOFF_MODES">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>0</defaultValue>
+					<value>
+					    <id>CancelModeAndSetTargetState</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>NoReaction</id>
+					    <index>1</index>
+					</value>
+					<value>
+					    <id>ResetTimer</id>
+					    <index>2</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_FIRST_CHANNEL_REACTION_TO_SWITCH_FOR_DELAYAUTO_ONOFF_MODES">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_FIRST_CHANNEL_REACTION_TO_SWITCH_FOR_DELAYAUTO_ONOFF_MODES_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_FIRST_CHANNEL_REACTION_TO_SWITCH_FOR_DELAYAUTO_ONOFF_MODES_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_FIRST_CHANNEL_REACTION_TO_SWITCH_FOR_DELAYAUTO_ONOFF_MODES_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_FIRST_CHANNEL_TIME_PARAM_FOR_DELAYAUTO_ONOFF_MODES">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+					<unit>second</unit>
+				</properties>
+				<logicalDecimal>
+					<defaultValue>50</defaultValue>
+					<minimumValue>0</minimumValue>
+					<maximumValue>32000</maximumValue>
+				</logicalDecimal>
+				<physicalInteger groupId="CONFIG_FIRST_CHANNEL_TIME_PARAM_FOR_DELAYAUTO_ONOFF_MODES">
+					<operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_FIRST_CHANNEL_TIME_PARAM_FOR_DELAYAUTO_ONOFF_MODES_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_FIRST_CHANNEL_TIME_PARAM_FOR_DELAYAUTO_ONOFF_MODES_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_FIRST_CHANNEL_TIME_PARAM_FOR_DELAYAUTO_ONOFF_MODES_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_FIRST_CHANNEL_PULSE_TIME_FOR_FLASHING_MODE">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+					<unit>second</unit>
+					<casts>
+						<round>
+							<decimalPlaces>1</decimalPlaces>
+						</round>
+						<decimalIntegerScale>
+							<factor>10</factor>
+							<offset>0</offset>
+						</decimalIntegerScale>
+					</casts>
+				</properties>
+				<logicalDecimal>
+					<defaultValue>0.5</defaultValue>
+					<minimumValue>0.1</minimumValue>
+					<maximumValue>3200.0</maximumValue>
+				</logicalDecimal>
+				<physicalInteger groupId="CONFIG_FIRST_CHANNEL_PULSE_TIME_FOR_FLASHING_MODE">
+					<operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_FIRST_CHANNEL_PULSE_TIME_FOR_FLASHING_MODE_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_FIRST_CHANNEL_PULSE_TIME_FOR_FLASHING_MODE_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_FIRST_CHANNEL_PULSE_TIME_FOR_FLASHING_MODE_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_SECOND_CHANNEL_OPERATING_MODE">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>0</defaultValue>
+					<value>
+					    <id>Standard</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>DelayOn</id>
+					    <index>1</index>
+					</value>
+					<value>
+					    <id>DelayOff</id>
+					    <index>2</index>
+					</value>
+					<value>
+					    <id>AutoOn</id>
+					    <index>3</index>
+					</value>
+					<value>
+					    <id>AutoOff</id>
+					    <index>4</index>
+					</value>
+					<value>
+					    <id>Flashing</id>
+					    <index>5</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_SECOND_CHANNEL_OPERATING_MODE">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_SECOND_CHANNEL_OPERATING_MODE_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_SECOND_CHANNEL_OPERATING_MODE_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_SECOND_CHANNEL_OPERATING_MODE_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_SECOND_CHANNEL_REACTION_TO_SWITCH_FOR_DELAYAUTO_ONOFF_MODES">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>0</defaultValue>
+					<value>
+					    <id>CancelModeAndSetTargetState</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>NoReaction</id>
+					    <index>1</index>
+					</value>
+					<value>
+					    <id>ResetTimer</id>
+					    <index>2</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_SECOND_CHANNEL_REACTION_TO_SWITCH_FOR_DELAYAUTO_ONOFF_MODES">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_SECOND_CHANNEL_REACTION_TO_SWITCH_FOR_DELAYAUTO_ONOFF_MODES_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_SECOND_CHANNEL_REACTION_TO_SWITCH_FOR_DELAYAUTO_ONOFF_MODES_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_SECOND_CHANNEL_REACTION_TO_SWITCH_FOR_DELAYAUTO_ONOFF_MODES_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_SECOND_CHANNEL_TIME_PARAM_FOR_DELAYAUTO_ONOFF_MODES">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+					<unit>second</unit>
+				</properties>
+				<logicalDecimal>
+					<defaultValue>50</defaultValue>
+					<minimumValue>0</minimumValue>
+					<maximumValue>32000</maximumValue>
+				</logicalDecimal>
+				<physicalInteger groupId="CONFIG_SECOND_CHANNEL_TIME_PARAM_FOR_DELAYAUTO_ONOFF_MODES">
+					<operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_SECOND_CHANNEL_TIME_PARAM_FOR_DELAYAUTO_ONOFF_MODES_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_SECOND_CHANNEL_TIME_PARAM_FOR_DELAYAUTO_ONOFF_MODES_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_SECOND_CHANNEL_TIME_PARAM_FOR_DELAYAUTO_ONOFF_MODES_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_SECOND_CHANNEL_PULSE_TIME_FOR_FLASHING_MODE">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+					<unit>second</unit>
+					<casts>
+						<round>
+							<decimalPlaces>1</decimalPlaces>
+						</round>
+						<decimalIntegerScale>
+							<factor>10</factor>
+							<offset>0</offset>
+						</decimalIntegerScale>
+					</casts>
+				</properties>
+				<logicalDecimal>
+					<defaultValue>0.5</defaultValue>
+					<minimumValue>0.1</minimumValue>
+					<maximumValue>3200.0</maximumValue>
+				</logicalDecimal>
+				<physicalInteger groupId="CONFIG_SECOND_CHANNEL_PULSE_TIME_FOR_FLASHING_MODE">
+					<operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_SECOND_CHANNEL_PULSE_TIME_FOR_FLASHING_MODE_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_SECOND_CHANNEL_PULSE_TIME_FOR_FLASHING_MODE_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_SECOND_CHANNEL_PULSE_TIME_FOR_FLASHING_MODE_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_SWITCH_TYPE">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>2</defaultValue>
+					<value>
+					    <id>MomentarySwitch</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>ToggleSwitchClosedOnOpenedOff</id>
+					    <index>1</index>
+					</value>
+					<value>
+					    <id>ToggleSwitchStatusChange</id>
+					    <index>2</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_SWITCH_TYPE">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_SWITCH_TYPE_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_SWITCH_TYPE_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_SWITCH_TYPE_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_FLASHING_MODE_SENDS_REPORTS">
+				<properties>
+					<readable>true</readable>
+					<writeable>false</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalBoolean>
+					<defaultValue>false</defaultValue>
+				</logicalBoolean>
+				<physicalInteger groupId="CONFIG_FLASHING_MODE_SENDS_REPORTS">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_FLASHING_MODE_SENDS_REPORTS_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_FLASHING_MODE_SENDS_REPORTS_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_FLASHING_MODE_SENDS_REPORTS_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_SECURITY_MODE_ASSOCIATIONS_GROUP2">
+				<properties>
+					<readable>true</readable>
+					<writeable>false</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalBoolean>
+					<defaultValue>true</defaultValue>
+				</logicalBoolean>
+				<physicalInteger groupId="CONFIG_SECURITY_MODE_ASSOCIATIONS_GROUP2">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_SECURITY_MODE_ASSOCIATIONS_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_SECURITY_MODE_ASSOCIATIONS_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_SECURITY_MODE_ASSOCIATIONS_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_SECURITY_MODE_ASSOCIATIONS_GROUP3">
+				<properties>
+					<readable>true</readable>
+					<writeable>false</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalBoolean>
+					<defaultValue>true</defaultValue>
+				</logicalBoolean>
+				<physicalInteger groupId="CONFIG_SECURITY_MODE_ASSOCIATIONS_GROUP3">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_SECURITY_MODE_ASSOCIATIONS_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_SECURITY_MODE_ASSOCIATIONS_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_SECURITY_MODE_ASSOCIATIONS_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_SECURITY_MODE_ASSOCIATIONS_GROUP4">
+				<properties>
+					<readable>true</readable>
+					<writeable>false</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalBoolean>
+					<defaultValue>true</defaultValue>
+				</logicalBoolean>
+				<physicalInteger groupId="CONFIG_SECURITY_MODE_ASSOCIATIONS_GROUP4">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_SECURITY_MODE_ASSOCIATIONS_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_SECURITY_MODE_ASSOCIATIONS_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_SECURITY_MODE_ASSOCIATIONS_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_SECURITY_MODE_ASSOCIATIONS_GROUP5">
+				<properties>
+					<readable>true</readable>
+					<writeable>false</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalBoolean>
+					<defaultValue>true</defaultValue>
+				</logicalBoolean>
+				<physicalInteger groupId="CONFIG_SECURITY_MODE_ASSOCIATIONS_GROUP5">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_SECURITY_MODE_ASSOCIATIONS_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_SECURITY_MODE_ASSOCIATIONS_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_SECURITY_MODE_ASSOCIATIONS_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_S1_SWITCH_SCENES_SENT_KEYHOLDDOWN_AND_KEYRELEASED">
+				<properties>
+					<readable>true</readable>
+					<writeable>false</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalBoolean>
+					<defaultValue>true</defaultValue>
+				</logicalBoolean>
+				<physicalInteger groupId="CONFIG_S1_SWITCH_SCENES_SENT_KEYHOLDDOWN_AND_KEYRELEASED">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_S1_SWITCH_SCENES_SENT_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_S1_SWITCH_SCENES_SENT_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_S1_SWITCH_SCENES_SENT_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_S1_SWITCH_SCENES_SENT_KEYPRESS3TIMES">
+				<properties>
+					<readable>true</readable>
+					<writeable>false</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalBoolean>
+					<defaultValue>true</defaultValue>
+				</logicalBoolean>
+				<physicalInteger groupId="CONFIG_S1_SWITCH_SCENES_SENT_KEYPRESS3TIMES">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_S1_SWITCH_SCENES_SENT_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_S1_SWITCH_SCENES_SENT_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_S1_SWITCH_SCENES_SENT_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_S1_SWITCH_SCENES_SENT_KEYPRESS2TIMES">
+				<properties>
+					<readable>true</readable>
+					<writeable>false</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalBoolean>
+					<defaultValue>true</defaultValue>
+				</logicalBoolean>
+				<physicalInteger groupId="CONFIG_S1_SWITCH_SCENES_SENT_KEYPRESS2TIMES">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_S1_SWITCH_SCENES_SENT_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_S1_SWITCH_SCENES_SENT_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_S1_SWITCH_SCENES_SENT_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_S1_SWITCH_SCENES_SENT_KEYPRESS1TIME">
+				<properties>
+					<readable>true</readable>
+					<writeable>false</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalBoolean>
+					<defaultValue>true</defaultValue>
+				</logicalBoolean>
+				<physicalInteger groupId="CONFIG_S1_SWITCH_SCENES_SENT_KEYPRESS1TIME">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_S1_SWITCH_SCENES_SENT_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_S1_SWITCH_SCENES_SENT_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_S1_SWITCH_SCENES_SENT_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_S2_SWITCH_SCENES_SENT_KEYHOLDDOWN_AND_KEYRELEASED">
+				<properties>
+					<readable>true</readable>
+					<writeable>false</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalBoolean>
+					<defaultValue>true</defaultValue>
+				</logicalBoolean>
+				<physicalInteger groupId="CONFIG_S2_SWITCH_SCENES_SENT_KEYHOLDDOWN_AND_KEYRELEASED">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_S2_SWITCH_SCENES_SENT_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_S2_SWITCH_SCENES_SENT_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_S2_SWITCH_SCENES_SENT_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_S2_SWITCH_SCENES_SENT_KEYPRESS3TIMES">
+				<properties>
+					<readable>true</readable>
+					<writeable>false</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalBoolean>
+					<defaultValue>true</defaultValue>
+				</logicalBoolean>
+				<physicalInteger groupId="CONFIG_S2_SWITCH_SCENES_SENT_KEYPRESS3TIMES">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_S2_SWITCH_SCENES_SENT_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_S2_SWITCH_SCENES_SENT_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_S2_SWITCH_SCENES_SENT_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_S2_SWITCH_SCENES_SENT_KEYPRESS2TIMES">
+				<properties>
+					<readable>true</readable>
+					<writeable>false</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalBoolean>
+					<defaultValue>true</defaultValue>
+				</logicalBoolean>
+				<physicalInteger groupId="CONFIG_S2_SWITCH_SCENES_SENT_KEYPRESS2TIMES">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_S2_SWITCH_SCENES_SENT_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_S2_SWITCH_SCENES_SENT_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_S2_SWITCH_SCENES_SENT_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_S2_SWITCH_SCENES_SENT_KEYPRESS1TIME">
+				<properties>
+					<readable>true</readable>
+					<writeable>false</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalBoolean>
+					<defaultValue>true</defaultValue>
+				</logicalBoolean>
+				<physicalInteger groupId="CONFIG_S2_SWITCH_SCENES_SENT_KEYPRESS1TIME">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_S2_SWITCH_SCENES_SENT_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_S2_SWITCH_SCENES_SENT_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_S2_SWITCH_SCENES_SENT_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_S1_SWITCH_ASSOCIATIONS_SENT_TO_2ND_AND_3RD_GROUPS_IGNORE_DOUBLE_CLICK">
+				<properties>
+					<readable>true</readable>
+					<writeable>false</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalBoolean>
+					<defaultValue>false</defaultValue>
+				</logicalBoolean>
+				<physicalInteger groupId="CONFIG_S1_SWITCH_ASSOCIATIONS_SENT_TO_2ND_AND_3RD_GROUPS_IGNORE_DOUBLE_CLICK">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_S1_SWITCH_ASSOCIATIONS_SENT_TO_2ND_AND_3RD_GROUPS_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_S1_SWITCH_ASSOCIATIONS_SENT_TO_2ND_AND_3RD_GROUPS_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_S1_SWITCH_ASSOCIATIONS_SENT_TO_2ND_AND_3RD_GROUPS_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_S1_SWITCH_ASSOCIATIONS_SENT_TO_2ND_AND_3RD_GROUPS_IGNORE_HOLD_AND_RELEASE">
+				<properties>
+					<readable>true</readable>
+					<writeable>false</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalBoolean>
+					<defaultValue>false</defaultValue>
+				</logicalBoolean>
+				<physicalInteger groupId="CONFIG_S1_SWITCH_ASSOCIATIONS_SENT_TO_2ND_AND_3RD_GROUPS_IGNORE_HOLD_AND_RELEASE">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_S1_SWITCH_ASSOCIATIONS_SENT_TO_2ND_AND_3RD_GROUPS_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_S1_SWITCH_ASSOCIATIONS_SENT_TO_2ND_AND_3RD_GROUPS_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_S1_SWITCH_ASSOCIATIONS_SENT_TO_2ND_AND_3RD_GROUPS_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_S1_SWITCH_ASSOCIATIONS_SENT_TO_2ND_AND_3RD_GROUPS_IGNORE_TURN_OFF_ONE_CLICK">
+				<properties>
+					<readable>true</readable>
+					<writeable>false</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalBoolean>
+					<defaultValue>false</defaultValue>
+				</logicalBoolean>
+				<physicalInteger groupId="CONFIG_S1_SWITCH_ASSOCIATIONS_SENT_TO_2ND_AND_3RD_GROUPS_IGNORE_TURN_OFF_ONE_CLICK">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_S1_SWITCH_ASSOCIATIONS_SENT_TO_2ND_AND_3RD_GROUPS_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_S1_SWITCH_ASSOCIATIONS_SENT_TO_2ND_AND_3RD_GROUPS_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_S1_SWITCH_ASSOCIATIONS_SENT_TO_2ND_AND_3RD_GROUPS_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_S1_SWITCH_ASSOCIATIONS_SENT_TO_2ND_AND_3RD_GROUPS_IGNORE_TURN_ON_ONE_CLICK">
+				<properties>
+					<readable>true</readable>
+					<writeable>false</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalBoolean>
+					<defaultValue>false</defaultValue>
+				</logicalBoolean>
+				<physicalInteger groupId="CONFIG_S1_SWITCH_ASSOCIATIONS_SENT_TO_2ND_AND_3RD_GROUPS_IGNORE_TURN_ON_ONE_CLICK">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_S1_SWITCH_ASSOCIATIONS_SENT_TO_2ND_AND_3RD_GROUPS_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_S1_SWITCH_ASSOCIATIONS_SENT_TO_2ND_AND_3RD_GROUPS_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_S1_SWITCH_ASSOCIATIONS_SENT_TO_2ND_AND_3RD_GROUPS_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_S1_SWITCH_SWITCHON_SENT_TO_2ND_AND_3RD_GROUPS">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalInteger>
+					<minimumValue>0</minimumValue>
+					<maximumValue>255</maximumValue>
+					<defaultValue>255</defaultValue>
+				</logicalInteger>
+				<physicalInteger groupId="CONFIG_S1_SWITCH_SWITCHON_SENT_TO_2ND_AND_3RD_GROUPS">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_S1_SWITCH_SWITCHON_SENT_TO_2ND_AND_3RD_GROUPS_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_S1_SWITCH_SWITCHON_SENT_TO_2ND_AND_3RD_GROUPS_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_S1_SWITCH_SWITCHON_SENT_TO_2ND_AND_3RD_GROUPS_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_S1_SWITCH_SWITCHOFF_SENT_TO_2ND_AND_3RD_GROUPS">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalInteger>
+					<minimumValue>0</minimumValue>
+					<maximumValue>255</maximumValue>
+					<defaultValue>0</defaultValue>
+				</logicalInteger>
+				<physicalInteger groupId="CONFIG_S1_SWITCH_SWITCHOFF_SENT_TO_2ND_AND_3RD_GROUPS">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_S1_SWITCH_SWITCHOFF_SENT_TO_2ND_AND_3RD_GROUPS_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_S1_SWITCH_SWITCHOFF_SENT_TO_2ND_AND_3RD_GROUPS_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_S1_SWITCH_SWITCHOFF_SENT_TO_2ND_AND_3RD_GROUPS_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_S1_SWITCH_DOUBLECLICK_SENT_TO_2ND_AND_3RD_GROUPS">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalInteger>
+					<minimumValue>0</minimumValue>
+					<maximumValue>255</maximumValue>
+					<defaultValue>99</defaultValue>
+				</logicalInteger>
+				<physicalInteger groupId="CONFIG_S1_SWITCH_DOUBLECLICK_SENT_TO_2ND_AND_3RD_GROUPS">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_S1_SWITCH_DOUBLECLICK_SENT_TO_2ND_AND_3RD_GROUPS_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_S1_SWITCH_DOUBLECLICK_SENT_TO_2ND_AND_3RD_GROUPS_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_S1_SWITCH_DOUBLECLICK_SENT_TO_2ND_AND_3RD_GROUPS_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_S2_SWITCH_ASSOCIATIONS_SENT_TO_4TH_AND_5TH_GROUPS_IGNORE_DOUBLE_CLICK">
+				<properties>
+					<readable>true</readable>
+					<writeable>false</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalBoolean>
+					<defaultValue>false</defaultValue>
+				</logicalBoolean>
+				<physicalInteger groupId="CONFIG_S2_SWITCH_ASSOCIATIONS_SENT_TO_4TH_AND_5TH_GROUPS_IGNORE_DOUBLE_CLICK">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_S2_SWITCH_ASSOCIATIONS_SENT_TO_4TH_AND_5TH_GROUPS_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_S2_SWITCH_ASSOCIATIONS_SENT_TO_4TH_AND_5TH_GROUPS_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_S2_SWITCH_ASSOCIATIONS_SENT_TO_4TH_AND_5TH_GROUPS_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_S2_SWITCH_ASSOCIATIONS_SENT_TO_4TH_AND_5TH_GROUPS_IGNORE_HOLD_AND_RELEASE">
+				<properties>
+					<readable>true</readable>
+					<writeable>false</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalBoolean>
+					<defaultValue>false</defaultValue>
+				</logicalBoolean>
+				<physicalInteger groupId="CONFIG_S2_SWITCH_ASSOCIATIONS_SENT_TO_4TH_AND_5TH_GROUPS_IGNORE_HOLD_AND_RELEASE">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_S2_SWITCH_ASSOCIATIONS_SENT_TO_4TH_AND_5TH_GROUPS_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_S2_SWITCH_ASSOCIATIONS_SENT_TO_4TH_AND_5TH_GROUPS_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_S2_SWITCH_ASSOCIATIONS_SENT_TO_4TH_AND_5TH_GROUPS_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_S2_SWITCH_ASSOCIATIONS_SENT_TO_4TH_AND_5TH_GROUPS_IGNORE_TURN_OFF_ONE_CLICK">
+				<properties>
+					<readable>true</readable>
+					<writeable>false</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalBoolean>
+					<defaultValue>false</defaultValue>
+				</logicalBoolean>
+				<physicalInteger groupId="CONFIG_S2_SWITCH_ASSOCIATIONS_SENT_TO_4TH_AND_5TH_GROUPS_IGNORE_TURN_OFF_ONE_CLICK">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_S2_SWITCH_ASSOCIATIONS_SENT_TO_4TH_AND_5TH_GROUPS_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_S2_SWITCH_ASSOCIATIONS_SENT_TO_4TH_AND_5TH_GROUPS_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_S2_SWITCH_ASSOCIATIONS_SENT_TO_4TH_AND_5TH_GROUPS_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_S2_SWITCH_ASSOCIATIONS_SENT_TO_4TH_AND_5TH_GROUPS_IGNORE_TURN_ON_ONE_CLICK">
+				<properties>
+					<readable>true</readable>
+					<writeable>false</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalBoolean>
+					<defaultValue>false</defaultValue>
+				</logicalBoolean>
+				<physicalInteger groupId="CONFIG_S2_SWITCH_ASSOCIATIONS_SENT_TO_4TH_AND_5TH_GROUPS_IGNORE_TURN_ON_ONE_CLICK">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_S2_SWITCH_ASSOCIATIONS_SENT_TO_4TH_AND_5TH_GROUPS_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_S2_SWITCH_ASSOCIATIONS_SENT_TO_4TH_AND_5TH_GROUPS_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_S2_SWITCH_ASSOCIATIONS_SENT_TO_4TH_AND_5TH_GROUPS_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_S2_SWITCH_SWITCHON_SENT_TO_4TH_AND_5TH_GROUPS">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalInteger>
+					<minimumValue>0</minimumValue>
+					<maximumValue>255</maximumValue>
+					<defaultValue>255</defaultValue>
+				</logicalInteger>
+				<physicalInteger groupId="CONFIG_S2_SWITCH_SWITCHON_SENT_TO_4TH_AND_5TH_GROUPS">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_S2_SWITCH_SWITCHON_SENT_TO_4TH_AND_5TH_GROUPS_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_S2_SWITCH_SWITCHON_SENT_TO_4TH_AND_5TH_GROUPS_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_S2_SWITCH_SWITCHON_SENT_TO_4TH_AND_5TH_GROUPS_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_S2_SWITCH_SWITCHOFF_SENT_TO_4TH_AND_5TH_GROUPS">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalInteger>
+					<minimumValue>0</minimumValue>
+					<maximumValue>255</maximumValue>
+					<defaultValue>0</defaultValue>
+				</logicalInteger>
+				<physicalInteger groupId="CONFIG_S2_SWITCH_SWITCHOFF_SENT_TO_4TH_AND_5TH_GROUPS">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_S2_SWITCH_SWITCHOFF_SENT_TO_4TH_AND_5TH_GROUPS_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_S2_SWITCH_SWITCHOFF_SENT_TO_4TH_AND_5TH_GROUPS_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_S2_SWITCH_SWITCHOFF_SENT_TO_4TH_AND_5TH_GROUPS_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_S2_SWITCH_DOUBLECLICK_SENT_TO_4TH_AND_5TH_GROUPS">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalInteger>
+					<minimumValue>0</minimumValue>
+					<maximumValue>255</maximumValue>
+					<defaultValue>99</defaultValue>
+				</logicalInteger>
+				<physicalInteger groupId="CONFIG_S2_SWITCH_DOUBLECLICK_SENT_TO_4TH_AND_5TH_GROUPS">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_S2_SWITCH_DOUBLECLICK_SENT_TO_4TH_AND_5TH_GROUPS_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_S2_SWITCH_DOUBLECLICK_SENT_TO_4TH_AND_5TH_GROUPS_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_S2_SWITCH_DOUBLECLICK_SENT_TO_4TH_AND_5TH_GROUPS_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_REACTION_TO_GENERAL_ALARM">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>3</defaultValue>
+					<value>
+					    <id>Ignore</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>TurnON</id>
+					    <index>1</index>
+					</value>
+					<value>
+					    <id>TurnOFF</id>
+					    <index>2</index>
+					</value>
+					<value>
+					    <id>Flash</id>
+					    <index>3</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_REACTION_TO_GENERAL_ALARM">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_REACTION_TO_GENERAL_ALARM_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_REACTION_TO_GENERAL_ALARM_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_REACTION_TO_GENERAL_ALARM_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_REACTION_TO_FLOOD_ALARM">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>2</defaultValue>
+					<value>
+					    <id>Ignore</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>TurnON</id>
+					    <index>1</index>
+					</value>
+					<value>
+					    <id>TurnOFF</id>
+					    <index>2</index>
+					</value>
+					<value>
+					    <id>Flash</id>
+					    <index>3</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_REACTION_TO_FLOOD_ALARM">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_REACTION_TO_FLOOD_ALARM_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_REACTION_TO_FLOOD_ALARM_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_REACTION_TO_FLOOD_ALARM_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_REACTION_TO_CO2_CO_SMOKE_ALARM">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>3</defaultValue>
+					<value>
+					    <id>Ignore</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>TurnON</id>
+					    <index>1</index>
+					</value>
+					<value>
+					    <id>TurnOFF</id>
+					    <index>2</index>
+					</value>
+					<value>
+					    <id>Flash</id>
+					    <index>3</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_REACTION_TO_CO2_CO_SMOKE_ALARM">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_REACTION_TO_CO2_CO_SMOKE_ALARM_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_REACTION_TO_CO2_CO_SMOKE_ALARM_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_REACTION_TO_CO2_CO_SMOKE_ALARM_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_REACTION_TO_HEAT_ALARM">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>1</defaultValue>
+					<value>
+					    <id>Ignore</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>TurnON</id>
+					    <index>1</index>
+					</value>
+					<value>
+					    <id>TurnOFF</id>
+					    <index>2</index>
+					</value>
+					<value>
+					    <id>Flash</id>
+					    <index>3</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_REACTION_TO_HEAT_ALARM">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_REACTION_TO_HEAT_ALARM_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_REACTION_TO_HEAT_ALARM_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_REACTION_TO_HEAT_ALARM_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_FLASHING_ALARM_DURATION">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+					<unit>second</unit>
+				</properties>
+				<logicalInteger>
+					<minimumValue>1</minimumValue>
+					<maximumValue>32000</maximumValue>
+					<defaultValue>600</defaultValue>
+				</logicalInteger>
+				<physicalInteger groupId="CONFIG_FLASHING_ALARM_DURATION">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_FLASHING_ALARM_DURATION_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_FLASHING_ALARM_DURATION_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_FLASHING_ALARM_DURATION_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_FIRST_CHANNEL_POWER_REPORTS_CHANGE">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+					<unit>%</unit>
+				</properties>
+				<logicalInteger>
+					<minimumValue>0</minimumValue>
+					<maximumValue>100</maximumValue>
+					<defaultValue>20</defaultValue>
+				</logicalInteger>
+				<physicalInteger groupId="CONFIG_FIRST_CHANNEL_POWER_REPORTS_CHANGE">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_FIRST_CHANNEL_POWER_REPORTS_CHANGE_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_FIRST_CHANNEL_POWER_REPORTS_CHANGE_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_FIRST_CHANNEL_POWER_REPORTS_CHANGE_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_FIRST_CHANNEL_MIN_TIME_BETWEEN_POWER_REPORTS">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+					<unit>second</unit>
+				</properties>
+				<logicalInteger>
+					<minimumValue>0</minimumValue>
+					<maximumValue>120</maximumValue>
+					<defaultValue>10</defaultValue>
+				</logicalInteger>
+				<physicalInteger groupId="CONFIG_FIRST_CHANNEL_MIN_TIME_BETWEEN_POWER_REPORTS">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_FIRST_CHANNEL_MIN_TIME_BETWEEN_POWER_REPORTS_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_FIRST_CHANNEL_MIN_TIME_BETWEEN_POWER_REPORTS_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_FIRST_CHANNEL_MIN_TIME_BETWEEN_POWER_REPORTS_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_FIRST_CHANNEL_ENERGY_REPORTS_CHANGE">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+					<unit>kWh</unit>
+					<casts>
+						<round>
+							<decimalPlaces>2</decimalPlaces>
+						</round>
+						<decimalIntegerScale>
+							<factor>100</factor>
+							<offset>0</offset>
+						</decimalIntegerScale>
+					</casts>
+				</properties>
+				<logicalDecimal>
+					<defaultValue>1.0</defaultValue>
+					<minimumValue>0.0</minimumValue>
+					<maximumValue>320.0</maximumValue>
+				</logicalDecimal>
+				<physicalInteger groupId="CONFIG_FIRST_CHANNEL_ENERGY_REPORTS_CHANGE">
+					<operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_FIRST_CHANNEL_ENERGY_REPORTS_CHANGE_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_FIRST_CHANNEL_ENERGY_REPORTS_CHANGE_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_FIRST_CHANNEL_ENERGY_REPORTS_CHANGE_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_SECOND_CHANNEL_POWER_REPORTS_CHANGE">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+					<unit>%</unit>
+				</properties>
+				<logicalInteger>
+					<minimumValue>0</minimumValue>
+					<maximumValue>100</maximumValue>
+					<defaultValue>20</defaultValue>
+				</logicalInteger>
+				<physicalInteger groupId="CONFIG_SECOND_CHANNEL_POWER_REPORTS_CHANGE">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_SECOND_CHANNEL_POWER_REPORTS_CHANGE_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_SECOND_CHANNEL_POWER_REPORTS_CHANGE_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_SECOND_CHANNEL_POWER_REPORTS_CHANGE_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_SECOND_CHANNEL_MIN_TIME_BETWEEN_POWER_REPORTS">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+					<unit>second</unit>
+				</properties>
+				<logicalInteger>
+					<minimumValue>0</minimumValue>
+					<maximumValue>120</maximumValue>
+					<defaultValue>10</defaultValue>
+				</logicalInteger>
+				<physicalInteger groupId="CONFIG_SECOND_CHANNEL_MIN_TIME_BETWEEN_POWER_REPORTS">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_SECOND_CHANNEL_MIN_TIME_BETWEEN_POWER_REPORTS_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_SECOND_CHANNEL_MIN_TIME_BETWEEN_POWER_REPORTS_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_SECOND_CHANNEL_MIN_TIME_BETWEEN_POWER_REPORTS_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_SECOND_CHANNEL_ENERGY_REPORTS_CHANGE">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+					<unit>kWh</unit>
+					<casts>
+						<round>
+							<decimalPlaces>2</decimalPlaces>
+						</round>
+						<decimalIntegerScale>
+							<factor>100</factor>
+							<offset>0</offset>
+						</decimalIntegerScale>
+					</casts>
+				</properties>
+				<logicalDecimal>
+					<defaultValue>1.0</defaultValue>
+					<minimumValue>0.0</minimumValue>
+					<maximumValue>320.0</maximumValue>
+				</logicalDecimal>
+				<physicalInteger groupId="CONFIG_SECOND_CHANNEL_ENERGY_REPORTS_CHANGE">
+					<operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_SECOND_CHANNEL_ENERGY_REPORTS_CHANGE_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_SECOND_CHANNEL_ENERGY_REPORTS_CHANGE_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_SECOND_CHANNEL_ENERGY_REPORTS_CHANGE_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_PERIODIC_POWER_REPORTS_INTERVAL">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+					<unit>second</unit>
+				</properties>
+				<logicalInteger>
+					<minimumValue>0</minimumValue>
+					<maximumValue>32000</maximumValue>
+					<defaultValue>3600</defaultValue>
+				</logicalInteger>
+				<physicalInteger groupId="CONFIG_PERIODIC_POWER_REPORTS_INTERVAL">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_PERIODIC_POWER_REPORTS_INTERVAL_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_PERIODIC_POWER_REPORTS_INTERVAL_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_PERIODIC_POWER_REPORTS_INTERVAL_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_PERIODIC_ENERGY_REPORTS_INTERVAL">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+					<unit>second</unit>
+				</properties>
+				<logicalInteger>
+					<minimumValue>0</minimumValue>
+					<maximumValue>32000</maximumValue>
+					<defaultValue>3600</defaultValue>
+				</logicalInteger>
+				<physicalInteger groupId="CONFIG_PERIODIC_ENERGY_REPORTS_INTERVAL">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_PERIODIC_ENERGY_REPORTS_INTERVAL_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_PERIODIC_ENERGY_REPORTS_INTERVAL_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_PERIODIC_ENERGY_REPORTS_INTERVAL_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_MEASURE_ENERGY_CONSUMED_BY_DEVICE">
+				<properties>
+					<readable>true</readable>
+					<writeable>false</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalBoolean>
+					<defaultValue>false</defaultValue>
+				</logicalBoolean>
+				<physicalInteger groupId="CONFIG_MEASURE_ENERGY_CONSUMED_BY_DEVICE">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_MEASURE_ENERGY_CONSUMED_BY_DEVICE_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_MEASURE_ENERGY_CONSUMED_BY_DEVICE_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_MEASURE_ENERGY_CONSUMED_BY_DEVICE_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+		</variables>
+	</parameterGroups>
+</homegearDevice>

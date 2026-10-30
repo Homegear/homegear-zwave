@@ -1,0 +1,5611 @@
+<?xml version="1.0" encoding="utf-8"?>
+<homegearDevice xmlns="https://homegear.eu/xmlNamespaces/HomegearDevice" version="1">
+	<supportedDevices xmlns="https://homegear.eu/xmlNamespaces/DeviceType">
+		<device id="0x010f10011000">
+			<description>Fibaro KeyFob</description>
+			<typeNumber>5</typeNumber>
+		</device>
+	</supportedDevices>
+	<properties>
+		<timeout>7200</timeout>
+		<receiveMode>wakeUp</receiveMode>
+		<hasBattery>true</hasBattery>
+	</properties>
+	<functions xmlns="https://homegear.eu/xmlNamespaces/DeviceType">
+		<function xmlns="https://homegear.eu/xmlNamespaces/FunctionGroupType" channel="0" type="MAINTENANCE">
+			<properties>
+				<internal>true</internal>
+			</properties>
+			<configParameters>ZWaveConfig</configParameters>
+			<variables>maint_ch_values</variables>
+		</function>
+		<function xmlns="https://homegear.eu/xmlNamespaces/FunctionGroupType" channel="1" type="Measurements">
+			<variables>ZWaveVariables</variables>
+		</function>
+		<function xmlns="https://homegear.eu/xmlNamespaces/FunctionGroupType" channel="2" type="Configuration">
+			<variables>ZWaveConfigVariables</variables>
+		</function>
+	</functions>
+	<packets>
+		<packet id="BUTTON_INFO">
+			<direction>toCentral</direction>
+			<type>0x5B03</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>SEQUENCE</parameterId>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>PROPERTIES</parameterId>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>BUTTON</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_UNLOCKING_SEQUENCE_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>17</bitIndex>
+					<bitSize>3</bitSize>
+					<parameterId>CONFIG_UNLOCKING_SEQUENCE_FIFTH_BUTTON</parameterId>
+				</element>
+				<element>
+					<bitIndex>20</bitIndex>
+					<bitSize>3</bitSize>
+					<parameterId>CONFIG_UNLOCKING_SEQUENCE_FOURTH_BUTTON</parameterId>
+				</element>
+				<element>
+					<bitIndex>23</bitIndex>
+					<bitSize>3</bitSize>
+					<parameterId>CONFIG_UNLOCKING_SEQUENCE_THIRD_BUTTON</parameterId>
+				</element>
+				<element>
+					<bitIndex>26</bitIndex>
+					<bitSize>3</bitSize>
+					<parameterId>CONFIG_UNLOCKING_SEQUENCE_SECOND_BUTTON</parameterId>
+				</element>
+				<element>
+					<bitIndex>29</bitIndex>
+					<bitSize>3</bitSize>
+					<parameterId>CONFIG_UNLOCKING_SEQUENCE_FIRST_BUTTON</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_UNLOCKING_SEQUENCE_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_UNLOCKING_SEQUENCE_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>2</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>1</bitSize>
+					<constValueInteger>0</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>17</bitIndex>
+					<bitSize>3</bitSize>
+					<parameterId>CONFIG_UNLOCKING_SEQUENCE_FIFTH_BUTTON</parameterId>
+				</element>
+				<element>
+					<bitIndex>20</bitIndex>
+					<bitSize>3</bitSize>
+					<parameterId>CONFIG_UNLOCKING_SEQUENCE_FOURTH_BUTTON</parameterId>
+				</element>
+				<element>
+					<bitIndex>23</bitIndex>
+					<bitSize>3</bitSize>
+					<parameterId>CONFIG_UNLOCKING_SEQUENCE_THIRD_BUTTON</parameterId>
+				</element>
+				<element>
+					<bitIndex>26</bitIndex>
+					<bitSize>3</bitSize>
+					<parameterId>CONFIG_UNLOCKING_SEQUENCE_SECOND_BUTTON</parameterId>
+				</element>
+				<element>
+					<bitIndex>29</bitIndex>
+					<bitSize>3</bitSize>
+					<parameterId>CONFIG_UNLOCKING_SEQUENCE_FIRST_BUTTON</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_LOCKING_TIME_AND_BUTTON_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>2</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_LOCKING_BUTTON</parameterId>
+				</element>
+				<element>
+					<bitIndex>24</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_LOCKING_TIME</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_LOCKING_TIME_AND_BUTTON_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>2</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_LOCKING_TIME_AND_BUTTON_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>2</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>2</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_LOCKING_BUTTON</parameterId>
+				</element>
+				<element>
+					<bitIndex>24</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_LOCKING_TIME</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_FIRST_SCENE_SEQUENCE_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>3</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>17</bitIndex>
+					<bitSize>3</bitSize>
+					<parameterId>CONFIG_FIRST_SCENE_SEQUENCE_FIFTH_BUTTON</parameterId>
+				</element>
+				<element>
+					<bitIndex>20</bitIndex>
+					<bitSize>3</bitSize>
+					<parameterId>CONFIG_FIRST_SCENE_SEQUENCE_FOURTH_BUTTON</parameterId>
+				</element>
+				<element>
+					<bitIndex>23</bitIndex>
+					<bitSize>3</bitSize>
+					<parameterId>CONFIG_FIRST_SCENE_SEQUENCE_THIRD_BUTTON</parameterId>
+				</element>
+				<element>
+					<bitIndex>26</bitIndex>
+					<bitSize>3</bitSize>
+					<parameterId>CONFIG_FIRST_SCENE_SEQUENCE_SECOND_BUTTON</parameterId>
+				</element>
+				<element>
+					<bitIndex>29</bitIndex>
+					<bitSize>3</bitSize>
+					<parameterId>CONFIG_FIRST_SCENE_SEQUENCE_FIRST_BUTTON</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_FIRST_SCENE_SEQUENCE_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>3</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_FIRST_SCENE_SEQUENCE_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>3</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>2</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>1</bitSize>
+					<constValueInteger>0</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>17</bitIndex>
+					<bitSize>3</bitSize>
+					<parameterId>CONFIG_FIRST_SCENE_SEQUENCE_FIFTH_BUTTON</parameterId>
+				</element>
+				<element>
+					<bitIndex>20</bitIndex>
+					<bitSize>3</bitSize>
+					<parameterId>CONFIG_FIRST_SCENE_SEQUENCE_FOURTH_BUTTON</parameterId>
+				</element>
+				<element>
+					<bitIndex>23</bitIndex>
+					<bitSize>3</bitSize>
+					<parameterId>CONFIG_FIRST_SCENE_SEQUENCE_THIRD_BUTTON</parameterId>
+				</element>
+				<element>
+					<bitIndex>26</bitIndex>
+					<bitSize>3</bitSize>
+					<parameterId>CONFIG_FIRST_SCENE_SEQUENCE_SECOND_BUTTON</parameterId>
+				</element>
+				<element>
+					<bitIndex>29</bitIndex>
+					<bitSize>3</bitSize>
+					<parameterId>CONFIG_FIRST_SCENE_SEQUENCE_FIRST_BUTTON</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SECOND_SCENE_SEQUENCE_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>4</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>17</bitIndex>
+					<bitSize>3</bitSize>
+					<parameterId>CONFIG_SECOND_SCENE_SEQUENCE_FIFTH_BUTTON</parameterId>
+				</element>
+				<element>
+					<bitIndex>20</bitIndex>
+					<bitSize>3</bitSize>
+					<parameterId>CONFIG_SECOND_SCENE_SEQUENCE_FOURTH_BUTTON</parameterId>
+				</element>
+				<element>
+					<bitIndex>23</bitIndex>
+					<bitSize>3</bitSize>
+					<parameterId>CONFIG_SECOND_SCENE_SEQUENCE_THIRD_BUTTON</parameterId>
+				</element>
+				<element>
+					<bitIndex>26</bitIndex>
+					<bitSize>3</bitSize>
+					<parameterId>CONFIG_SECOND_SCENE_SEQUENCE_SECOND_BUTTON</parameterId>
+				</element>
+				<element>
+					<bitIndex>29</bitIndex>
+					<bitSize>3</bitSize>
+					<parameterId>CONFIG_SECOND_SCENE_SEQUENCE_FIRST_BUTTON</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SECOND_SCENE_SEQUENCE_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>4</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SECOND_SCENE_SEQUENCE_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>4</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>2</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>1</bitSize>
+					<constValueInteger>0</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>17</bitIndex>
+					<bitSize>3</bitSize>
+					<parameterId>CONFIG_SECOND_SCENE_SEQUENCE_FIFTH_BUTTON</parameterId>
+				</element>
+				<element>
+					<bitIndex>20</bitIndex>
+					<bitSize>3</bitSize>
+					<parameterId>CONFIG_SECOND_SCENE_SEQUENCE_FOURTH_BUTTON</parameterId>
+				</element>
+				<element>
+					<bitIndex>23</bitIndex>
+					<bitSize>3</bitSize>
+					<parameterId>CONFIG_SECOND_SCENE_SEQUENCE_THIRD_BUTTON</parameterId>
+				</element>
+				<element>
+					<bitIndex>26</bitIndex>
+					<bitSize>3</bitSize>
+					<parameterId>CONFIG_SECOND_SCENE_SEQUENCE_SECOND_BUTTON</parameterId>
+				</element>
+				<element>
+					<bitIndex>29</bitIndex>
+					<bitSize>3</bitSize>
+					<parameterId>CONFIG_SECOND_SCENE_SEQUENCE_FIRST_BUTTON</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_THIRD_SCENE_SEQUENCE_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>5</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>17</bitIndex>
+					<bitSize>3</bitSize>
+					<parameterId>CONFIG_THIRD_SCENE_SEQUENCE_FIFTH_BUTTON</parameterId>
+				</element>
+				<element>
+					<bitIndex>20</bitIndex>
+					<bitSize>3</bitSize>
+					<parameterId>CONFIG_THIRD_SCENE_SEQUENCE_FOURTH_BUTTON</parameterId>
+				</element>
+				<element>
+					<bitIndex>23</bitIndex>
+					<bitSize>3</bitSize>
+					<parameterId>CONFIG_THIRD_SCENE_SEQUENCE_THIRD_BUTTON</parameterId>
+				</element>
+				<element>
+					<bitIndex>26</bitIndex>
+					<bitSize>3</bitSize>
+					<parameterId>CONFIG_THIRD_SCENE_SEQUENCE_SECOND_BUTTON</parameterId>
+				</element>
+				<element>
+					<bitIndex>29</bitIndex>
+					<bitSize>3</bitSize>
+					<parameterId>CONFIG_THIRD_SCENE_SEQUENCE_FIRST_BUTTON</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_THIRD_SCENE_SEQUENCE_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>5</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_THIRD_SCENE_SEQUENCE_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>5</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>2</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>1</bitSize>
+					<constValueInteger>0</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>17</bitIndex>
+					<bitSize>3</bitSize>
+					<parameterId>CONFIG_THIRD_SCENE_SEQUENCE_FIFTH_BUTTON</parameterId>
+				</element>
+				<element>
+					<bitIndex>20</bitIndex>
+					<bitSize>3</bitSize>
+					<parameterId>CONFIG_THIRD_SCENE_SEQUENCE_FOURTH_BUTTON</parameterId>
+				</element>
+				<element>
+					<bitIndex>23</bitIndex>
+					<bitSize>3</bitSize>
+					<parameterId>CONFIG_THIRD_SCENE_SEQUENCE_THIRD_BUTTON</parameterId>
+				</element>
+				<element>
+					<bitIndex>26</bitIndex>
+					<bitSize>3</bitSize>
+					<parameterId>CONFIG_THIRD_SCENE_SEQUENCE_SECOND_BUTTON</parameterId>
+				</element>
+				<element>
+					<bitIndex>29</bitIndex>
+					<bitSize>3</bitSize>
+					<parameterId>CONFIG_THIRD_SCENE_SEQUENCE_FIRST_BUTTON</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_FOURTH_SCENE_SEQUENCE_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>6</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>17</bitIndex>
+					<bitSize>3</bitSize>
+					<parameterId>CONFIG_FOURTH_SCENE_SEQUENCE_FIFTH_BUTTON</parameterId>
+				</element>
+				<element>
+					<bitIndex>20</bitIndex>
+					<bitSize>3</bitSize>
+					<parameterId>CONFIG_FOURTH_SCENE_SEQUENCE_FOURTH_BUTTON</parameterId>
+				</element>
+				<element>
+					<bitIndex>23</bitIndex>
+					<bitSize>3</bitSize>
+					<parameterId>CONFIG_FOURTH_SCENE_SEQUENCE_THIRD_BUTTON</parameterId>
+				</element>
+				<element>
+					<bitIndex>26</bitIndex>
+					<bitSize>3</bitSize>
+					<parameterId>CONFIG_FOURTH_SCENE_SEQUENCE_SECOND_BUTTON</parameterId>
+				</element>
+				<element>
+					<bitIndex>29</bitIndex>
+					<bitSize>3</bitSize>
+					<parameterId>CONFIG_FOURTH_SCENE_SEQUENCE_FIRST_BUTTON</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_FOURTH_SCENE_SEQUENCE_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>6</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_FOURTH_SCENE_SEQUENCE_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>6</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>2</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>1</bitSize>
+					<constValueInteger>0</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>17</bitIndex>
+					<bitSize>3</bitSize>
+					<parameterId>CONFIG_FOURTH_SCENE_SEQUENCE_FIFTH_BUTTON</parameterId>
+				</element>
+				<element>
+					<bitIndex>20</bitIndex>
+					<bitSize>3</bitSize>
+					<parameterId>CONFIG_FOURTH_SCENE_SEQUENCE_FOURTH_BUTTON</parameterId>
+				</element>
+				<element>
+					<bitIndex>23</bitIndex>
+					<bitSize>3</bitSize>
+					<parameterId>CONFIG_FOURTH_SCENE_SEQUENCE_THIRD_BUTTON</parameterId>
+				</element>
+				<element>
+					<bitIndex>26</bitIndex>
+					<bitSize>3</bitSize>
+					<parameterId>CONFIG_FOURTH_SCENE_SEQUENCE_SECOND_BUTTON</parameterId>
+				</element>
+				<element>
+					<bitIndex>29</bitIndex>
+					<bitSize>3</bitSize>
+					<parameterId>CONFIG_FOURTH_SCENE_SEQUENCE_FIRST_BUTTON</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_FIFTH_SCENE_SEQUENCE_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>7</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>17</bitIndex>
+					<bitSize>3</bitSize>
+					<parameterId>CONFIG_FIFTH_SCENE_SEQUENCE_FIFTH_BUTTON</parameterId>
+				</element>
+				<element>
+					<bitIndex>20</bitIndex>
+					<bitSize>3</bitSize>
+					<parameterId>CONFIG_FIFTH_SCENE_SEQUENCE_FOURTH_BUTTON</parameterId>
+				</element>
+				<element>
+					<bitIndex>23</bitIndex>
+					<bitSize>3</bitSize>
+					<parameterId>CONFIG_FIFTH_SCENE_SEQUENCE_THIRD_BUTTON</parameterId>
+				</element>
+				<element>
+					<bitIndex>26</bitIndex>
+					<bitSize>3</bitSize>
+					<parameterId>CONFIG_FIFTH_SCENE_SEQUENCE_SECOND_BUTTON</parameterId>
+				</element>
+				<element>
+					<bitIndex>29</bitIndex>
+					<bitSize>3</bitSize>
+					<parameterId>CONFIG_FIFTH_SCENE_SEQUENCE_FIRST_BUTTON</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_FIFTH_SCENE_SEQUENCE_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>7</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_FIFTH_SCENE_SEQUENCE_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>7</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>2</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>1</bitSize>
+					<constValueInteger>0</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>17</bitIndex>
+					<bitSize>3</bitSize>
+					<parameterId>CONFIG_FIFTH_SCENE_SEQUENCE_FIFTH_BUTTON</parameterId>
+				</element>
+				<element>
+					<bitIndex>20</bitIndex>
+					<bitSize>3</bitSize>
+					<parameterId>CONFIG_FIFTH_SCENE_SEQUENCE_FOURTH_BUTTON</parameterId>
+				</element>
+				<element>
+					<bitIndex>23</bitIndex>
+					<bitSize>3</bitSize>
+					<parameterId>CONFIG_FIFTH_SCENE_SEQUENCE_THIRD_BUTTON</parameterId>
+				</element>
+				<element>
+					<bitIndex>26</bitIndex>
+					<bitSize>3</bitSize>
+					<parameterId>CONFIG_FIFTH_SCENE_SEQUENCE_SECOND_BUTTON</parameterId>
+				</element>
+				<element>
+					<bitIndex>29</bitIndex>
+					<bitSize>3</bitSize>
+					<parameterId>CONFIG_FIFTH_SCENE_SEQUENCE_FIRST_BUTTON</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SIXTH_SCENE_SEQUENCE_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>8</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>17</bitIndex>
+					<bitSize>3</bitSize>
+					<parameterId>CONFIG_SIXTH_SCENE_SEQUENCE_FIFTH_BUTTON</parameterId>
+				</element>
+				<element>
+					<bitIndex>20</bitIndex>
+					<bitSize>3</bitSize>
+					<parameterId>CONFIG_SIXTH_SCENE_SEQUENCE_FOURTH_BUTTON</parameterId>
+				</element>
+				<element>
+					<bitIndex>23</bitIndex>
+					<bitSize>3</bitSize>
+					<parameterId>CONFIG_SIXTH_SCENE_SEQUENCE_THIRD_BUTTON</parameterId>
+				</element>
+				<element>
+					<bitIndex>26</bitIndex>
+					<bitSize>3</bitSize>
+					<parameterId>CONFIG_SIXTH_SCENE_SEQUENCE_SECOND_BUTTON</parameterId>
+				</element>
+				<element>
+					<bitIndex>29</bitIndex>
+					<bitSize>3</bitSize>
+					<parameterId>CONFIG_SIXTH_SCENE_SEQUENCE_FIRST_BUTTON</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SIXTH_SCENE_SEQUENCE_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>8</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SIXTH_SCENE_SEQUENCE_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>8</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>2</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>1</bitSize>
+					<constValueInteger>0</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>17</bitIndex>
+					<bitSize>3</bitSize>
+					<parameterId>CONFIG_SIXTH_SCENE_SEQUENCE_FIFTH_BUTTON</parameterId>
+				</element>
+				<element>
+					<bitIndex>20</bitIndex>
+					<bitSize>3</bitSize>
+					<parameterId>CONFIG_SIXTH_SCENE_SEQUENCE_FOURTH_BUTTON</parameterId>
+				</element>
+				<element>
+					<bitIndex>23</bitIndex>
+					<bitSize>3</bitSize>
+					<parameterId>CONFIG_SIXTH_SCENE_SEQUENCE_THIRD_BUTTON</parameterId>
+				</element>
+				<element>
+					<bitIndex>26</bitIndex>
+					<bitSize>3</bitSize>
+					<parameterId>CONFIG_SIXTH_SCENE_SEQUENCE_SECOND_BUTTON</parameterId>
+				</element>
+				<element>
+					<bitIndex>29</bitIndex>
+					<bitSize>3</bitSize>
+					<parameterId>CONFIG_SIXTH_SCENE_SEQUENCE_FIRST_BUTTON</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SEQUENCES_TIMEOUT_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>9</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_SEQUENCES_TIMEOUT</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SEQUENCES_TIMEOUT_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>9</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SEQUENCES_TIMEOUT_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>9</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_SEQUENCES_TIMEOUT</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SINGLE_BUTTON_ASSOC_OPMODE_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>10</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_SINGLE_BUTTON_ASSOC_OPMODE</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SINGLE_BUTTON_ASSOC_OPMODE_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>10</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SINGLE_BUTTON_ASSOC_OPMODE_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>10</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_SINGLE_BUTTON_ASSOC_OPMODE</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_VALUE_SENT_TO_SQUARE_ASSOC_GROUPS_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>11</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>16</bitSize>
+					<parameterId>CONFIG_VALUE_SENT_TO_SQUARE_ASSOC_GROUPS</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_VALUE_SENT_TO_SQUARE_ASSOC_GROUPS_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>11</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_VALUE_SENT_TO_SQUARE_ASSOC_GROUPS_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>11</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>2</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>16</bitSize>
+					<parameterId>CONFIG_VALUE_SENT_TO_SQUARE_ASSOC_GROUPS</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_VALUE_SENT_TO_CIRCLE_ASSOC_GROUPS_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>12</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>16</bitSize>
+					<parameterId>CONFIG_VALUE_SENT_TO_CIRCLE_ASSOC_GROUPS</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_VALUE_SENT_TO_CIRCLE_ASSOC_GROUPS_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>12</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_VALUE_SENT_TO_CIRCLE_ASSOC_GROUPS_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>12</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>2</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>16</bitSize>
+					<parameterId>CONFIG_VALUE_SENT_TO_CIRCLE_ASSOC_GROUPS</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_VALUE_SENT_TO_MULTIPLY_ASSOC_GROUPS_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>13</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>16</bitSize>
+					<parameterId>CONFIG_VALUE_SENT_TO_MULTIPLY_ASSOC_GROUPS</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_VALUE_SENT_TO_MULTIPLY_ASSOC_GROUPS_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>13</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_VALUE_SENT_TO_MULTIPLY_ASSOC_GROUPS_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>13</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>2</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>16</bitSize>
+					<parameterId>CONFIG_VALUE_SENT_TO_MULTIPLY_ASSOC_GROUPS</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_VALUE_SENT_TO_TRIANGLE_ASSOC_GROUPS_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>14</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>16</bitSize>
+					<parameterId>CONFIG_VALUE_SENT_TO_TRIANGLE_ASSOC_GROUPS</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_VALUE_SENT_TO_TRIANGLE_ASSOC_GROUPS_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>14</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_VALUE_SENT_TO_TRIANGLE_ASSOC_GROUPS_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>14</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>2</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>16</bitSize>
+					<parameterId>CONFIG_VALUE_SENT_TO_TRIANGLE_ASSOC_GROUPS</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_VALUE_SENT_TO_MINUS_ASSOC_GROUPS_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>15</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>16</bitSize>
+					<parameterId>CONFIG_VALUE_SENT_TO_MINUS_ASSOC_GROUPS</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_VALUE_SENT_TO_MINUS_ASSOC_GROUPS_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>15</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_VALUE_SENT_TO_MINUS_ASSOC_GROUPS_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>15</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>2</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>16</bitSize>
+					<parameterId>CONFIG_VALUE_SENT_TO_MINUS_ASSOC_GROUPS</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_VALUE_SENT_TO_PLUS_ASSOC_GROUPS_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>16</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>16</bitSize>
+					<parameterId>CONFIG_VALUE_SENT_TO_PLUS_ASSOC_GROUPS</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_VALUE_SENT_TO_PLUS_ASSOC_GROUPS_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>16</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_VALUE_SENT_TO_PLUS_ASSOC_GROUPS_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>16</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>2</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>16</bitSize>
+					<parameterId>CONFIG_VALUE_SENT_TO_PLUS_ASSOC_GROUPS</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_PAIRED_BUTTONS_ASSOC_FOR_SQUARE_AND_CIRCLE_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>17</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_PAIRED_BUTTONS_ASSOC_FOR_SQUARE_AND_CIRCLE</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_PAIRED_BUTTONS_ASSOC_FOR_SQUARE_AND_CIRCLE_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>17</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_PAIRED_BUTTONS_ASSOC_FOR_SQUARE_AND_CIRCLE_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>17</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_PAIRED_BUTTONS_ASSOC_FOR_SQUARE_AND_CIRCLE</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_PAIRED_BUTTONS_ASSOC_FOR_MULTIPLY_AND_TRIANGLE_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>18</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_PAIRED_BUTTONS_ASSOC_FOR_MULTIPLY_AND_TRIANGLE</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_PAIRED_BUTTONS_ASSOC_FOR_MULTIPLY_AND_TRIANGLE_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>18</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_PAIRED_BUTTONS_ASSOC_FOR_MULTIPLY_AND_TRIANGLE_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>18</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_PAIRED_BUTTONS_ASSOC_FOR_MULTIPLY_AND_TRIANGLE</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_PAIRED_BUTTONS_ASSOC_FOR_MINUS_AND_PLUS_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>19</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_PAIRED_BUTTONS_ASSOC_FOR_MINUS_AND_PLUS</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_PAIRED_BUTTONS_ASSOC_FOR_MINUS_AND_PLUS_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>19</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_PAIRED_BUTTONS_ASSOC_FOR_MINUS_AND_PLUS_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>19</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_PAIRED_BUTTONS_ASSOC_FOR_MINUS_AND_PLUS</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SCENE_ACTIVATION_FOR_SQUARE_BUTTON_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>21</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>4</bitSize>
+					<constValueInteger>0</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>20</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_SCENE_ACTIVATION_FOR_SQUARE_BUTTON_HELD_DOWN</parameterId>
+				</element>
+				<element>
+					<bitIndex>21</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_SCENE_ACTIVATION_FOR_SQUARE_BUTTON_PRESSED_3X</parameterId>
+				</element>
+				<element>
+					<bitIndex>22</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_SCENE_ACTIVATION_FOR_SQUARE_BUTTON_PRESSED_2X</parameterId>
+				</element>
+				<element>
+					<bitIndex>23</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_SCENE_ACTIVATION_FOR_SQUARE_BUTTON_PRESSED_1X</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SCENE_ACTIVATION_FOR_SQUARE_BUTTON_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>21</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SCENE_ACTIVATION_FOR_SQUARE_BUTTON_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>21</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>4</bitSize>
+					<constValueInteger>0</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>20</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_SCENE_ACTIVATION_FOR_SQUARE_BUTTON_HELD_DOWN</parameterId>
+				</element>
+				<element>
+					<bitIndex>21</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_SCENE_ACTIVATION_FOR_SQUARE_BUTTON_PRESSED_3X</parameterId>
+				</element>
+				<element>
+					<bitIndex>22</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_SCENE_ACTIVATION_FOR_SQUARE_BUTTON_PRESSED_2X</parameterId>
+				</element>
+				<element>
+					<bitIndex>23</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_SCENE_ACTIVATION_FOR_SQUARE_BUTTON_PRESSED_1X</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SCENE_ACTIVATION_FOR_CIRCLE_BUTTON_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>22</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>4</bitSize>
+					<constValueInteger>0</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>20</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_SCENE_ACTIVATION_FOR_CIRCLE_BUTTON_HELD_DOWN</parameterId>
+				</element>
+				<element>
+					<bitIndex>21</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_SCENE_ACTIVATION_FOR_CIRCLE_BUTTON_PRESSED_3X</parameterId>
+				</element>
+				<element>
+					<bitIndex>22</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_SCENE_ACTIVATION_FOR_CIRCLE_BUTTON_PRESSED_2X</parameterId>
+				</element>
+				<element>
+					<bitIndex>23</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_SCENE_ACTIVATION_FOR_CIRCLE_BUTTON_PRESSED_1X</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SCENE_ACTIVATION_FOR_CIRCLE_BUTTON_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>22</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SCENE_ACTIVATION_FOR_CIRCLE_BUTTON_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>22</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>4</bitSize>
+					<constValueInteger>0</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>20</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_SCENE_ACTIVATION_FOR_CIRCLE_BUTTON_HELD_DOWN</parameterId>
+				</element>
+				<element>
+					<bitIndex>21</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_SCENE_ACTIVATION_FOR_CIRCLE_BUTTON_PRESSED_3X</parameterId>
+				</element>
+				<element>
+					<bitIndex>22</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_SCENE_ACTIVATION_FOR_CIRCLE_BUTTON_PRESSED_2X</parameterId>
+				</element>
+				<element>
+					<bitIndex>23</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_SCENE_ACTIVATION_FOR_CIRCLE_BUTTON_PRESSED_1X</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SCENE_ACTIVATION_FOR_MULTIPLY_BUTTON_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>23</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>4</bitSize>
+					<constValueInteger>0</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>20</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_SCENE_ACTIVATION_FOR_MULTIPLY_BUTTON_HELD_DOWN</parameterId>
+				</element>
+				<element>
+					<bitIndex>21</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_SCENE_ACTIVATION_FOR_MULTIPLY_BUTTON_PRESSED_3X</parameterId>
+				</element>
+				<element>
+					<bitIndex>22</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_SCENE_ACTIVATION_FOR_MULTIPLY_BUTTON_PRESSED_2X</parameterId>
+				</element>
+				<element>
+					<bitIndex>23</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_SCENE_ACTIVATION_FOR_MULTIPLY_BUTTON_PRESSED_1X</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SCENE_ACTIVATION_FOR_MULTIPLY_BUTTON_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>23</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SCENE_ACTIVATION_FOR_MULTIPLY_BUTTON_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>23</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>4</bitSize>
+					<constValueInteger>0</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>20</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_SCENE_ACTIVATION_FOR_MULTIPLY_BUTTON_HELD_DOWN</parameterId>
+				</element>
+				<element>
+					<bitIndex>21</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_SCENE_ACTIVATION_FOR_MULTIPLY_BUTTON_PRESSED_3X</parameterId>
+				</element>
+				<element>
+					<bitIndex>22</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_SCENE_ACTIVATION_FOR_MULTIPLY_BUTTON_PRESSED_2X</parameterId>
+				</element>
+				<element>
+					<bitIndex>23</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_SCENE_ACTIVATION_FOR_MULTIPLY_BUTTON_PRESSED_1X</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SCENE_ACTIVATION_FOR_TRIANGLE_BUTTON_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>24</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>4</bitSize>
+					<constValueInteger>0</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>20</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_SCENE_ACTIVATION_FOR_TRIANGLE_BUTTON_HELD_DOWN</parameterId>
+				</element>
+				<element>
+					<bitIndex>21</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_SCENE_ACTIVATION_FOR_TRIANGLE_BUTTON_PRESSED_3X</parameterId>
+				</element>
+				<element>
+					<bitIndex>22</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_SCENE_ACTIVATION_FOR_TRIANGLE_BUTTON_PRESSED_2X</parameterId>
+				</element>
+				<element>
+					<bitIndex>23</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_SCENE_ACTIVATION_FOR_TRIANGLE_BUTTON_PRESSED_1X</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SCENE_ACTIVATION_FOR_TRIANGLE_BUTTON_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>24</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SCENE_ACTIVATION_FOR_TRIANGLE_BUTTON_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>24</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>4</bitSize>
+					<constValueInteger>0</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>20</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_SCENE_ACTIVATION_FOR_TRIANGLE_BUTTON_HELD_DOWN</parameterId>
+				</element>
+				<element>
+					<bitIndex>21</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_SCENE_ACTIVATION_FOR_TRIANGLE_BUTTON_PRESSED_3X</parameterId>
+				</element>
+				<element>
+					<bitIndex>22</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_SCENE_ACTIVATION_FOR_TRIANGLE_BUTTON_PRESSED_2X</parameterId>
+				</element>
+				<element>
+					<bitIndex>23</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_SCENE_ACTIVATION_FOR_TRIANGLE_BUTTON_PRESSED_1X</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SCENE_ACTIVATION_FOR_MINUS_BUTTON_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>25</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>4</bitSize>
+					<constValueInteger>0</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>20</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_SCENE_ACTIVATION_FOR_MINUS_BUTTON_HELD_DOWN</parameterId>
+				</element>
+				<element>
+					<bitIndex>21</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_SCENE_ACTIVATION_FOR_MINUS_BUTTON_PRESSED_3X</parameterId>
+				</element>
+				<element>
+					<bitIndex>22</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_SCENE_ACTIVATION_FOR_MINUS_BUTTON_PRESSED_2X</parameterId>
+				</element>
+				<element>
+					<bitIndex>23</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_SCENE_ACTIVATION_FOR_MINUS_BUTTON_PRESSED_1X</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SCENE_ACTIVATION_FOR_MINUS_BUTTON_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>25</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SCENE_ACTIVATION_FOR_MINUS_BUTTON_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>25</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>4</bitSize>
+					<constValueInteger>0</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>20</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_SCENE_ACTIVATION_FOR_MINUS_BUTTON_HELD_DOWN</parameterId>
+				</element>
+				<element>
+					<bitIndex>21</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_SCENE_ACTIVATION_FOR_MINUS_BUTTON_PRESSED_3X</parameterId>
+				</element>
+				<element>
+					<bitIndex>22</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_SCENE_ACTIVATION_FOR_MINUS_BUTTON_PRESSED_2X</parameterId>
+				</element>
+				<element>
+					<bitIndex>23</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_SCENE_ACTIVATION_FOR_MINUS_BUTTON_PRESSED_1X</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SCENE_ACTIVATION_FOR_PLUS_BUTTON_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>26</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>4</bitSize>
+					<constValueInteger>0</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>20</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_SCENE_ACTIVATION_FOR_PLUS_BUTTON_HELD_DOWN</parameterId>
+				</element>
+				<element>
+					<bitIndex>21</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_SCENE_ACTIVATION_FOR_PLUS_BUTTON_PRESSED_3X</parameterId>
+				</element>
+				<element>
+					<bitIndex>22</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_SCENE_ACTIVATION_FOR_PLUS_BUTTON_PRESSED_2X</parameterId>
+				</element>
+				<element>
+					<bitIndex>23</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_SCENE_ACTIVATION_FOR_PLUS_BUTTON_PRESSED_1X</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SCENE_ACTIVATION_FOR_PLUS_BUTTON_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>26</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SCENE_ACTIVATION_FOR_PLUS_BUTTON_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>26</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>4</bitSize>
+					<constValueInteger>0</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>20</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_SCENE_ACTIVATION_FOR_PLUS_BUTTON_HELD_DOWN</parameterId>
+				</element>
+				<element>
+					<bitIndex>21</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_SCENE_ACTIVATION_FOR_PLUS_BUTTON_PRESSED_3X</parameterId>
+				</element>
+				<element>
+					<bitIndex>22</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_SCENE_ACTIVATION_FOR_PLUS_BUTTON_PRESSED_2X</parameterId>
+				</element>
+				<element>
+					<bitIndex>23</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_SCENE_ACTIVATION_FOR_PLUS_BUTTON_PRESSED_1X</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>29</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>20</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_13TH_GROUP_SENT</parameterId>
+				</element>
+				<element>
+					<bitIndex>21</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_12TH_GROUP_SENT</parameterId>
+				</element>
+				<element>
+					<bitIndex>22</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_11TH_GROUP_SENT</parameterId>
+				</element>
+				<element>
+					<bitIndex>23</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_10TH_GROUP_SENT</parameterId>
+				</element>
+				<element>
+					<bitIndex>24</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_9TH_GROUP_SENT</parameterId>
+				</element>
+				<element>
+					<bitIndex>25</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_8TH_GROUP_SENT</parameterId>
+				</element>
+				<element>
+					<bitIndex>26</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_7TH_GROUP_SENT</parameterId>
+				</element>
+				<element>
+					<bitIndex>27</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_6TH_GROUP_SENT</parameterId>
+				</element>
+				<element>
+					<bitIndex>28</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_5TH_GROUP_SENT</parameterId>
+				</element>
+				<element>
+					<bitIndex>29</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_4TH_GROUP_SENT</parameterId>
+				</element>
+				<element>
+					<bitIndex>30</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_3RD_GROUP_SENT</parameterId>
+				</element>
+				<element>
+					<bitIndex>31</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_2ND_GROUP_SENT</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>29</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>29</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>2</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>4</bitSize>
+					<constValueInteger>0</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>20</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_13TH_GROUP_SENT</parameterId>
+				</element>
+				<element>
+					<bitIndex>21</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_12TH_GROUP_SENT</parameterId>
+				</element>
+				<element>
+					<bitIndex>22</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_11TH_GROUP_SENT</parameterId>
+				</element>
+				<element>
+					<bitIndex>23</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_10TH_GROUP_SENT</parameterId>
+				</element>
+				<element>
+					<bitIndex>24</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_9TH_GROUP_SENT</parameterId>
+				</element>
+				<element>
+					<bitIndex>25</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_8TH_GROUP_SENT</parameterId>
+				</element>
+				<element>
+					<bitIndex>26</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_7TH_GROUP_SENT</parameterId>
+				</element>
+				<element>
+					<bitIndex>27</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_6TH_GROUP_SENT</parameterId>
+				</element>
+				<element>
+					<bitIndex>28</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_5TH_GROUP_SENT</parameterId>
+				</element>
+				<element>
+					<bitIndex>29</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_4TH_GROUP_SENT</parameterId>
+				</element>
+				<element>
+					<bitIndex>30</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_3RD_GROUP_SENT</parameterId>
+				</element>
+				<element>
+					<bitIndex>31</bitIndex>
+					<bitSize>1</bitSize>
+					<parameterId>CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_2ND_GROUP_SENT</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+	</packets>
+	<parameterGroups xmlns="https://homegear.eu/xmlNamespaces/DeviceType">
+		<configParameters id="ZWaveConfig">
+		</configParameters>
+		<variables id="maint_ch_values">
+			<parameter id="UNREACH">
+				<properties>
+					<readable>true</readable>
+					<writeable>false</writeable>
+					<service>true</service>
+				</properties>
+				<logicalBoolean />
+				<physicalBoolean>
+					<operationType>internal</operationType>
+				</physicalBoolean>
+			</parameter>
+			<parameter id="STICKY_UNREACH">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<service>true</service>
+					<sticky>true</sticky>
+				</properties>
+				<logicalBoolean />
+				<physicalBoolean>
+					<operationType>internal</operationType>
+				</physicalBoolean>
+			</parameter>
+		</variables>
+		<variables id="ZWaveVariables">
+			<parameter id="SEQUENCE">
+				<properties>
+					<readable>true</readable>
+					<writeable>false</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalInteger>
+					<minimumValue>0</minimumValue>
+					<maximumValue>255</maximumValue>
+				</logicalInteger>
+				<physicalInteger groupId="SEQUENCE">
+					<operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="BUTTON_INFO">
+						<type>event</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="PROPERTIES">
+				<properties>
+					<readable>true</readable>
+					<writeable>false</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalInteger>
+					<minimumValue>0</minimumValue>
+					<maximumValue>255</maximumValue>
+				</logicalInteger>
+				<physicalInteger groupId="PROPERTIES">
+					<operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="BUTTON_INFO">
+						<type>event</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="BUTTON">
+				<properties>
+					<readable>true</readable>
+					<writeable>false</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalInteger>
+					<minimumValue>1</minimumValue>
+					<maximumValue>4</maximumValue>
+				</logicalInteger>
+				<physicalInteger groupId="BUTTON">
+					<operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="BUTTON_INFO">
+						<type>event</type>
+					</packet>
+				</packets>
+			</parameter>
+		</variables>
+		<variables id="ZWaveConfigVariables">
+			<parameter id="CONFIG_UNLOCKING_SEQUENCE_FIFTH_BUTTON">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>0</defaultValue>
+					<value>
+					    <id>Disabled</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Square</id>
+					    <index>1</index>
+					</value>
+					<value>
+					    <id>Circle</id>
+					    <index>2</index>
+					</value>
+					<value>
+					    <id>Multiply</id>
+					    <index>3</index>
+					</value>
+					<value>
+					    <id>Triangle</id>
+					    <index>4</index>
+					</value>
+					<value>
+					    <id>Minus</id>
+					    <index>5</index>
+					</value>
+					<value>
+					    <id>Plus</id>
+					    <index>6</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_UNLOCKING_SEQUENCE_FIFTH_BUTTON">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_UNLOCKING_SEQUENCE_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_UNLOCKING_SEQUENCE_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_UNLOCKING_SEQUENCE_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_UNLOCKING_SEQUENCE_FOURTH_BUTTON">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>0</defaultValue>
+					<value>
+					    <id>Disabled</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Square</id>
+					    <index>1</index>
+					</value>
+					<value>
+					    <id>Circle</id>
+					    <index>2</index>
+					</value>
+					<value>
+					    <id>Multiply</id>
+					    <index>3</index>
+					</value>
+					<value>
+					    <id>Triangle</id>
+					    <index>4</index>
+					</value>
+					<value>
+					    <id>Minus</id>
+					    <index>5</index>
+					</value>
+					<value>
+					    <id>Plus</id>
+					    <index>6</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_UNLOCKING_SEQUENCE_FOURTH_BUTTON">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_UNLOCKING_SEQUENCE_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_UNLOCKING_SEQUENCE_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_UNLOCKING_SEQUENCE_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_UNLOCKING_SEQUENCE_THIRD_BUTTON">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>0</defaultValue>
+					<value>
+					    <id>Disabled</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Square</id>
+					    <index>1</index>
+					</value>
+					<value>
+					    <id>Circle</id>
+					    <index>2</index>
+					</value>
+					<value>
+					    <id>Multiply</id>
+					    <index>3</index>
+					</value>
+					<value>
+					    <id>Triangle</id>
+					    <index>4</index>
+					</value>
+					<value>
+					    <id>Minus</id>
+					    <index>5</index>
+					</value>
+					<value>
+					    <id>Plus</id>
+					    <index>6</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_UNLOCKING_SEQUENCE_THIRD_BUTTON">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_UNLOCKING_SEQUENCE_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_UNLOCKING_SEQUENCE_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_UNLOCKING_SEQUENCE_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_UNLOCKING_SEQUENCE_SECOND_BUTTON">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>0</defaultValue>
+					<value>
+					    <id>Disabled</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Square</id>
+					    <index>1</index>
+					</value>
+					<value>
+					    <id>Circle</id>
+					    <index>2</index>
+					</value>
+					<value>
+					    <id>Multiply</id>
+					    <index>3</index>
+					</value>
+					<value>
+					    <id>Triangle</id>
+					    <index>4</index>
+					</value>
+					<value>
+					    <id>Minus</id>
+					    <index>5</index>
+					</value>
+					<value>
+					    <id>Plus</id>
+					    <index>6</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_UNLOCKING_SEQUENCE_SECOND_BUTTON">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_UNLOCKING_SEQUENCE_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_UNLOCKING_SEQUENCE_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_UNLOCKING_SEQUENCE_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_UNLOCKING_SEQUENCE_FIRST_BUTTON">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>0</defaultValue>
+					<value>
+					    <id>Disabled</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Square</id>
+					    <index>1</index>
+					</value>
+					<value>
+					    <id>Circle</id>
+					    <index>2</index>
+					</value>
+					<value>
+					    <id>Multiply</id>
+					    <index>3</index>
+					</value>
+					<value>
+					    <id>Triangle</id>
+					    <index>4</index>
+					</value>
+					<value>
+					    <id>Minus</id>
+					    <index>5</index>
+					</value>
+					<value>
+					    <id>Plus</id>
+					    <index>6</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_UNLOCKING_SEQUENCE_FIRST_BUTTON">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_UNLOCKING_SEQUENCE_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_UNLOCKING_SEQUENCE_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_UNLOCKING_SEQUENCE_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_LOCKING_TIME">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+					<unit>second</unit>
+				</properties>
+				<logicalInteger>
+					<minimumValue>0</minimumValue>
+					<maximumValue>255</maximumValue>
+					<defaultValue>60</defaultValue>
+				</logicalInteger>
+				<physicalInteger groupId="CONFIG_LOCKING_TIME">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_LOCKING_TIME_AND_BUTTON_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_LOCKING_TIME_AND_BUTTON_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_LOCKING_TIME_AND_BUTTON_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_LOCKING_BUTTON">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>0</defaultValue>
+					<value>
+					    <id>Disabled</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Square</id>
+					    <index>1</index>
+					</value>
+					<value>
+					    <id>Circle</id>
+					    <index>2</index>
+					</value>
+					<value>
+					    <id>Multiply</id>
+					    <index>3</index>
+					</value>
+					<value>
+					    <id>Triangle</id>
+					    <index>4</index>
+					</value>
+					<value>
+					    <id>Minus</id>
+					    <index>5</index>
+					</value>
+					<value>
+					    <id>Plus</id>
+					    <index>6</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_LOCKING_BUTTON">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_LOCKING_TIME_AND_BUTTON_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_LOCKING_TIME_AND_BUTTON_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_LOCKING_TIME_AND_BUTTON_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_FIRST_SCENE_SEQUENCE_FIFTH_BUTTON">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>0</defaultValue>
+					<value>
+					    <id>Disabled</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Square</id>
+					    <index>1</index>
+					</value>
+					<value>
+					    <id>Circle</id>
+					    <index>2</index>
+					</value>
+					<value>
+					    <id>Multiply</id>
+					    <index>3</index>
+					</value>
+					<value>
+					    <id>Triangle</id>
+					    <index>4</index>
+					</value>
+					<value>
+					    <id>Minus</id>
+					    <index>5</index>
+					</value>
+					<value>
+					    <id>Plus</id>
+					    <index>6</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_FIRST_SCENE_SEQUENCE_FIFTH_BUTTON">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_FIRST_SCENE_SEQUENCE_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_FIRST_SCENE_SEQUENCE_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_FIRST_SCENE_SEQUENCE_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_FIRST_SCENE_SEQUENCE_FOURTH_BUTTON">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>0</defaultValue>
+					<value>
+					    <id>Disabled</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Square</id>
+					    <index>1</index>
+					</value>
+					<value>
+					    <id>Circle</id>
+					    <index>2</index>
+					</value>
+					<value>
+					    <id>Multiply</id>
+					    <index>3</index>
+					</value>
+					<value>
+					    <id>Triangle</id>
+					    <index>4</index>
+					</value>
+					<value>
+					    <id>Minus</id>
+					    <index>5</index>
+					</value>
+					<value>
+					    <id>Plus</id>
+					    <index>6</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_FIRST_SCENE_SEQUENCE_FOURTH_BUTTON">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_FIRST_SCENE_SEQUENCE_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_FIRST_SCENE_SEQUENCE_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_FIRST_SCENE_SEQUENCE_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_FIRST_SCENE_SEQUENCE_THIRD_BUTTON">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>0</defaultValue>
+					<value>
+					    <id>Disabled</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Square</id>
+					    <index>1</index>
+					</value>
+					<value>
+					    <id>Circle</id>
+					    <index>2</index>
+					</value>
+					<value>
+					    <id>Multiply</id>
+					    <index>3</index>
+					</value>
+					<value>
+					    <id>Triangle</id>
+					    <index>4</index>
+					</value>
+					<value>
+					    <id>Minus</id>
+					    <index>5</index>
+					</value>
+					<value>
+					    <id>Plus</id>
+					    <index>6</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_FIRST_SCENE_SEQUENCE_THIRD_BUTTON">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_FIRST_SCENE_SEQUENCE_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_FIRST_SCENE_SEQUENCE_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_FIRST_SCENE_SEQUENCE_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_FIRST_SCENE_SEQUENCE_SECOND_BUTTON">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>0</defaultValue>
+					<value>
+					    <id>Disabled</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Square</id>
+					    <index>1</index>
+					</value>
+					<value>
+					    <id>Circle</id>
+					    <index>2</index>
+					</value>
+					<value>
+					    <id>Multiply</id>
+					    <index>3</index>
+					</value>
+					<value>
+					    <id>Triangle</id>
+					    <index>4</index>
+					</value>
+					<value>
+					    <id>Minus</id>
+					    <index>5</index>
+					</value>
+					<value>
+					    <id>Plus</id>
+					    <index>6</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_FIRST_SCENE_SEQUENCE_SECOND_BUTTON">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_FIRST_SCENE_SEQUENCE_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_FIRST_SCENE_SEQUENCE_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_FIRST_SCENE_SEQUENCE_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_FIRST_SCENE_SEQUENCE_FIRST_BUTTON">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>0</defaultValue>
+					<value>
+					    <id>Disabled</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Square</id>
+					    <index>1</index>
+					</value>
+					<value>
+					    <id>Circle</id>
+					    <index>2</index>
+					</value>
+					<value>
+					    <id>Multiply</id>
+					    <index>3</index>
+					</value>
+					<value>
+					    <id>Triangle</id>
+					    <index>4</index>
+					</value>
+					<value>
+					    <id>Minus</id>
+					    <index>5</index>
+					</value>
+					<value>
+					    <id>Plus</id>
+					    <index>6</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_FIRST_SCENE_SEQUENCE_FIRST_BUTTON">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_FIRST_SCENE_SEQUENCE_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_FIRST_SCENE_SEQUENCE_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_FIRST_SCENE_SEQUENCE_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_SECOND_SCENE_SEQUENCE_FIFTH_BUTTON">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>0</defaultValue>
+					<value>
+					    <id>Disabled</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Square</id>
+					    <index>1</index>
+					</value>
+					<value>
+					    <id>Circle</id>
+					    <index>2</index>
+					</value>
+					<value>
+					    <id>Multiply</id>
+					    <index>3</index>
+					</value>
+					<value>
+					    <id>Triangle</id>
+					    <index>4</index>
+					</value>
+					<value>
+					    <id>Minus</id>
+					    <index>5</index>
+					</value>
+					<value>
+					    <id>Plus</id>
+					    <index>6</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_SECOND_SCENE_SEQUENCE_FIFTH_BUTTON">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_SECOND_SCENE_SEQUENCE_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_SECOND_SCENE_SEQUENCE_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_SECOND_SCENE_SEQUENCE_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_SECOND_SCENE_SEQUENCE_FOURTH_BUTTON">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>0</defaultValue>
+					<value>
+					    <id>Disabled</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Square</id>
+					    <index>1</index>
+					</value>
+					<value>
+					    <id>Circle</id>
+					    <index>2</index>
+					</value>
+					<value>
+					    <id>Multiply</id>
+					    <index>3</index>
+					</value>
+					<value>
+					    <id>Triangle</id>
+					    <index>4</index>
+					</value>
+					<value>
+					    <id>Minus</id>
+					    <index>5</index>
+					</value>
+					<value>
+					    <id>Plus</id>
+					    <index>6</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_SECOND_SCENE_SEQUENCE_FOURTH_BUTTON">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_SECOND_SCENE_SEQUENCE_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_SECOND_SCENE_SEQUENCE_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_SECOND_SCENE_SEQUENCE_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_SECOND_SCENE_SEQUENCE_THIRD_BUTTON">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>0</defaultValue>
+					<value>
+					    <id>Disabled</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Square</id>
+					    <index>1</index>
+					</value>
+					<value>
+					    <id>Circle</id>
+					    <index>2</index>
+					</value>
+					<value>
+					    <id>Multiply</id>
+					    <index>3</index>
+					</value>
+					<value>
+					    <id>Triangle</id>
+					    <index>4</index>
+					</value>
+					<value>
+					    <id>Minus</id>
+					    <index>5</index>
+					</value>
+					<value>
+					    <id>Plus</id>
+					    <index>6</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_SECOND_SCENE_SEQUENCE_THIRD_BUTTON">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_SECOND_SCENE_SEQUENCE_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_SECOND_SCENE_SEQUENCE_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_SECOND_SCENE_SEQUENCE_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_SECOND_SCENE_SEQUENCE_SECOND_BUTTON">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>0</defaultValue>
+					<value>
+					    <id>Disabled</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Square</id>
+					    <index>1</index>
+					</value>
+					<value>
+					    <id>Circle</id>
+					    <index>2</index>
+					</value>
+					<value>
+					    <id>Multiply</id>
+					    <index>3</index>
+					</value>
+					<value>
+					    <id>Triangle</id>
+					    <index>4</index>
+					</value>
+					<value>
+					    <id>Minus</id>
+					    <index>5</index>
+					</value>
+					<value>
+					    <id>Plus</id>
+					    <index>6</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_SECOND_SCENE_SEQUENCE_SECOND_BUTTON">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_SECOND_SCENE_SEQUENCE_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_SECOND_SCENE_SEQUENCE_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_SECOND_SCENE_SEQUENCE_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_SECOND_SCENE_SEQUENCE_FIRST_BUTTON">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>0</defaultValue>
+					<value>
+					    <id>Disabled</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Square</id>
+					    <index>1</index>
+					</value>
+					<value>
+					    <id>Circle</id>
+					    <index>2</index>
+					</value>
+					<value>
+					    <id>Multiply</id>
+					    <index>3</index>
+					</value>
+					<value>
+					    <id>Triangle</id>
+					    <index>4</index>
+					</value>
+					<value>
+					    <id>Minus</id>
+					    <index>5</index>
+					</value>
+					<value>
+					    <id>Plus</id>
+					    <index>6</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_SECOND_SCENE_SEQUENCE_FIRST_BUTTON">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_SECOND_SCENE_SEQUENCE_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_SECOND_SCENE_SEQUENCE_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_SECOND_SCENE_SEQUENCE_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_THIRD_SCENE_SEQUENCE_FIFTH_BUTTON">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>0</defaultValue>
+					<value>
+					    <id>Disabled</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Square</id>
+					    <index>1</index>
+					</value>
+					<value>
+					    <id>Circle</id>
+					    <index>2</index>
+					</value>
+					<value>
+					    <id>Multiply</id>
+					    <index>3</index>
+					</value>
+					<value>
+					    <id>Triangle</id>
+					    <index>4</index>
+					</value>
+					<value>
+					    <id>Minus</id>
+					    <index>5</index>
+					</value>
+					<value>
+					    <id>Plus</id>
+					    <index>6</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_THIRD_SCENE_SEQUENCE_FIFTH_BUTTON">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_THIRD_SCENE_SEQUENCE_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_THIRD_SCENE_SEQUENCE_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_THIRD_SCENE_SEQUENCE_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_THIRD_SCENE_SEQUENCE_FOURTH_BUTTON">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>0</defaultValue>
+					<value>
+					    <id>Disabled</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Square</id>
+					    <index>1</index>
+					</value>
+					<value>
+					    <id>Circle</id>
+					    <index>2</index>
+					</value>
+					<value>
+					    <id>Multiply</id>
+					    <index>3</index>
+					</value>
+					<value>
+					    <id>Triangle</id>
+					    <index>4</index>
+					</value>
+					<value>
+					    <id>Minus</id>
+					    <index>5</index>
+					</value>
+					<value>
+					    <id>Plus</id>
+					    <index>6</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_THIRD_SCENE_SEQUENCE_FOURTH_BUTTON">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_THIRD_SCENE_SEQUENCE_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_THIRD_SCENE_SEQUENCE_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_THIRD_SCENE_SEQUENCE_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_THIRD_SCENE_SEQUENCE_THIRD_BUTTON">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>0</defaultValue>
+					<value>
+					    <id>Disabled</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Square</id>
+					    <index>1</index>
+					</value>
+					<value>
+					    <id>Circle</id>
+					    <index>2</index>
+					</value>
+					<value>
+					    <id>Multiply</id>
+					    <index>3</index>
+					</value>
+					<value>
+					    <id>Triangle</id>
+					    <index>4</index>
+					</value>
+					<value>
+					    <id>Minus</id>
+					    <index>5</index>
+					</value>
+					<value>
+					    <id>Plus</id>
+					    <index>6</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_THIRD_SCENE_SEQUENCE_THIRD_BUTTON">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_THIRD_SCENE_SEQUENCE_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_THIRD_SCENE_SEQUENCE_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_THIRD_SCENE_SEQUENCE_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_THIRD_SCENE_SEQUENCE_SECOND_BUTTON">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>0</defaultValue>
+					<value>
+					    <id>Disabled</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Square</id>
+					    <index>1</index>
+					</value>
+					<value>
+					    <id>Circle</id>
+					    <index>2</index>
+					</value>
+					<value>
+					    <id>Multiply</id>
+					    <index>3</index>
+					</value>
+					<value>
+					    <id>Triangle</id>
+					    <index>4</index>
+					</value>
+					<value>
+					    <id>Minus</id>
+					    <index>5</index>
+					</value>
+					<value>
+					    <id>Plus</id>
+					    <index>6</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_THIRD_SCENE_SEQUENCE_SECOND_BUTTON">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_THIRD_SCENE_SEQUENCE_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_THIRD_SCENE_SEQUENCE_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_THIRD_SCENE_SEQUENCE_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_THIRD_SCENE_SEQUENCE_FIRST_BUTTON">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>0</defaultValue>
+					<value>
+					    <id>Disabled</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Square</id>
+					    <index>1</index>
+					</value>
+					<value>
+					    <id>Circle</id>
+					    <index>2</index>
+					</value>
+					<value>
+					    <id>Multiply</id>
+					    <index>3</index>
+					</value>
+					<value>
+					    <id>Triangle</id>
+					    <index>4</index>
+					</value>
+					<value>
+					    <id>Minus</id>
+					    <index>5</index>
+					</value>
+					<value>
+					    <id>Plus</id>
+					    <index>6</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_THIRD_SCENE_SEQUENCE_FIRST_BUTTON">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_THIRD_SCENE_SEQUENCE_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_THIRD_SCENE_SEQUENCE_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_THIRD_SCENE_SEQUENCE_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_FOURTH_SCENE_SEQUENCE_FIFTH_BUTTON">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>0</defaultValue>
+					<value>
+					    <id>Disabled</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Square</id>
+					    <index>1</index>
+					</value>
+					<value>
+					    <id>Circle</id>
+					    <index>2</index>
+					</value>
+					<value>
+					    <id>Multiply</id>
+					    <index>3</index>
+					</value>
+					<value>
+					    <id>Triangle</id>
+					    <index>4</index>
+					</value>
+					<value>
+					    <id>Minus</id>
+					    <index>5</index>
+					</value>
+					<value>
+					    <id>Plus</id>
+					    <index>6</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_FOURTH_SCENE_SEQUENCE_FIFTH_BUTTON">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_FOURTH_SCENE_SEQUENCE_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_FOURTH_SCENE_SEQUENCE_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_FOURTH_SCENE_SEQUENCE_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_FOURTH_SCENE_SEQUENCE_FOURTH_BUTTON">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>0</defaultValue>
+					<value>
+					    <id>Disabled</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Square</id>
+					    <index>1</index>
+					</value>
+					<value>
+					    <id>Circle</id>
+					    <index>2</index>
+					</value>
+					<value>
+					    <id>Multiply</id>
+					    <index>3</index>
+					</value>
+					<value>
+					    <id>Triangle</id>
+					    <index>4</index>
+					</value>
+					<value>
+					    <id>Minus</id>
+					    <index>5</index>
+					</value>
+					<value>
+					    <id>Plus</id>
+					    <index>6</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_FOURTH_SCENE_SEQUENCE_FOURTH_BUTTON">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_FOURTH_SCENE_SEQUENCE_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_FOURTH_SCENE_SEQUENCE_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_FOURTH_SCENE_SEQUENCE_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_FOURTH_SCENE_SEQUENCE_THIRD_BUTTON">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>0</defaultValue>
+					<value>
+					    <id>Disabled</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Square</id>
+					    <index>1</index>
+					</value>
+					<value>
+					    <id>Circle</id>
+					    <index>2</index>
+					</value>
+					<value>
+					    <id>Multiply</id>
+					    <index>3</index>
+					</value>
+					<value>
+					    <id>Triangle</id>
+					    <index>4</index>
+					</value>
+					<value>
+					    <id>Minus</id>
+					    <index>5</index>
+					</value>
+					<value>
+					    <id>Plus</id>
+					    <index>6</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_FOURTH_SCENE_SEQUENCE_THIRD_BUTTON">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_FOURTH_SCENE_SEQUENCE_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_FOURTH_SCENE_SEQUENCE_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_FOURTH_SCENE_SEQUENCE_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_FOURTH_SCENE_SEQUENCE_SECOND_BUTTON">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>0</defaultValue>
+					<value>
+					    <id>Disabled</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Square</id>
+					    <index>1</index>
+					</value>
+					<value>
+					    <id>Circle</id>
+					    <index>2</index>
+					</value>
+					<value>
+					    <id>Multiply</id>
+					    <index>3</index>
+					</value>
+					<value>
+					    <id>Triangle</id>
+					    <index>4</index>
+					</value>
+					<value>
+					    <id>Minus</id>
+					    <index>5</index>
+					</value>
+					<value>
+					    <id>Plus</id>
+					    <index>6</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_FOURTH_SCENE_SEQUENCE_SECOND_BUTTON">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_FOURTH_SCENE_SEQUENCE_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_FOURTH_SCENE_SEQUENCE_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_FOURTH_SCENE_SEQUENCE_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_FOURTH_SCENE_SEQUENCE_FIRST_BUTTON">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>0</defaultValue>
+					<value>
+					    <id>Disabled</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Square</id>
+					    <index>1</index>
+					</value>
+					<value>
+					    <id>Circle</id>
+					    <index>2</index>
+					</value>
+					<value>
+					    <id>Multiply</id>
+					    <index>3</index>
+					</value>
+					<value>
+					    <id>Triangle</id>
+					    <index>4</index>
+					</value>
+					<value>
+					    <id>Minus</id>
+					    <index>5</index>
+					</value>
+					<value>
+					    <id>Plus</id>
+					    <index>6</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_FOURTH_SCENE_SEQUENCE_FIRST_BUTTON">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_FOURTH_SCENE_SEQUENCE_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_FOURTH_SCENE_SEQUENCE_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_FOURTH_SCENE_SEQUENCE_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_FIFTH_SCENE_SEQUENCE_FIFTH_BUTTON">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>0</defaultValue>
+					<value>
+					    <id>Disabled</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Square</id>
+					    <index>1</index>
+					</value>
+					<value>
+					    <id>Circle</id>
+					    <index>2</index>
+					</value>
+					<value>
+					    <id>Multiply</id>
+					    <index>3</index>
+					</value>
+					<value>
+					    <id>Triangle</id>
+					    <index>4</index>
+					</value>
+					<value>
+					    <id>Minus</id>
+					    <index>5</index>
+					</value>
+					<value>
+					    <id>Plus</id>
+					    <index>6</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_FIFTH_SCENE_SEQUENCE_FIFTH_BUTTON">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_FIFTH_SCENE_SEQUENCE_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_FIFTH_SCENE_SEQUENCE_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_FIFTH_SCENE_SEQUENCE_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_FIFTH_SCENE_SEQUENCE_FOURTH_BUTTON">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>0</defaultValue>
+					<value>
+					    <id>Disabled</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Square</id>
+					    <index>1</index>
+					</value>
+					<value>
+					    <id>Circle</id>
+					    <index>2</index>
+					</value>
+					<value>
+					    <id>Multiply</id>
+					    <index>3</index>
+					</value>
+					<value>
+					    <id>Triangle</id>
+					    <index>4</index>
+					</value>
+					<value>
+					    <id>Minus</id>
+					    <index>5</index>
+					</value>
+					<value>
+					    <id>Plus</id>
+					    <index>6</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_FIFTH_SCENE_SEQUENCE_FOURTH_BUTTON">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_FIFTH_SCENE_SEQUENCE_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_FIFTH_SCENE_SEQUENCE_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_FIFTH_SCENE_SEQUENCE_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_FIFTH_SCENE_SEQUENCE_THIRD_BUTTON">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>0</defaultValue>
+					<value>
+					    <id>Disabled</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Square</id>
+					    <index>1</index>
+					</value>
+					<value>
+					    <id>Circle</id>
+					    <index>2</index>
+					</value>
+					<value>
+					    <id>Multiply</id>
+					    <index>3</index>
+					</value>
+					<value>
+					    <id>Triangle</id>
+					    <index>4</index>
+					</value>
+					<value>
+					    <id>Minus</id>
+					    <index>5</index>
+					</value>
+					<value>
+					    <id>Plus</id>
+					    <index>6</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_FIFTH_SCENE_SEQUENCE_THIRD_BUTTON">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_FIFTH_SCENE_SEQUENCE_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_FIFTH_SCENE_SEQUENCE_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_FIFTH_SCENE_SEQUENCE_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_FIFTH_SCENE_SEQUENCE_SECOND_BUTTON">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>0</defaultValue>
+					<value>
+					    <id>Disabled</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Square</id>
+					    <index>1</index>
+					</value>
+					<value>
+					    <id>Circle</id>
+					    <index>2</index>
+					</value>
+					<value>
+					    <id>Multiply</id>
+					    <index>3</index>
+					</value>
+					<value>
+					    <id>Triangle</id>
+					    <index>4</index>
+					</value>
+					<value>
+					    <id>Minus</id>
+					    <index>5</index>
+					</value>
+					<value>
+					    <id>Plus</id>
+					    <index>6</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_FIFTH_SCENE_SEQUENCE_SECOND_BUTTON">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_FIFTH_SCENE_SEQUENCE_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_FIFTH_SCENE_SEQUENCE_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_FIFTH_SCENE_SEQUENCE_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_FIFTH_SCENE_SEQUENCE_FIRST_BUTTON">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>0</defaultValue>
+					<value>
+					    <id>Disabled</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Square</id>
+					    <index>1</index>
+					</value>
+					<value>
+					    <id>Circle</id>
+					    <index>2</index>
+					</value>
+					<value>
+					    <id>Multiply</id>
+					    <index>3</index>
+					</value>
+					<value>
+					    <id>Triangle</id>
+					    <index>4</index>
+					</value>
+					<value>
+					    <id>Minus</id>
+					    <index>5</index>
+					</value>
+					<value>
+					    <id>Plus</id>
+					    <index>6</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_FIFTH_SCENE_SEQUENCE_FIRST_BUTTON">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_FIFTH_SCENE_SEQUENCE_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_FIFTH_SCENE_SEQUENCE_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_FIFTH_SCENE_SEQUENCE_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_SIXTH_SCENE_SEQUENCE_FIFTH_BUTTON">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>0</defaultValue>
+					<value>
+					    <id>Disabled</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Square</id>
+					    <index>1</index>
+					</value>
+					<value>
+					    <id>Circle</id>
+					    <index>2</index>
+					</value>
+					<value>
+					    <id>Multiply</id>
+					    <index>3</index>
+					</value>
+					<value>
+					    <id>Triangle</id>
+					    <index>4</index>
+					</value>
+					<value>
+					    <id>Minus</id>
+					    <index>5</index>
+					</value>
+					<value>
+					    <id>Plus</id>
+					    <index>6</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_SIXTH_SCENE_SEQUENCE_FIFTH_BUTTON">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_SIXTH_SCENE_SEQUENCE_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_SIXTH_SCENE_SEQUENCE_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_SIXTH_SCENE_SEQUENCE_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_SIXTH_SCENE_SEQUENCE_FOURTH_BUTTON">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>0</defaultValue>
+					<value>
+					    <id>Disabled</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Square</id>
+					    <index>1</index>
+					</value>
+					<value>
+					    <id>Circle</id>
+					    <index>2</index>
+					</value>
+					<value>
+					    <id>Multiply</id>
+					    <index>3</index>
+					</value>
+					<value>
+					    <id>Triangle</id>
+					    <index>4</index>
+					</value>
+					<value>
+					    <id>Minus</id>
+					    <index>5</index>
+					</value>
+					<value>
+					    <id>Plus</id>
+					    <index>6</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_SIXTH_SCENE_SEQUENCE_FOURTH_BUTTON">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_SIXTH_SCENE_SEQUENCE_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_SIXTH_SCENE_SEQUENCE_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_SIXTH_SCENE_SEQUENCE_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_SIXTH_SCENE_SEQUENCE_THIRD_BUTTON">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>0</defaultValue>
+					<value>
+					    <id>Disabled</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Square</id>
+					    <index>1</index>
+					</value>
+					<value>
+					    <id>Circle</id>
+					    <index>2</index>
+					</value>
+					<value>
+					    <id>Multiply</id>
+					    <index>3</index>
+					</value>
+					<value>
+					    <id>Triangle</id>
+					    <index>4</index>
+					</value>
+					<value>
+					    <id>Minus</id>
+					    <index>5</index>
+					</value>
+					<value>
+					    <id>Plus</id>
+					    <index>6</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_SIXTH_SCENE_SEQUENCE_THIRD_BUTTON">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_SIXTH_SCENE_SEQUENCE_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_SIXTH_SCENE_SEQUENCE_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_SIXTH_SCENE_SEQUENCE_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_SIXTH_SCENE_SEQUENCE_SECOND_BUTTON">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>0</defaultValue>
+					<value>
+					    <id>Disabled</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Square</id>
+					    <index>1</index>
+					</value>
+					<value>
+					    <id>Circle</id>
+					    <index>2</index>
+					</value>
+					<value>
+					    <id>Multiply</id>
+					    <index>3</index>
+					</value>
+					<value>
+					    <id>Triangle</id>
+					    <index>4</index>
+					</value>
+					<value>
+					    <id>Minus</id>
+					    <index>5</index>
+					</value>
+					<value>
+					    <id>Plus</id>
+					    <index>6</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_SIXTH_SCENE_SEQUENCE_SECOND_BUTTON">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_SIXTH_SCENE_SEQUENCE_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_SIXTH_SCENE_SEQUENCE_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_SIXTH_SCENE_SEQUENCE_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_SIXTH_SCENE_SEQUENCE_FIRST_BUTTON">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>0</defaultValue>
+					<value>
+					    <id>Disabled</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Square</id>
+					    <index>1</index>
+					</value>
+					<value>
+					    <id>Circle</id>
+					    <index>2</index>
+					</value>
+					<value>
+					    <id>Multiply</id>
+					    <index>3</index>
+					</value>
+					<value>
+					    <id>Triangle</id>
+					    <index>4</index>
+					</value>
+					<value>
+					    <id>Minus</id>
+					    <index>5</index>
+					</value>
+					<value>
+					    <id>Plus</id>
+					    <index>6</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_SIXTH_SCENE_SEQUENCE_FIRST_BUTTON">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_SIXTH_SCENE_SEQUENCE_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_SIXTH_SCENE_SEQUENCE_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_SIXTH_SCENE_SEQUENCE_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_SEQUENCES_TIMEOUT">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+					<unit>second</unit>
+					<casts>
+						<round>
+							<decimalPlaces>1</decimalPlaces>
+						</round>
+						<decimalIntegerScale>
+							<factor>10</factor>
+							<offset>0</offset>
+						</decimalIntegerScale>
+					</casts>
+				</properties>
+				<logicalInteger>
+					<minimumValue>0.0</minimumValue>
+					<maximumValue>3.0</maximumValue>
+					<defaultValue>1.0</defaultValue>
+				</logicalInteger>
+				<physicalInteger groupId="CONFIG_SEQUENCES_TIMEOUT">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_SEQUENCES_TIMEOUT_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_SEQUENCES_TIMEOUT_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_SEQUENCES_TIMEOUT_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_SINGLE_BUTTON_ASSOC_OPMODE">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>0</defaultValue>
+					<value>
+					    <id>SingleClickSwitchesToOpposite</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>SingleClickSwitchesToOppositeDoubleClickSwitchesToMax</id>
+					    <index>1</index>
+					</value>
+					<value>
+					    <id>SingleClickTurnsOnDoubleClickTurnsOff</id>
+					    <index>2</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_SINGLE_BUTTON_ASSOC_OPMODE">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_SINGLE_BUTTON_ASSOC_OPMODE_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_SINGLE_BUTTON_ASSOC_OPMODE_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_SINGLE_BUTTON_ASSOC_OPMODE_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_VALUE_SENT_TO_SQUARE_ASSOC_GROUPS">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalInteger>
+					<minimumValue>0</minimumValue>
+					<maximumValue>255</maximumValue>
+					<defaultValue>255</defaultValue>
+				</logicalInteger>
+				<physicalInteger groupId="CONFIG_VALUE_SENT_TO_SQUARE_ASSOC_GROUPS">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_VALUE_SENT_TO_SQUARE_ASSOC_GROUPS_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_VALUE_SENT_TO_SQUARE_ASSOC_GROUPS_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_VALUE_SENT_TO_SQUARE_ASSOC_GROUPS_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_VALUE_SENT_TO_CIRCLE_ASSOC_GROUPS">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalInteger>
+					<minimumValue>0</minimumValue>
+					<maximumValue>255</maximumValue>
+					<defaultValue>255</defaultValue>
+				</logicalInteger>
+				<physicalInteger groupId="CONFIG_VALUE_SENT_TO_CIRCLE_ASSOC_GROUPS">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_VALUE_SENT_TO_CIRCLE_ASSOC_GROUPS_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_VALUE_SENT_TO_CIRCLE_ASSOC_GROUPS_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_VALUE_SENT_TO_CIRCLE_ASSOC_GROUPS_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_VALUE_SENT_TO_MULTIPLY_ASSOC_GROUPS">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalInteger>
+					<minimumValue>0</minimumValue>
+					<maximumValue>255</maximumValue>
+					<defaultValue>255</defaultValue>
+				</logicalInteger>
+				<physicalInteger groupId="CONFIG_VALUE_SENT_TO_MULTIPLY_ASSOC_GROUPS">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_VALUE_SENT_TO_MULTIPLY_ASSOC_GROUPS_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_VALUE_SENT_TO_MULTIPLY_ASSOC_GROUPS_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_VALUE_SENT_TO_MULTIPLY_ASSOC_GROUPS_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_VALUE_SENT_TO_TRIANGLE_ASSOC_GROUPS">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalInteger>
+					<minimumValue>0</minimumValue>
+					<maximumValue>255</maximumValue>
+					<defaultValue>255</defaultValue>
+				</logicalInteger>
+				<physicalInteger groupId="CONFIG_VALUE_SENT_TO_TRIANGLE_ASSOC_GROUPS">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_VALUE_SENT_TO_TRIANGLE_ASSOC_GROUPS_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_VALUE_SENT_TO_TRIANGLE_ASSOC_GROUPS_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_VALUE_SENT_TO_TRIANGLE_ASSOC_GROUPS_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_VALUE_SENT_TO_MINUS_ASSOC_GROUPS">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalInteger>
+					<minimumValue>0</minimumValue>
+					<maximumValue>255</maximumValue>
+					<defaultValue>255</defaultValue>
+				</logicalInteger>
+				<physicalInteger groupId="CONFIG_VALUE_SENT_TO_MINUS_ASSOC_GROUPS">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_VALUE_SENT_TO_MINUS_ASSOC_GROUPS_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_VALUE_SENT_TO_MINUS_ASSOC_GROUPS_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_VALUE_SENT_TO_MINUS_ASSOC_GROUPS_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_VALUE_SENT_TO_PLUS_ASSOC_GROUPS">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalInteger>
+					<minimumValue>0</minimumValue>
+					<maximumValue>255</maximumValue>
+					<defaultValue>255</defaultValue>
+				</logicalInteger>
+				<physicalInteger groupId="CONFIG_VALUE_SENT_TO_PLUS_ASSOC_GROUPS">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_VALUE_SENT_TO_PLUS_ASSOC_GROUPS_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_VALUE_SENT_TO_PLUS_ASSOC_GROUPS_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_VALUE_SENT_TO_PLUS_ASSOC_GROUPS_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_PAIRED_BUTTONS_ASSOC_FOR_SQUARE_AND_CIRCLE">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>0</defaultValue>
+					<value>
+					    <id>Inactive</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Active</id>
+					    <index>1</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_PAIRED_BUTTONS_ASSOC_FOR_SQUARE_AND_CIRCLE">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_PAIRED_BUTTONS_ASSOC_FOR_SQUARE_AND_CIRCLE_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_PAIRED_BUTTONS_ASSOC_FOR_SQUARE_AND_CIRCLE_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_PAIRED_BUTTONS_ASSOC_FOR_SQUARE_AND_CIRCLE_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_PAIRED_BUTTONS_ASSOC_FOR_MULTIPLY_AND_TRIANGLE">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>0</defaultValue>
+					<value>
+					    <id>Inactive</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Active</id>
+					    <index>1</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_PAIRED_BUTTONS_ASSOC_FOR_MULTIPLY_AND_TRIANGLE">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_PAIRED_BUTTONS_ASSOC_FOR_MULTIPLY_AND_TRIANGLE_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_PAIRED_BUTTONS_ASSOC_FOR_MULTIPLY_AND_TRIANGLE_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_PAIRED_BUTTONS_ASSOC_FOR_MULTIPLY_AND_TRIANGLE_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_PAIRED_BUTTONS_ASSOC_FOR_MINUS_AND_PLUS">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>0</defaultValue>
+					<value>
+					    <id>Inactive</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Active</id>
+					    <index>1</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_PAIRED_BUTTONS_ASSOC_FOR_MINUS_AND_PLUS">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_PAIRED_BUTTONS_ASSOC_FOR_MINUS_AND_PLUS_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_PAIRED_BUTTONS_ASSOC_FOR_MINUS_AND_PLUS_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_PAIRED_BUTTONS_ASSOC_FOR_MINUS_AND_PLUS_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_SCENE_ACTIVATION_FOR_SQUARE_BUTTON_HELD_DOWN">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>1</defaultValue>
+					<value>
+					    <id>Disabled</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Enabled</id>
+					    <index>1</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_SCENE_ACTIVATION_FOR_SQUARE_BUTTON_HELD_DOWN">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_SCENE_ACTIVATION_FOR_SQUARE_BUTTON_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_SCENE_ACTIVATION_FOR_SQUARE_BUTTON_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_SCENE_ACTIVATION_FOR_SQUARE_BUTTON_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_SCENE_ACTIVATION_FOR_SQUARE_BUTTON_PRESSED_1X">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>1</defaultValue>
+					<value>
+					    <id>Disabled</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Enabled</id>
+					    <index>1</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_SCENE_ACTIVATION_FOR_SQUARE_BUTTON_PRESSED_1X">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_SCENE_ACTIVATION_FOR_SQUARE_BUTTON_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_SCENE_ACTIVATION_FOR_SQUARE_BUTTON_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_SCENE_ACTIVATION_FOR_SQUARE_BUTTON_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_SCENE_ACTIVATION_FOR_SQUARE_BUTTON_PRESSED_2X">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>0</defaultValue>
+					<value>
+					    <id>Disabled</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Enabled</id>
+					    <index>1</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_SCENE_ACTIVATION_FOR_SQUARE_BUTTON_PRESSED_2X">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_SCENE_ACTIVATION_FOR_SQUARE_BUTTON_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_SCENE_ACTIVATION_FOR_SQUARE_BUTTON_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_SCENE_ACTIVATION_FOR_SQUARE_BUTTON_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_SCENE_ACTIVATION_FOR_SQUARE_BUTTON_PRESSED_3X">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>0</defaultValue>
+					<value>
+					    <id>Disabled</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Enabled</id>
+					    <index>1</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_SCENE_ACTIVATION_FOR_SQUARE_BUTTON_PRESSED_3X">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_SCENE_ACTIVATION_FOR_SQUARE_BUTTON_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_SCENE_ACTIVATION_FOR_SQUARE_BUTTON_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_SCENE_ACTIVATION_FOR_SQUARE_BUTTON_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_SCENE_ACTIVATION_FOR_CIRCLE_BUTTON_HELD_DOWN">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>1</defaultValue>
+					<value>
+					    <id>Disabled</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Enabled</id>
+					    <index>1</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_SCENE_ACTIVATION_FOR_CIRCLE_BUTTON_HELD_DOWN">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_SCENE_ACTIVATION_FOR_CIRCLE_BUTTON_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_SCENE_ACTIVATION_FOR_CIRCLE_BUTTON_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_SCENE_ACTIVATION_FOR_CIRCLE_BUTTON_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_SCENE_ACTIVATION_FOR_CIRCLE_BUTTON_PRESSED_1X">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>1</defaultValue>
+					<value>
+					    <id>Disabled</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Enabled</id>
+					    <index>1</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_SCENE_ACTIVATION_FOR_CIRCLE_BUTTON_PRESSED_1X">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_SCENE_ACTIVATION_FOR_CIRCLE_BUTTON_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_SCENE_ACTIVATION_FOR_CIRCLE_BUTTON_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_SCENE_ACTIVATION_FOR_CIRCLE_BUTTON_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_SCENE_ACTIVATION_FOR_CIRCLE_BUTTON_PRESSED_2X">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>0</defaultValue>
+					<value>
+					    <id>Disabled</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Enabled</id>
+					    <index>1</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_SCENE_ACTIVATION_FOR_CIRCLE_BUTTON_PRESSED_2X">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_SCENE_ACTIVATION_FOR_CIRCLE_BUTTON_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_SCENE_ACTIVATION_FOR_CIRCLE_BUTTON_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_SCENE_ACTIVATION_FOR_CIRCLE_BUTTON_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_SCENE_ACTIVATION_FOR_CIRCLE_BUTTON_PRESSED_3X">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>0</defaultValue>
+					<value>
+					    <id>Disabled</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Enabled</id>
+					    <index>1</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_SCENE_ACTIVATION_FOR_CIRCLE_BUTTON_PRESSED_3X">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_SCENE_ACTIVATION_FOR_CIRCLE_BUTTON_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_SCENE_ACTIVATION_FOR_CIRCLE_BUTTON_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_SCENE_ACTIVATION_FOR_CIRCLE_BUTTON_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_SCENE_ACTIVATION_FOR_MULTIPLY_BUTTON_HELD_DOWN">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>1</defaultValue>
+					<value>
+					    <id>Disabled</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Enabled</id>
+					    <index>1</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_SCENE_ACTIVATION_FOR_MULTIPLY_BUTTON_HELD_DOWN">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_SCENE_ACTIVATION_FOR_MULTIPLY_BUTTON_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_SCENE_ACTIVATION_FOR_MULTIPLY_BUTTON_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_SCENE_ACTIVATION_FOR_MULTIPLY_BUTTON_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_SCENE_ACTIVATION_FOR_MULTIPLY_BUTTON_PRESSED_1X">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>1</defaultValue>
+					<value>
+					    <id>Disabled</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Enabled</id>
+					    <index>1</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_SCENE_ACTIVATION_FOR_MULTIPLY_BUTTON_PRESSED_1X">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_SCENE_ACTIVATION_FOR_MULTIPLY_BUTTON_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_SCENE_ACTIVATION_FOR_MULTIPLY_BUTTON_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_SCENE_ACTIVATION_FOR_MULTIPLY_BUTTON_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_SCENE_ACTIVATION_FOR_MULTIPLY_BUTTON_PRESSED_2X">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>0</defaultValue>
+					<value>
+					    <id>Disabled</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Enabled</id>
+					    <index>1</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_SCENE_ACTIVATION_FOR_MULTIPLY_BUTTON_PRESSED_2X">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_SCENE_ACTIVATION_FOR_MULTIPLY_BUTTON_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_SCENE_ACTIVATION_FOR_MULTIPLY_BUTTON_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_SCENE_ACTIVATION_FOR_MULTIPLY_BUTTON_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_SCENE_ACTIVATION_FOR_MULTIPLY_BUTTON_PRESSED_3X">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>0</defaultValue>
+					<value>
+					    <id>Disabled</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Enabled</id>
+					    <index>1</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_SCENE_ACTIVATION_FOR_MULTIPLY_BUTTON_PRESSED_3X">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_SCENE_ACTIVATION_FOR_MULTIPLY_BUTTON_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_SCENE_ACTIVATION_FOR_MULTIPLY_BUTTON_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_SCENE_ACTIVATION_FOR_MULTIPLY_BUTTON_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_SCENE_ACTIVATION_FOR_TRIANGLE_BUTTON_HELD_DOWN">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>1</defaultValue>
+					<value>
+					    <id>Disabled</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Enabled</id>
+					    <index>1</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_SCENE_ACTIVATION_FOR_TRIANGLE_BUTTON_HELD_DOWN">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_SCENE_ACTIVATION_FOR_TRIANGLE_BUTTON_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_SCENE_ACTIVATION_FOR_TRIANGLE_BUTTON_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_SCENE_ACTIVATION_FOR_TRIANGLE_BUTTON_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_SCENE_ACTIVATION_FOR_TRIANGLE_BUTTON_PRESSED_1X">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>1</defaultValue>
+					<value>
+					    <id>Disabled</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Enabled</id>
+					    <index>1</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_SCENE_ACTIVATION_FOR_TRIANGLE_BUTTON_PRESSED_1X">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_SCENE_ACTIVATION_FOR_TRIANGLE_BUTTON_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_SCENE_ACTIVATION_FOR_TRIANGLE_BUTTON_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_SCENE_ACTIVATION_FOR_TRIANGLE_BUTTON_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_SCENE_ACTIVATION_FOR_TRIANGLE_BUTTON_PRESSED_2X">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>0</defaultValue>
+					<value>
+					    <id>Disabled</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Enabled</id>
+					    <index>1</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_SCENE_ACTIVATION_FOR_TRIANGLE_BUTTON_PRESSED_2X">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_SCENE_ACTIVATION_FOR_TRIANGLE_BUTTON_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_SCENE_ACTIVATION_FOR_TRIANGLE_BUTTON_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_SCENE_ACTIVATION_FOR_TRIANGLE_BUTTON_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_SCENE_ACTIVATION_FOR_TRIANGLE_BUTTON_PRESSED_3X">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>0</defaultValue>
+					<value>
+					    <id>Disabled</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Enabled</id>
+					    <index>1</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_SCENE_ACTIVATION_FOR_TRIANGLE_BUTTON_PRESSED_3X">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_SCENE_ACTIVATION_FOR_TRIANGLE_BUTTON_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_SCENE_ACTIVATION_FOR_TRIANGLE_BUTTON_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_SCENE_ACTIVATION_FOR_TRIANGLE_BUTTON_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_SCENE_ACTIVATION_FOR_MINUS_BUTTON_HELD_DOWN">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>1</defaultValue>
+					<value>
+					    <id>Disabled</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Enabled</id>
+					    <index>1</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_SCENE_ACTIVATION_FOR_MINUS_BUTTON_HELD_DOWN">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_SCENE_ACTIVATION_FOR_MINUS_BUTTON_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_SCENE_ACTIVATION_FOR_MINUS_BUTTON_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_SCENE_ACTIVATION_FOR_MINUS_BUTTON_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_SCENE_ACTIVATION_FOR_MINUS_BUTTON_PRESSED_1X">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>1</defaultValue>
+					<value>
+					    <id>Disabled</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Enabled</id>
+					    <index>1</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_SCENE_ACTIVATION_FOR_MINUS_BUTTON_PRESSED_1X">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_SCENE_ACTIVATION_FOR_MINUS_BUTTON_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_SCENE_ACTIVATION_FOR_MINUS_BUTTON_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_SCENE_ACTIVATION_FOR_MINUS_BUTTON_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_SCENE_ACTIVATION_FOR_MINUS_BUTTON_PRESSED_2X">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>0</defaultValue>
+					<value>
+					    <id>Disabled</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Enabled</id>
+					    <index>1</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_SCENE_ACTIVATION_FOR_MINUS_BUTTON_PRESSED_2X">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_SCENE_ACTIVATION_FOR_MINUS_BUTTON_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_SCENE_ACTIVATION_FOR_MINUS_BUTTON_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_SCENE_ACTIVATION_FOR_MINUS_BUTTON_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_SCENE_ACTIVATION_FOR_MINUS_BUTTON_PRESSED_3X">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>0</defaultValue>
+					<value>
+					    <id>Disabled</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Enabled</id>
+					    <index>1</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_SCENE_ACTIVATION_FOR_MINUS_BUTTON_PRESSED_3X">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_SCENE_ACTIVATION_FOR_MINUS_BUTTON_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_SCENE_ACTIVATION_FOR_MINUS_BUTTON_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_SCENE_ACTIVATION_FOR_MINUS_BUTTON_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_SCENE_ACTIVATION_FOR_PLUS_BUTTON_HELD_DOWN">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>1</defaultValue>
+					<value>
+					    <id>Disabled</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Enabled</id>
+					    <index>1</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_SCENE_ACTIVATION_FOR_PLUS_BUTTON_HELD_DOWN">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_SCENE_ACTIVATION_FOR_PLUS_BUTTON_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_SCENE_ACTIVATION_FOR_PLUS_BUTTON_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_SCENE_ACTIVATION_FOR_PLUS_BUTTON_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_SCENE_ACTIVATION_FOR_PLUS_BUTTON_PRESSED_1X">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>1</defaultValue>
+					<value>
+					    <id>Disabled</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Enabled</id>
+					    <index>1</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_SCENE_ACTIVATION_FOR_PLUS_BUTTON_PRESSED_1X">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_SCENE_ACTIVATION_FOR_PLUS_BUTTON_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_SCENE_ACTIVATION_FOR_PLUS_BUTTON_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_SCENE_ACTIVATION_FOR_PLUS_BUTTON_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_SCENE_ACTIVATION_FOR_PLUS_BUTTON_PRESSED_2X">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>0</defaultValue>
+					<value>
+					    <id>Disabled</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Enabled</id>
+					    <index>1</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_SCENE_ACTIVATION_FOR_PLUS_BUTTON_PRESSED_2X">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_SCENE_ACTIVATION_FOR_PLUS_BUTTON_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_SCENE_ACTIVATION_FOR_PLUS_BUTTON_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_SCENE_ACTIVATION_FOR_PLUS_BUTTON_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_SCENE_ACTIVATION_FOR_PLUS_BUTTON_PRESSED_3X">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>0</defaultValue>
+					<value>
+					    <id>Disabled</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Enabled</id>
+					    <index>1</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_SCENE_ACTIVATION_FOR_PLUS_BUTTON_PRESSED_3X">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_SCENE_ACTIVATION_FOR_PLUS_BUTTON_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_SCENE_ACTIVATION_FOR_PLUS_BUTTON_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_SCENE_ACTIVATION_FOR_PLUS_BUTTON_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_2ND_GROUP_SENT">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>1</defaultValue>
+					<value>
+					    <id>Disabled</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Enabled</id>
+					    <index>1</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_2ND_GROUP_SENT">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_3RD_GROUP_SENT">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>1</defaultValue>
+					<value>
+					    <id>Disabled</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Enabled</id>
+					    <index>1</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_3RD_GROUP_SENT">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_4TH_GROUP_SENT">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>1</defaultValue>
+					<value>
+					    <id>Disabled</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Enabled</id>
+					    <index>1</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_4TH_GROUP_SENT">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_5TH_GROUP_SENT">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>1</defaultValue>
+					<value>
+					    <id>Disabled</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Enabled</id>
+					    <index>1</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_5TH_GROUP_SENT">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_6TH_GROUP_SENT">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>1</defaultValue>
+					<value>
+					    <id>Disabled</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Enabled</id>
+					    <index>1</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_6TH_GROUP_SENT">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_7TH_GROUP_SENT">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>1</defaultValue>
+					<value>
+					    <id>Disabled</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Enabled</id>
+					    <index>1</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_7TH_GROUP_SENT">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_8TH_GROUP_SENT">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>1</defaultValue>
+					<value>
+					    <id>Disabled</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Enabled</id>
+					    <index>1</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_8TH_GROUP_SENT">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_9TH_GROUP_SENT">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>1</defaultValue>
+					<value>
+					    <id>Disabled</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Enabled</id>
+					    <index>1</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_9TH_GROUP_SENT">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_10TH_GROUP_SENT">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>1</defaultValue>
+					<value>
+					    <id>Disabled</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Enabled</id>
+					    <index>1</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_10TH_GROUP_SENT">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_11TH_GROUP_SENT">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>1</defaultValue>
+					<value>
+					    <id>Disabled</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Enabled</id>
+					    <index>1</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_11TH_GROUP_SENT">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_12TH_GROUP_SENT">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>1</defaultValue>
+					<value>
+					    <id>Disabled</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Enabled</id>
+					    <index>1</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_12TH_GROUP_SENT">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_13TH_GROUP_SENT">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>1</defaultValue>
+					<value>
+					    <id>Disabled</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Enabled</id>
+					    <index>1</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_13TH_GROUP_SENT">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_ASSOCIATIONS_IN_SECURITY_MODE_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+		</variables>
+	</parameterGroups>
+</homegearDevice>

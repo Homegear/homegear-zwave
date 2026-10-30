@@ -1,0 +1,1084 @@
+<?xml version="1.0" encoding="utf-8"?>
+<homegearDevice xmlns="https://homegear.eu/xmlNamespaces/HomegearDevice" version="1">
+	<supportedDevices xmlns="https://homegear.eu/xmlNamespaces/DeviceType">
+		<device id="0x014800030001">
+			<description>Eurotronic Spirit Radiator Thermostat</description>
+			<typeNumber>17</typeNumber>
+		</device>
+	</supportedDevices>
+	<properties>
+		<timeout>7200</timeout>
+		<receiveMode>wakeUp</receiveMode>
+		<hasBattery>true</hasBattery>
+	</properties>
+	<functions xmlns="https://homegear.eu/xmlNamespaces/DeviceType">
+		<function xmlns="https://homegear.eu/xmlNamespaces/FunctionGroupType" channel="0" type="MAINTENANCE">
+			<properties>
+				<internal>true</internal>
+			</properties>
+			<configParameters>ZWaveConfig</configParameters>
+			<variables>maint_ch_values</variables>
+		</function>
+		<function xmlns="https://homegear.eu/xmlNamespaces/FunctionGroupType" channel="1" type="Measurements">
+			<variables>ZWaveVariables</variables>
+		</function>
+		<function xmlns="https://homegear.eu/xmlNamespaces/FunctionGroupType" channel="2" type="Configuration">
+			<variables>ZWaveConfigVariables</variables>
+		</function>
+	</functions>
+	<packets>
+		<packet id="TEMPERATURE_INFO">
+			<direction>toCentral</direction>
+			<type>0x3105</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>16</bitSize>
+					<parameterId>TEMPERATURE</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="TEMPERATURE_GET">
+			<direction>fromCentral</direction>
+			<type>0x3104</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="TEMPERATURE_SET">
+			<direction>fromCentral</direction>
+			<type>0x3105</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>0x42</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>16</bitSize>
+					<parameterId>TEMPERATURE</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="THERMOSTAT_SETPOINT_HEATING_INFO">
+			<direction>toCentral</direction>
+			<type>0x4303</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>0x22</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>16</bitSize>
+					<parameterId>THERMOSTAT_SETPOINT_HEATING</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="THERMOSTAT_SETPOINT_HEATING_GET">
+			<direction>fromCentral</direction>
+			<type>0x4302</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="THERMOSTAT_SETPOINT_HEATING_SET">
+			<direction>fromCentral</direction>
+			<type>0x4301</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>0x22</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>16</bitSize>
+					<parameterId>THERMOSTAT_SETPOINT_HEATING</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="THERMOSTAT_SETPOINT_ENERGYHEATING_INFO">
+			<direction>toCentral</direction>
+			<type>0x4303</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>0x0B</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>0x22</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>16</bitSize>
+					<parameterId>THERMOSTAT_SETPOINT_ENERGYHEATING</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="THERMOSTAT_SETPOINT_ENERGYHEATING_GET">
+			<direction>fromCentral</direction>
+			<type>0x4302</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>0x0B</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="THERMOSTAT_SETPOINT_ENERGYHEATING_SET">
+			<direction>fromCentral</direction>
+			<type>0x4301</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>0x0B</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>0x22</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>16</bitSize>
+					<parameterId>THERMOSTAT_SETPOINT_ENERGYHEATING</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="THERMOSTAT_MODE_INFO">
+			<direction>toCentral</direction>
+			<type>0x4003</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>MODE</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="THERMOSTAT_MODE_GET">
+			<direction>fromCentral</direction>
+			<type>0x4002</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>0</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="THERMOSTAT_MODE_SET">
+			<direction>fromCentral</direction>
+			<type>0x4001</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>MODE</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_LCD_INVERT_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_LCD_INVERT</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_LCD_INVERT_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_LCD_INVERT_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_LCD_INVERT</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_LCD_TIMEOUT_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>2</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_LCD_TIMEOUT</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_LCD_TIMEOUT_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>2</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_LCD_TIMEOUT_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>2</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_LCD_TIMEOUT</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_BACKLIGHT_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>3</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_BACKLIGHT</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_BACKLIGHT_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>3</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_BACKLIGHT_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>3</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_BACKLIGHT</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_BATTERY_REPORT_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>4</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_BATTERY_REPORT</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_BATTERY_REPORT_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>4</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_BATTERY_REPORT_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>4</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_BATTERY_REPORT</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_MEASURED_TEMPERATURE_REPORT_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>5</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_MEASURED_TEMPERATURE_REPORT</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_MEASURED_TEMPERATURE_REPORT_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>5</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_MEASURED_TEMPERATURE_REPORT_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>5</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_MEASURED_TEMPERATURE_REPORT</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_VALVE_OPENING_PERCENTAGE_REPORT_DELTA_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>6</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_VALVE_OPENING_PERCENTAGE_REPORT_DELTA</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_VALVE_OPENING_PERCENTAGE_REPORT_DELTA_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>6</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_VALVE_OPENING_PERCENTAGE_REPORT_DELTA_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>6</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_VALVE_OPENING_PERCENTAGE_REPORT_DELTA</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_WINDOW_OPENING_DETECTION_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>7</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_WINDOW_OPENING_DETECTION</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_WINDOW_OPENING_DETECTION_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>7</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_WINDOW_OPENING_DETECTION_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>7</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_WINDOW_OPENING_DETECTION</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_MEASURED_TEMPERATURE_OFFSET_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>8</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_MEASURED_TEMPERATURE_OFFSET</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_MEASURED_TEMPERATURE_OFFSET_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>8</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_MEASURED_TEMPERATURE_OFFSET_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>8</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_MEASURED_TEMPERATURE_OFFSET</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+	</packets>
+	<parameterGroups xmlns="https://homegear.eu/xmlNamespaces/DeviceType">
+		<configParameters id="ZWaveConfig">
+		</configParameters>
+		<variables id="maint_ch_values">
+			<parameter id="UNREACH">
+				<properties>
+					<readable>true</readable>
+					<writeable>false</writeable>
+					<service>true</service>
+				</properties>
+				<logicalBoolean />
+				<physicalBoolean>
+					<operationType>internal</operationType>
+				</physicalBoolean>
+			</parameter>
+			<parameter id="STICKY_UNREACH">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<service>true</service>
+					<sticky>true</sticky>
+				</properties>
+				<logicalBoolean />
+				<physicalBoolean>
+					<operationType>internal</operationType>
+				</physicalBoolean>
+			</parameter>
+		</variables>
+		<variables id="ZWaveVariables">
+			<parameter id="TEMPERATURE">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is signed -->
+					<signed>true</signed>
+					<unit>°C</unit>
+					<casts>
+						<round>
+							<decimalPlaces>2</decimalPlaces>
+						</round>
+						<decimalIntegerScale>
+							<factor>100</factor>
+							<offset>0</offset>
+						</decimalIntegerScale>
+					</casts>
+				</properties>
+				<logicalDecimal>
+					<minimumValue>-20.0</minimumValue>
+					<maximumValue>50.0</maximumValue>
+				</logicalDecimal>
+				<physicalInteger groupId="TEMPERATURE">
+					<operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="TEMPERATURE_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="TEMPERATURE_GET">
+						<type>get</type>
+					</packet>
+					<packet id="TEMPERATURE_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="THERMOSTAT_SETPOINT_HEATING">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is signed -->
+					<signed>false</signed>
+					<unit>°C</unit>
+					<casts>
+						<round>
+							<decimalPlaces>1</decimalPlaces>
+						</round>
+						<decimalIntegerScale>
+							<factor>10</factor>
+							<offset>0</offset>
+						</decimalIntegerScale>
+					</casts>
+				</properties>
+				<logicalDecimal>
+					<minimumValue>8.0</minimumValue>
+					<maximumValue>28.0</maximumValue>
+				</logicalDecimal>
+				<physicalInteger groupId="THERMOSTAT_SETPOINT_HEATING">
+					<operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="THERMOSTAT_SETPOINT_HEATING_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="THERMOSTAT_SETPOINT_HEATING_GET">
+						<type>get</type>
+					</packet>
+					<packet id="THERMOSTAT_SETPOINT_HEATING_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="THERMOSTAT_SETPOINT_ENERGYHEATING">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is signed -->
+					<signed>false</signed>
+					<unit>°C</unit>
+					<casts>
+						<round>
+							<decimalPlaces>1</decimalPlaces>
+						</round>
+						<decimalIntegerScale>
+							<factor>10</factor>
+							<offset>0</offset>
+						</decimalIntegerScale>
+					</casts>
+				</properties>
+				<logicalDecimal>
+					<minimumValue>8.0</minimumValue>
+					<maximumValue>28.0</maximumValue>
+				</logicalDecimal>
+				<physicalInteger groupId="THERMOSTAT_SETPOINT_ENERGYHEATING">
+					<operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="THERMOSTAT_SETPOINT_ENERGYHEATING_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="THERMOSTAT_SETPOINT_ENERGYHEATING_GET">
+						<type>get</type>
+					</packet>
+					<packet id="THERMOSTAT_SETPOINT_ENERGYHEATING_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="MODE">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>1</defaultValue>
+					<value>
+							<id>NoHeating</id>
+							<index>0x0</index>
+					</value>
+					<value>
+							<id>Heat</id>
+							<index>0x1</index>
+					</value>
+					<value>
+							<id>EnergyHeat</id>
+							<index>0x0B</index>
+					</value>
+					<value>
+							<id>FullPower</id>
+							<index>0x0F</index>
+					</value>
+					<value>
+							<id>ManufacturerSpecific</id>
+							<index>0x1F</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="MODE">
+						<operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="THERMOSTAT_MODE_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="THERMOSTAT_MODE_GET">
+						<type>get</type>
+					</packet>
+					<packet id="THERMOSTAT_MODE_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+		</variables>
+		<variables id="ZWaveConfigVariables">
+			<parameter id="CONFIG_LCD_INVERT">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>0</defaultValue>
+					<value>
+							<id>Normal</id>
+							<index>0x0</index>
+					</value>
+					<value>
+							<id>Inverted</id>
+							<index>0x1</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_LCD_INVERT">
+						<operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_LCD_INVERT_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_LCD_INVERT_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_LCD_INVERT_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_LCD_TIMEOUT">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+					<unit>second</unit>
+				</properties>
+				<logicalDecimal>
+					<defaultValue>0</defaultValue>
+					<minimumValue>0</minimumValue>
+					<maximumValue>30</maximumValue>
+				</logicalDecimal>
+				<physicalInteger groupId="CONFIG_LCD_TIMEOUT">
+					<operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_LCD_TIMEOUT_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_LCD_TIMEOUT_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_LCD_TIMEOUT_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_BACKLIGHT">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>1</defaultValue>
+					<value>
+							<id>Disabled</id>
+							<index>0x0</index>
+					</value>
+					<value>
+							<id>Enabled</id>
+							<index>0x1</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_BACKLIGHT">
+						<operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_BACKLIGHT_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_BACKLIGHT_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_BACKLIGHT_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_BATTERY_REPORT">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>1</defaultValue>
+					<value>
+							<id>SystemNotificationOnly</id>
+							<index>0x0</index>
+					</value>
+					<value>
+							<id>UnsolicitedOnceADay</id>
+							<index>0x1</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_BATTERY_REPORT">
+						<operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_BATTERY_REPORT_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_BATTERY_REPORT_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_BATTERY_REPORT_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_MEASURED_TEMPERATURE_REPORT">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+					<unit>°C</unit>
+					<casts>
+						<round>
+							<decimalPlaces>1</decimalPlaces>
+						</round>
+						<decimalIntegerScale>
+							<factor>10</factor>
+							<offset>0</offset>
+						</decimalIntegerScale>
+					</casts>
+				</properties>
+				<logicalDecimal>
+					<defaultValue>0.5</defaultValue>
+					<minimumValue>0.0</minimumValue>
+					<maximumValue>5.0</maximumValue>
+				</logicalDecimal>
+				<physicalInteger groupId="CONFIG_MEASURED_TEMPERATURE_REPORT">
+					<operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_MEASURED_TEMPERATURE_REPORT_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_MEASURED_TEMPERATURE_REPORT_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_MEASURED_TEMPERATURE_REPORT_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_VALVE_OPENING_PERCENTAGE_REPORT_DELTA">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+					<unit>%</unit>
+				</properties>
+				<logicalDecimal>
+					<defaultValue>0</defaultValue>
+					<minimumValue>0</minimumValue>
+					<maximumValue>100</maximumValue>
+				</logicalDecimal>
+				<physicalInteger groupId="CONFIG_VALVE_OPENING_PERCENTAGE_REPORT_DELTA">
+					<operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_VALVE_OPENING_PERCENTAGE_REPORT_DELTA_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_VALVE_OPENING_PERCENTAGE_REPORT_DELTA_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_VALVE_OPENING_PERCENTAGE_REPORT_DELTA_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_WINDOW_OPENING_DETECTION">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>0x02</defaultValue>
+					<value>
+							<id>Disabled</id>
+							<index>0x0</index>
+					</value>
+					<value>
+							<id>SensitivityLow</id>
+							<index>0x1</index>
+					</value>
+					<value>
+							<id>SensitivityMedium</id>
+							<index>0x2</index>
+					</value>
+					<value>
+							<id>SensitivityHigh</id>
+							<index>0x3</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_WINDOW_OPENING_DETECTION">
+						<operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_WINDOW_OPENING_DETECTION_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_WINDOW_OPENING_DETECTION_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_WINDOW_OPENING_DETECTION_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_MEASURED_TEMPERATURE_OFFSET">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalDecimal>
+					<defaultValue>0</defaultValue>
+					<minimumValue>0</minimumValue>
+					<maximumValue>255</maximumValue>
+				</logicalDecimal>
+				<physicalInteger groupId="CONFIG_MEASURED_TEMPERATURE_OFFSET">
+					<operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_MEASURED_TEMPERATURE_OFFSET_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_MEASURED_TEMPERATURE_OFFSET_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_MEASURED_TEMPERATURE_OFFSET_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+		</variables>
+	</parameterGroups>
+</homegearDevice>

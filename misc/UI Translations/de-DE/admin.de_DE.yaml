@@ -1,0 +1,9 @@
+---
+# {{{ Pairing info
+l10n.zwave.pairingInfo.aeskey: 'AES-Schlüssel'
+l10n.zwave.pairingInfo.id: 'ID'
+l10n.zwave.pairingInfo.hostname: 'Hostname'
+l10n.zwave.pairingInfo.password: 'Kennwort'
+l10n.zwave.pairingInfo.default: 'Standard'
+l10n.zwave.pairingInfo.device: 'Gerät'
+# }}}

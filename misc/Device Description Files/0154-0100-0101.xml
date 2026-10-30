@@ -1,0 +1,1226 @@
+<?xml version="1.0" encoding="utf-8"?>
+<homegearDevice xmlns="https://homegear.eu/xmlNamespaces/HomegearDevice" version="1">
+	<supportedDevices xmlns="https://homegear.eu/xmlNamespaces/DeviceType">
+		<device id="0x015401000101">
+			<description>Popp Wall Controller</description>
+			<typeNumber>1</typeNumber>
+		</device>
+	</supportedDevices>
+	<properties>
+		<timeout>7200</timeout>
+		<receiveMode>wakeUp</receiveMode>
+		<hasBattery>true</hasBattery>
+	</properties>
+	<functions xmlns="https://homegear.eu/xmlNamespaces/DeviceType">
+		<function xmlns="https://homegear.eu/xmlNamespaces/FunctionGroupType" channel="0" type="MAINTENANCE">
+			<properties>
+				<internal>true</internal>
+			</properties>
+			<configParameters>ZWaveConfig</configParameters>
+			<variables>maint_ch_values</variables>
+		</function>
+		<function xmlns="https://homegear.eu/xmlNamespaces/FunctionGroupType" channel="1" type="CentralScene">
+			<variables>ZWaveVariables</variables>
+		</function>
+		<function xmlns="https://homegear.eu/xmlNamespaces/FunctionGroupType" channel="2" type="Configuration">
+			<variables>ZWaveConfigVariables</variables>
+		</function>
+	</functions>
+	<packets>
+		<packet id="BUTTON_INFO">
+			<direction>toCentral</direction>
+			<type>0x5B03</type>
+			<channel>1</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>SEQUENCE</parameterId>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>PROPERTIES</parameterId>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>BUTTON</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_BUTTONS13_PAIR_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_BUTTONS13</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_BUTTONS13_PAIR_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_BUTTONS13_PAIR_SEPARATE">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>0</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_BUTTONS13_PAIR_BOTH">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_BUTTONS13_PAIR_BOTH_DBLCLK">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>2</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_BUTTONS24_PAIR_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>2</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_BUTTONS24</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_BUTTONS24_PAIR_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>2</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_BUTTONS24_PAIR_SEPARATE">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>2</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>0</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_BUTTONS24_PAIR_BOTH">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>2</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_BUTTONS24_PAIR_BOTH_DBLCLK">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>2</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>2</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_CMDTOCTRLGRPA_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>11</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_CMDTOCTRLGRPA</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_CMDTOCTRLGRPA_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>11</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_CMDTOCTRLGRPA_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>11</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_CMDTOCTRLGRPA</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_CMDTOCTRLGRPB_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>12</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_CMDTOCTRLGRPB</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_CMDTOCTRLGRPB_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>12</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_CMDTOCTRLGRPB_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>12</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_CMDTOCTRLGRPB</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_CMDTOCTRLGRPC_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>13</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_CMDTOCTRLGRPC</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_CMDTOCTRLGRPC_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>13</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_CMDTOCTRLGRPC_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>13</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_CMDTOCTRLGRPC</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_CMDTOCTRLGRPD_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>14</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_CMDTOCTRLGRPD</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_CMDTOCTRLGRPD_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>14</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_CMDTOCTRLGRPD_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>14</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_CMDTOCTRLGRPD</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SWITCHALL_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>21</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_SWITCHALL</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SWITCHALL_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>21</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_SWITCHALL_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>21</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_SWITCHALL</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_INVERTBUTTONS_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>22</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_INVERTBUTTONS</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_INVERTBUTTONS_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>22</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_INVERTBUTTONS_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>22</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_INVERTBUTTONS</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_WAKEUP_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>25</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_WAKEUP</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_WAKEUP_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>25</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_WAKEUP_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>25</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_WAKEUP</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_BATTERYREPORT_INFO">
+			<direction>toCentral</direction>
+			<type>0x7006</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>30</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_BATTERYREPORT</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_BATTERYREPORT_GET">
+			<direction>fromCentral</direction>
+			<type>0x7005</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>30</constValueInteger>
+				</element>
+			</binaryPayload>
+		</packet>
+		<packet id="CONFIG_BATTERYREPORT_SET">
+			<direction>fromCentral</direction>
+			<type>0x7004</type>
+			<channel>2</channel>
+			<binaryPayload>
+				<element>
+					<bitIndex>0</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>30</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>8</bitIndex>
+					<bitSize>8</bitSize>
+					<constValueInteger>1</constValueInteger>
+				</element>
+				<element>
+					<bitIndex>16</bitIndex>
+					<bitSize>8</bitSize>
+					<parameterId>CONFIG_BATTERYREPORT</parameterId>
+				</element>
+			</binaryPayload>
+		</packet>
+	</packets>
+	<parameterGroups xmlns="https://homegear.eu/xmlNamespaces/DeviceType">
+		<configParameters id="ZWaveConfig">
+		</configParameters>
+		<variables id="maint_ch_values">
+			<parameter id="UNREACH">
+				<properties>
+					<readable>true</readable>
+					<writeable>false</writeable>
+					<service>true</service>
+				</properties>
+				<logicalBoolean />
+				<physicalBoolean>
+					<operationType>internal</operationType>
+				</physicalBoolean>
+			</parameter>
+			<parameter id="STICKY_UNREACH">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<service>true</service>
+					<sticky>true</sticky>
+				</properties>
+				<logicalBoolean />
+				<physicalBoolean>
+					<operationType>internal</operationType>
+				</physicalBoolean>
+			</parameter>
+		</variables>
+		<variables id="ZWaveVariables">
+			<parameter id="SEQUENCE">
+				<properties>
+					<readable>true</readable>
+					<writeable>false</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalInteger>
+					<minimumValue>0</minimumValue>
+					<maximumValue>255</maximumValue>
+				</logicalInteger>
+				<physicalInteger groupId="SEQUENCE">
+					<operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="BUTTON_INFO">
+						<type>event</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="PROPERTIES">
+				<properties>
+					<readable>true</readable>
+					<writeable>false</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalInteger>
+					<minimumValue>0</minimumValue>
+					<maximumValue>255</maximumValue>
+				</logicalInteger>
+				<physicalInteger groupId="PROPERTIES">
+					<operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="BUTTON_INFO">
+						<type>event</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="BUTTON">
+				<properties>
+					<readable>true</readable>
+					<writeable>false</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalInteger>
+					<minimumValue>1</minimumValue>
+					<maximumValue>4</maximumValue>
+				</logicalInteger>
+				<physicalInteger groupId="BUTTON">
+					<operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="BUTTON_INFO">
+						<type>event</type>
+					</packet>
+				</packets>
+			</parameter>
+		</variables>
+		<variables id="ZWaveConfigVariables">
+			<parameter id="CONFIG_BUTTONS13">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>1</defaultValue>
+					<value>
+					    <id>Separate</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Paired</id>
+					    <index>1</index>
+					</value>
+					<value>
+					    <id>PairedWithDblClk</id>
+					    <index>2</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_BUTTONS13">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_BUTTONS13_PAIR_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_BUTTONS13_PAIR_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_BUTTONS13_PAIR_SEPARATE">
+						<type>set</type>
+						<conditionOperator>e</conditionOperator>
+						<conditionValue>0</conditionValue>
+					</packet>
+					<packet id="CONFIG_BUTTONS13_PAIR_BOTH">
+						<type>set</type>
+						<conditionOperator>e</conditionOperator>
+						<conditionValue>1</conditionValue>
+					</packet>
+					<packet id="CONFIG_BUTTONS13_PAIR_BOTH_DBLCLK">
+						<type>set</type>
+						<conditionOperator>e</conditionOperator>
+						<conditionValue>2</conditionValue>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_BUTTONS24">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>1</defaultValue>
+					<value>
+					    <id>Separate</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Paired</id>
+					    <index>1</index>
+					</value>
+					<value>
+					    <id>PairedWithDblClk</id>
+					    <index>2</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_BUTTONS24">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_BUTTONS24_PAIR_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_BUTTONS24_PAIR_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_BUTTONS24_PAIR_SEPARATE">
+						<type>set</type>
+						<conditionOperator>e</conditionOperator>
+						<conditionValue>0</conditionValue>
+					</packet>
+					<packet id="CONFIG_BUTTONS24_PAIR_BOTH">
+						<type>set</type>
+						<conditionOperator>e</conditionOperator>
+						<conditionValue>1</conditionValue>
+					</packet>
+					<packet id="CONFIG_BUTTONS24_PAIR_BOTH_DBLCLK">
+						<type>set</type>
+						<conditionOperator>e</conditionOperator>
+						<conditionValue>2</conditionValue>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_CMDTOCTRLGRPA">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>8</defaultValue>
+					<value>
+					    <id>Disable</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>SwitchOnOffAndDim</id>
+					    <index>1</index>
+					</value>
+					<value>
+					    <id>SwitchOnOffOnly</id>
+					    <index>2</index>
+					</value>
+					<value>
+					    <id>SwitchAll</id>
+					    <index>3</index>
+					</value>
+					<value>
+					    <id>SendScenes</id>
+					    <index>4</index>
+					</value>
+					<value>
+					    <id>SendPreconfiguredScenes</id>
+					    <index>5</index>
+					</value>
+					<value>
+					    <id>ControlProximityDevices</id>
+					    <index>6</index>
+					</value>
+					<value>
+					    <id>ControlDoorLock</id>
+					    <index>7</index>
+					</value>
+					<value>
+					    <id>CentralSceneToGateway</id>
+					    <index>8</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_CMDTOCTRLGRPA">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_CMDTOCTRLGRPA_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_CMDTOCTRLGRPA_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_CMDTOCTRLGRPA_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_CMDTOCTRLGRPB">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>8</defaultValue>
+					<value>
+					    <id>Disable</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>SwitchOnOffAndDim</id>
+					    <index>1</index>
+					</value>
+					<value>
+					    <id>SwitchOnOffOnly</id>
+					    <index>2</index>
+					</value>
+					<value>
+					    <id>SwitchAll</id>
+					    <index>3</index>
+					</value>
+					<value>
+					    <id>SendScenes</id>
+					    <index>4</index>
+					</value>
+					<value>
+					    <id>SendPreconfiguredScenes</id>
+					    <index>5</index>
+					</value>
+					<value>
+					    <id>ControlProximityDevices</id>
+					    <index>6</index>
+					</value>
+					<value>
+					    <id>ControlDoorLock</id>
+					    <index>7</index>
+					</value>
+					<value>
+					    <id>CentralSceneToGateway</id>
+					    <index>8</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_CMDTOCTRLGRPB">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_CMDTOCTRLGRPB_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_CMDTOCTRLGRPB_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_CMDTOCTRLGRPB_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_CMDTOCTRLGRPC">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>8</defaultValue>
+					<value>
+					    <id>Disable</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>SwitchOnOffAndDim</id>
+					    <index>1</index>
+					</value>
+					<value>
+					    <id>SwitchOnOffOnly</id>
+					    <index>2</index>
+					</value>
+					<value>
+					    <id>SwitchAll</id>
+					    <index>3</index>
+					</value>
+					<value>
+					    <id>SendScenes</id>
+					    <index>4</index>
+					</value>
+					<value>
+					    <id>SendPreconfiguredScenes</id>
+					    <index>5</index>
+					</value>
+					<value>
+					    <id>ControlProximityDevices</id>
+					    <index>6</index>
+					</value>
+					<value>
+					    <id>ControlDoorLock</id>
+					    <index>7</index>
+					</value>
+					<value>
+					    <id>CentralSceneToGateway</id>
+					    <index>8</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_CMDTOCTRLGRPC">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_CMDTOCTRLGRPC_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_CMDTOCTRLGRPC_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_CMDTOCTRLGRPC_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_CMDTOCTRLGRPD">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>8</defaultValue>
+					<value>
+					    <id>Disable</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>SwitchOnOffAndDim</id>
+					    <index>1</index>
+					</value>
+					<value>
+					    <id>SwitchOnOffOnly</id>
+					    <index>2</index>
+					</value>
+					<value>
+					    <id>SwitchAll</id>
+					    <index>3</index>
+					</value>
+					<value>
+					    <id>SendScenes</id>
+					    <index>4</index>
+					</value>
+					<value>
+					    <id>SendPreconfiguredScenes</id>
+					    <index>5</index>
+					</value>
+					<value>
+					    <id>ControlProximityDevices</id>
+					    <index>6</index>
+					</value>
+					<value>
+					    <id>ControlDoorLock</id>
+					    <index>7</index>
+					</value>
+					<value>
+					    <id>CentralSceneToGateway</id>
+					    <index>8</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_CMDTOCTRLGRPD">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_CMDTOCTRLGRPD_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_CMDTOCTRLGRPD_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_CMDTOCTRLGRPD_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_SWITCHALL">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>1</defaultValue>
+					<value>
+					    <id>OffOnly</id>
+					    <index>1</index>
+					</value>
+					<value>
+					    <id>OnOnly</id>
+					    <index>2</index>
+					</value>
+					<value>
+					    <id>OnOff</id>
+					    <index>255</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_SWITCHALL">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_SWITCHALL_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_SWITCHALL_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_SWITCHALL_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_INVERTBUTTONS">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>0</defaultValue>
+					<value>
+					    <id>No</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Yes</id>
+					    <index>1</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_INVERTBUTTONS">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_INVERTBUTTONS_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_INVERTBUTTONS_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_INVERTBUTTONS_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_WAKEUP">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>0</defaultValue>
+					<value>
+					    <id>Blocked</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>Possible</id>
+					    <index>1</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_WAKEUP">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_WAKEUP_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_WAKEUP_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_WAKEUP_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+			<parameter id="CONFIG_BATTERYREPORT">
+				<properties>
+					<readable>true</readable>
+					<writeable>true</writeable>
+					<!-- Physical type is not signed -->
+					<signed>false</signed>
+				</properties>
+				<logicalEnumeration>
+					<defaultValue>1</defaultValue>
+					<value>
+					    <id>No</id>
+					    <index>0</index>
+					</value>
+					<value>
+					    <id>WakeupTarget</id>
+					    <index>1</index>
+					</value>
+					<value>
+					    <id>BroadcastNeighbors</id>
+					    <index>2</index>
+					</value>
+				</logicalEnumeration>
+				<physicalInteger groupId="CONFIG_BATTERYREPORT">
+				    <operationType>command</operationType>
+				</physicalInteger>
+				<packets>
+					<packet id="CONFIG_BATTERYREPORT_INFO">
+						<type>event</type>
+					</packet>
+					<packet id="CONFIG_BATTERYREPORT_GET">
+						<type>get</type>
+					</packet>
+					<packet id="CONFIG_BATTERYREPORT_SET">
+						<type>set</type>
+					</packet>
+				</packets>
+			</parameter>
+		</variables>
+	</parameterGroups>
+</homegearDevice>

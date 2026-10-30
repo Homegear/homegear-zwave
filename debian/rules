@@ -1,0 +1,25 @@
+#!/usr/bin/make -f
+
+override_dh_auto_install:
+	dh_auto_install
+
+	mkdir -p $(CURDIR)/debian/homegear-zwave/etc/homegear/families
+	cp -R $(CURDIR)/misc/Config\ Directory/* $(CURDIR)/debian/homegear-zwave/etc/homegear/families
+	chmod 755 $(CURDIR)/debian/homegear-zwave/etc/homegear/families
+	chmod 644 $(CURDIR)/debian/homegear-zwave/etc/homegear/families/*
+
+	mkdir -p $(CURDIR)/debian/homegear-zwave/etc/homegear/devices/17
+	cp -R $(CURDIR)/misc/Device\ Description\ Files/* $(CURDIR)/debian/homegear-zwave/etc/homegear/devices/17
+	chmod 755 $(CURDIR)/debian/homegear-zwave/etc/homegear/devices/17
+	chmod 644 $(CURDIR)/debian/homegear-zwave/etc/homegear/devices/17/*
+
+	mkdir -p $(CURDIR)/debian/homegear-zwave/var/lib/homegear/admin-ui/translations/modules/zwave
+	cp -R $(CURDIR)/misc/UI\ Translations/* $(CURDIR)/debian/homegear-zwave/var/lib/homegear/admin-ui/translations/modules/zwave
+	chown -R root:root $(CURDIR)/debian/homegear-zwave/var/lib/homegear/admin-ui/translations/modules/zwave
+	chmod -R 555 $(CURDIR)/debian/homegear-zwave/var/lib/homegear/admin-ui/translations/modules/zwave
+
+override_dh_strip:
+	dh_strip
+
+%:
+	dh $@ --parallel
